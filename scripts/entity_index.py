@@ -17,7 +17,10 @@ from typing import Any, Dict, List, Optional
 
 import config_loader as cfg
 
-VERSION = "3.12.0"
+VERSION = "3.13.0"
+
+# 占位页标记：页面只写“怎么补”的说明、不含数据；卡片仍可点，但标“占位”
+PLACEHOLDER_MARK = "<!-- NSFORGE:PLACEHOLDER -->"
 
 
 def _load(path: Path) -> Optional[Dict[str, Any]]:
@@ -255,6 +258,8 @@ def render_dashboard_html(rep: Dict[str, Any], out_dir: Path) -> str:
     .sub-link{color:#7c4a2d;text-decoration:none;font-weight:700;border-bottom:1px dashed #a87932}
     .card .ico{font-size:24px}.card h3{margin:6px 0 4px;font-size:16px;color:#4b2f1c}.card p{margin:0;font-size:12.5px;color:var(--muted)}
     .card.missing{opacity:.5;pointer-events:none;border-style:dashed;background:transparent}
+    .card.placeholder{border-style:dashed}
+    .ph-tag{display:inline-block;margin:6px 0 0;padding:1px 8px;border-radius:999px;background:#fff1dc;color:#b45309;font-size:11.5px;font-weight:700}
     section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
     h2{margin:0 0 10px;font-size:19px;color:#4b2f1c;border-left:5px solid var(--gold);padding-left:10px}
     input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;margin-bottom:10px}
@@ -286,12 +291,30 @@ def render_dashboard_html(rep: Dict[str, Any], out_dir: Path) -> str:
     for rel, ico, title, desc in cards:
         p = out_dir / rel
         exists = p.exists()
+        # 占位页：能点开，但卡片标“占位”，别当成已完成
+        is_ph = False
+        if exists:
+            try:
+                is_ph = PLACEHOLDER_MARK in p.read_text(encoding="utf-8", errors="ignore")
+            except Exception:
+                is_ph = False
         cls = "card" if exists else "card missing"
+        if is_ph:
+            cls = "card placeholder"
         subs_html = ""
         for srel, stitle in sub_links.get(rel, []):
-            if (out_dir / srel).exists():
-                subs_html += f"<p class='note'><a class='sub-link' href='{esc(srel)}'>{esc(stitle)} →</a></p>"
+            sp = out_dir / srel
+            if sp.exists():
+                tag = ""
+                try:
+                    if PLACEHOLDER_MARK in sp.read_text(encoding="utf-8", errors="ignore"):
+                        tag = "（占位）"
+                except Exception:
+                    tag = ""
+                subs_html += f"<p class='note'><a class='sub-link' href='{esc(srel)}'>{esc(stitle)}{tag} →</a></p>"
         inner = f"<div class='ico'>{ico}</div><h3>{esc(title)}</h3><p>{esc(desc)}</p><p class='note'>{esc(rel)}</p>"
+        if is_ph:
+            inner += "<p class='ph-tag'>占位页 · 待补</p>"
         if exists and subs_html:
             # 主卡用 div 包裹，避免 <a> 嵌套 <a>（子报告链接单独可点）
             L.append(f"<div class='{cls}'><a class='card-main' href='{esc(rel)}'>{inner}</a>{subs_html}</div>")

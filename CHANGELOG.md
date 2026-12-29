@@ -6,6 +6,8 @@ Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.1`。
 ## [3.16.1] - 2026-12-29
 
 ### Added
+- `spec verify --placeholder`（`scripts/style_spec.py`）：不给 `--draft` 或显式加 `--placeholder` 时，只写一页**占位说明**（为什么空 / 怎么补 / 补完会得到什么 / 边界），不产出任何验货结论与拟合分，页面带 `<!-- NSFORGE:PLACEHOLDER -->` 标记；输出 `spec/verify/verify-300.{md,html}`，真跑验货时被覆盖。
+- `scripts/health_report.py` v3.13.0：识别占位标记，模块状态新增「占位待补」，汇总与页面统计单列一栏（不再把占位混进「已生成」）；`scripts/entity_index.py` v3.13.0：总入口卡片识别占位页，主卡标「占位页 · 待补」、子报告链接标「（占位）」，仍可点击不产生 404。
 - `scripts/identity_atlas.py` v1.2 新增自动层服装阶段 `_auto_costume()`：只认「角色名 + 4 字内穿衣动词（穿着/身着/换上/披着…）+ 衣饰词」连读的强证据，按章节位置切早/中/晚三段，产出带章节与短引文、`canon_status=原文线索`；同句里别人的衣服不算到本人头上（先松后严三次收敛，误归属从 5 条降到 0）。这是服化道「服装阶段」长期为 0 的直接原因——该字段原先只有人工卡能填。
 - `assets/identity-card.template.json` 补 `characters[].stages`（外衣/中层/内层/下装/鞋袜/发型/配饰 七栏）与 `palette` / `signature_item` 字段说明：模板原来只写了 `life_stages`，照着填永远填不出服装阶段。
 - 新增 `scripts/coverage_audit.py`（全量覆盖率审计）：扫全书候选 → 与出卡 JSON 对表 → 用判定表逐条定性（出卡 / 合并 / 非本类 / 噪声 / 待补），输出 `*coverage.md` 报告；**判定率非 100% 返回 1**，把“只写几部就交付”变成过不去的门禁。参数 `--source / --inputs / --verdict / --min-count / --write / --json / --no-fail`，退出码 `0` 全覆盖 / `1` 有候选没结论 / `2` 参数或文件错。

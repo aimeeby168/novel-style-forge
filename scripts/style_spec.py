@@ -900,6 +900,92 @@ def render_verify_html(rep: Dict[str, Any]) -> str:
     return _page(f"300字验货 · {rep.get('title')}", body, back_href="../../index.html")
 
 
+# ---------------- 占位页（未提供试稿时） ----------------
+PLACEHOLDER_MARK = "<!-- NSFORGE:PLACEHOLDER -->"
+
+_PLACEHOLDER_BODY = """
+<div class="ph-box">
+  <div class="ph-tag">占位页 · 待补试稿</div>
+  <h2>这一页为什么是空的</h2>
+  <p>300 字逐行验货必须针对<b>真实试稿</b>才有意义：它要做的是把试稿前 300 个非空白字符拆到段落/句子，逐行标技术动作、提醒、改法，再和七参数规格卡对比算拟合分。没有试稿时，任何“结论 / 拟合分 / 逐行标注”都只能编，所以这里只留说明，不填数据。</p>
+
+  <h2>补上这一步要做什么</h2>
+  <ol>
+    <li>准备一稿试稿（txt 或 md，≥300 字），同题仿写或异题移植都行。</li>
+    <li>在项目目录跑：<code>deep_dive.py spec verify &lt;deep-dive&gt; --draft &lt;试稿.txt&gt;</code>（取样字数可加 <code>--chars 300</code>）。</li>
+    <li>产物会覆盖本页：<code>spec/verify/verify-300.{json,md,html}</code>；重跑 <code>deep_dive.py index</code> 刷新总入口。</li>
+    <li>看完逐行标注按“改写指令”改一轮，再跑一次，直到结论为“通过”。</li>
+  </ol>
+
+  <h2>跑完会得到什么</h2>
+  <ul>
+    <li>参数对照表：句长节奏、段落留白、对话占比、声效配比、视角介入、词汇偏好、情绪处理，逐项给试稿值 / 源书基线 / 目标区间 / 是否达标。</li>
+    <li>逐行标注：每段（单段按句）标技术动作、提醒、改法。</li>
+    <li>拟合分与结论：分档阈值来自 <code>assets/style-thresholds.json</code> 的 <code>coach</code> 段（验货字数、通过分、打回分、最大轮次），可按题材覆盖。</li>
+  </ul>
+
+  <h2>边界（别把初筛当结论）</h2>
+  <ul>
+    <li>300 字验货只是“技术动作体检”，不等于全章质量分；正式提交前仍要跑 <code>gate_audit.py</code> 与 <code>originality.py</code>。</li>
+    <li>“是否真的换题”脚本证明不了，要作者自己确认。</li>
+    <li>不要为了分数把稿子改得机械。</li>
+  </ul>
+
+  <h2>上游依赖</h2>
+  <p>本页依赖 <a href="../style-spec.html">📐 七参数规格卡</a>：先有 <code>spec/style-spec.json</code>，验货才有基线可比。规格卡没生成时先跑 <code>deep_dive.py spec build &lt;源&gt; --out &lt;deep-dive&gt;</code>。</p>
+</div>
+"""
+
+_PLACEHOLDER_CSS = """
+.ph-box{background:var(--card);border:1px dashed var(--gold);border-radius:14px;padding:16px 18px;margin:14px 0}
+.ph-tag{display:inline-block;background:#fff1dc;color:var(--warn);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.ph-box h2{font-size:17px;color:#4b2f1c;margin:16px 0 6px;border-left:4px solid var(--gold);padding-left:8px}
+.ph-box p,.ph-box li{font-size:13.5px}
+.ph-box code{background:#f3eadb;border-radius:4px;padding:1px 5px;font-size:12.5px}
+"""
+
+
+def _project_label(deep: Path) -> str:
+    """优先读项目根 project.json 的书名，读不到退回目录名。"""
+    try:
+        meta = json.loads((Path(deep).resolve().parent / "project.json").read_text(encoding="utf-8"))
+        name = str(meta.get("name") or "").strip()
+        if name:
+            return name
+    except Exception:
+        pass
+    return Path(deep).resolve().parent.name if Path(deep).name == "deep-dive" else Path(deep).name
+
+
+def render_placeholder_html(deep: Path, reason: str = "") -> str:
+    body = f"""
+<header><h1>🧪 300 字逐行验货 · 占位页</h1>
+<p>项目：{_esc(_project_label(deep))} ｜ 状态：待补试稿 ｜ 说明：只做提示，不产出验货结论</p>
+<p>原因：{_esc(reason or '未提供试稿，未跑验货')}</p></header>
+{PLACEHOLDER_MARK}
+{_PLACEHOLDER_BODY}
+"""
+    return _page("300字验货 · 占位页", body, extra_css=_PLACEHOLDER_CSS, back_href="../../index.html")
+
+
+def render_placeholder_md(deep: Path, reason: str = "") -> str:
+    return "\n".join([
+        "# 300 字逐行验货 · 占位页（待补试稿）", "",
+        PLACEHOLDER_MARK, "",
+        f"> 项目：{_project_label(deep)} ｜ 原因：{reason or '未提供试稿，未跑验货'}", "",
+        "## 这一页为什么是空的", "",
+        "300 字逐行验货必须针对真实试稿：它把试稿前 300 个非空白字符逐行标技术动作/提醒/改法，再和七参数规格卡对比算拟合分。没有试稿时，结论与分数只能编，所以本页只留说明。", "",
+        "## 补上这一步", "",
+        "1. 准备 ≥300 字试稿（txt/md）。",
+        "2. `deep_dive.py spec verify <deep-dive> --draft <试稿.txt>`。",
+        "3. 产物覆盖本页：`spec/verify/verify-300.{json,md,html}`，再跑 `deep_dive.py index`。",
+        "4. 按“改写指令”改一轮重跑，直到结论为“通过”。", "",
+        "## 边界", "",
+        "- 只是技术动作初筛，不等于全章质量分；提交前仍跑 `gate_audit.py`、`originality.py`。",
+        "- “是否真的换题”要作者确认；不要为了分数把稿子改机械。", "",
+    ])
+
+
 # ---------------- CLI ----------------
 def add_spec_subparser(parser: argparse.ArgumentParser) -> None:
     sub = parser.add_subparsers(dest="spec_command", required=True)
@@ -910,9 +996,10 @@ def add_spec_subparser(parser: argparse.ArgumentParser) -> None:
     pb.add_argument("--genre", default="", help="题材 id/中文名/别名（省略则尝试读 tags 画像，否则 default）")
     pb.add_argument("--thresholds", default="", help="自定义 style-thresholds.json 路径")
 
-    pv = sub.add_parser("verify", help="对试稿前 N 字（默认 300）逐行标注并与规格卡对比")
+    pv = sub.add_parser("verify", help="对试稿前 N 字（默认 300）逐行标注并与规格卡对比；--placeholder 只出占位说明页")
     pv.add_argument("deep", help="deep-dive 输出目录（需已有 spec/style-spec.json）")
-    pv.add_argument("--draft", required=True, help="试稿 txt/md 文件")
+    pv.add_argument("--draft", default="", help="试稿 txt/md 文件；不给则只写占位说明页")
+    pv.add_argument("--placeholder", action="store_true", help="只写占位说明页（不跑验货、不留假数据）")
     pv.add_argument("--chars", type=int, default=300, help="取样字数（默认 300）")
     pv.add_argument("--out", default="", help="验货输出目录（默认 <deep-dive>/spec/verify）")
     pv.add_argument("--title", default="", help="验货标题（默认取文件名）")
@@ -935,15 +1022,25 @@ def dispatch_spec(args: argparse.Namespace) -> int:
         return 0
     if cmd == "verify":
         deep = Path(args.deep).expanduser()
+        draft_arg = (getattr(args, "draft", "") or "").strip()
+        placeholder = bool(getattr(args, "placeholder", False)) or not draft_arg
+        out = Path(args.out).expanduser() if getattr(args, "out", "") else (deep / SPEC_DIRNAME / "verify")
+        out.mkdir(parents=True, exist_ok=True)
+        stem = "verify-300"
+        if placeholder:
+            reason = "指定了 --placeholder，只出占位说明页" if getattr(args, "placeholder", False) else "未提供试稿（--draft 为空）"
+            (out / f"{stem}.html").write_text(render_placeholder_html(deep, reason), encoding="utf-8")
+            (out / f"{stem}.md").write_text(render_placeholder_md(deep, reason), encoding="utf-8")
+            print(f"已写占位页（未跑验货）：{reason}")
+            print(f"输出：{out / stem}.{{md,html}}")
+            print("补真实验货：" + f"deep_dive.py spec verify \"{deep}\" --draft <试稿.txt>")
+            return 0
         spec = load_spec(str(deep))
-        draft_path = Path(args.draft).expanduser()
+        draft_path = Path(draft_arg).expanduser()
         if not draft_path.exists():
             raise FileNotFoundError(f"找不到试稿：{draft_path}")
         text = draft_path.read_text(encoding="utf-8")
         rep = verify_draft(spec, text, chars=args.chars, title=args.title or draft_path.stem)
-        out = Path(args.out).expanduser() if args.out else (deep / SPEC_DIRNAME / "verify")
-        out.mkdir(parents=True, exist_ok=True)
-        stem = "verify-300"
         (out / f"{stem}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
         md_text = render_verify_md(rep)
         try:

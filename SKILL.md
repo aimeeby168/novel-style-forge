@@ -594,6 +594,7 @@ python -X utf8 "$S\deep_dive.py" health "<项目目录>\deep-dive"
 - **七参数**：句长节奏（平均句长/短句占比/长句占比）、段落留白（平均段长/独句段占比）、对话风格（对白占比/对白均长/问句占比/提示语覆盖率）、声效描写配比（感官词/声音词每千字）、视角/叙述者介入（第一人称占比、叙述者标记每千字）、词汇偏好（AI 词/比况词/口语词每千字）、情绪处理（直白情绪每千字、情绪外化覆盖率）。每项给目标区间（源书实测 ± 容差，读 `style-thresholds.json`）与 ≤30 字原文证据。
 - **规格卡产物**：`spec/style-spec.{json,md,html}`、`spec/style-spec-brief.md`（一页速查）；HTML 自包含、带政策段，顶部互链总入口与验货/陪练页。
 - **300 字验货**：`spec verify` 取试稿前 300 个非空白字符，逐行（段落；单段按句）标技术动作/提醒/改法，逐指标对照并给拟合分与“通过/需修改/打回重写”结论；产物 `spec/verify/verify-300.{json,md,html}`。目标区间是“像不像”的参考，不是文学裁判；一句话“通过”仍可保留打磨建议。
+- **占位规则（不做假数据）**：没给 `--draft` 或加 `--placeholder` 时，`spec verify` 只写占位说明页（为什么空 / 怎么补 / 补完得到什么 / 边界），页面带 `<!-- NSFORGE:PLACEHOLDER -->` 标记；健康报告 `health_report.py` 把它记 **占位待补**（不混进“已生成”），总入口 `entity_index.py` 的卡片仍可点并标「（占位）」/「占位页 · 待补」。占位不是交付：拿到试稿后必须跑真实验货覆盖它。
 - **仿写陪练三阶段**：阶段 1 同题仿写（用原书相似情境练笔，严禁抄原句）→ 阶段 2 异题移植（换题材/换人物，自动检查专名避让与原文重合）→ 阶段 3 参数自查（提交自检表，至少覆盖 4 个参数）。`coach init` 生成 `coach/coach-map.{json,md,html}`、`coach-brief.md`、`coach-prompt.md`、三阶段说明、打卡表模板与 `coach-card.template.json`；`coach review` 写 `coach/reviews/stage-N-round-R.{json,md,html}` 并更新进度。**非“通过”必须按重写指令改完再交下一轮**；`--strict` 非通过返回 2；`min_chars`（默认 300）不足按硬失败打回重写（建议真正练笔 800–1200 字）。
 - **专名避让**：`coach init` 从 `entity-index.json` 取角色/地点/势力/武学/秘籍高提及专名作避让表（上限 150），阶段 2/3 命中即提醒；普通物件（如银针）不算专名。`coach review` 联动 `originality.py` 查原文重合。
 - **报告政策统一注入**：`report_policy.py` 在 `deep_dive.py` 成功后自动给该 out 目录下全部深拆 HTML/MD 追加“✅ 可以学 / ⚠️ 不要学 / 🚫 版权红线”（幂等标记 `POLICY_SECTION_START/END`）；已自带政策段的 `craft-map` 自动跳过。手动补跑用 `deep_dive.py policy <deep-dive>`。

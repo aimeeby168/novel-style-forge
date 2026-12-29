@@ -23,8 +23,11 @@ from typing import Any, Dict, List, Optional, Sequence
 
 import config_loader as cfg
 
-VERSION = "3.12.0"
+VERSION = "3.13.0"
 TZ = timezone(timedelta(hours=8))
+
+# 占位页标记：页面只写“怎么补”的说明、不含数据，状态记“占位待补”而不是“已生成”
+PLACEHOLDER_MARK = "<!-- NSFORGE:PLACEHOLDER -->"
 
 # 模块元数据统一来自 assets/module-registry.json；新增模块只改注册表，不改本文件。
 _REG = cfg.module_registry()
@@ -103,6 +106,13 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
             status = "缺 HTML"
         else:
             status = "缺失"
+        # 占位页（只写说明、不产出数据）单独记状态，避免把“占位”当“已生成”
+        if h_exists:
+            try:
+                if PLACEHOLDER_MARK in hp.read_text(encoding="utf-8", errors="ignore"):
+                    status = "占位待补"
+            except Exception:
+                pass
         stale_reason = ""
         if h_exists and src_mtime and mt and src_mtime > mt + 60:
             stale_reason = "源小说比报告新"
@@ -156,6 +166,7 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
         "generated": sum(1 for r in rows if r["status"] == "已生成"),
         "missing": sum(1 for r in rows if r["status"] == "缺失"),
         "partial": sum(1 for r in rows if r["status"] in ("缺 JSON", "缺 HTML")),
+        "placeholder": sum(1 for r in rows if r["status"] == "占位待补"),
         "stale": sum(1 for r in rows if r["stale_reason"]),
         "orphans": len(orphans),
         "dead_links": len(scan.get("dead_links") or []),
@@ -188,7 +199,7 @@ def render_md(rep: Dict[str, Any]) -> str:
     L = [
         f"# 项目健康总览 · {rep['project']}", "",
         f"> health_report.py v{rep['version']} · {rep['generated_at']} · deep-dive：`{rep['deep_dive']}`", "",
-        f"- 模块 {s['modules']} 个：已生成 {s['generated']} ｜ 缺失 {s['missing']} ｜ 半成品 {s['partial']} ｜ 可能过期 {s['stale']}",
+        f"- 模块 {s['modules']} 个：已生成 {s['generated']} ｜ 缺失 {s['missing']} ｜ 半成品 {s['partial']} ｜ 占位待补 {s.get('placeholder', 0)} ｜ 可能过期 {s['stale']}",
         f"- HTML 页面 {s['html_count']} 个：孤儿页 {s['orphans']} ｜ 失效链接 {s['dead_links']}",
         f"- 建议重跑 {s['rerun']} 项",
         f"- 平台快照：{rep.get('platform', {}).get('name', '番茄小说')} {rep.get('platform', {}).get('effective_date', '—')}（已检查 {rep.get('platform', {}).get('checked_at', '—')}，距今 {rep.get('platform', {}).get('stale_days', '—')} 天）" + (" ⚠️ 已超期，请更新 assets/platform-profiles/tomato/YYYY-MM.json" if rep.get('platform', {}).get('stale_warning') else ""), "",
@@ -265,6 +276,7 @@ ol,ul{{margin:6px 0;padding-left:20px}}footer{{font-size:12px;color:var(--muted)
 <div class="stats">
 <div class="stat"><b>{s['generated']}/{s['modules']}</b><span>模块已生成</span></div>
 <div class="stat"><b>{s['missing'] + s['partial']}</b><span>缺失 / 半成品</span></div>
+<div class="stat"><b>{s.get('placeholder', 0)}</b><span>占位待补</span></div>
 <div class="stat"><b>{s['stale']}</b><span>可能过期</span></div>
 <div class="stat"><b>{s['orphans']}</b><span>孤儿页面</span></div>
 <div class="stat"><b>{s['dead_links']}</b><span>失效链接</span></div>
@@ -314,7 +326,7 @@ def cmd_health(args: argparse.Namespace) -> int:
         print(json.dumps(rep, ensure_ascii=False, indent=2))
         return 0
     s = rep["summary"]
-    print(f"项目健康：{rep['project']} ｜ 模块 {s['generated']}/{s['modules']} 已生成 ｜ 缺失/半成品 {s['missing'] + s['partial']} ｜ 可能过期 {s['stale']}")
+    print(f"项目健康：{rep['project']} ｜ 模块 {s['generated']}/{s['modules']} 已生成 ｜ 缺失/半成品 {s['missing'] + s['partial']} ｜ 占位待补 {s.get('placeholder', 0)} ｜ 可能过期 {s['stale']}")
     print(f"HTML {s['html_count']} 个 ｜ 孤儿页 {s['orphans']} ｜ 失效链接 {s['dead_links']} ｜ 建议重跑 {s['rerun']} 项")
     if rep["rerun_plan"]:
         print("建议重跑顺序：")
