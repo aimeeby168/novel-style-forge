@@ -38,19 +38,61 @@
 
 ## 效果预览
 
-下面三张图是仓库内置示例 `examples/martial-manual/manual-map.html`（《玄河九转诀》，**虚构示例**，仅用于演示字段填法与校验标准）的真实渲染截图，未做美化或二次加工。生成同类页面用 `python -X utf8 scripts/deep_dive.py manual ...`。
+下面每一张截图，都是一本真实长篇的拆解产物，由本 skill 的自动层直接跑出来，未做美化或二次加工：
 
-![拆解报告首屏：项目总览、秘籍目录与来源真相](docs/preview/manual-map-overview.png)
+> **《强龙神医》**（番茄小说连载，作者小妖）｜3255 章 · 699 万字 · 单个 20.5 MB txt 
+> 拆解耗时：全书测绘约 7 分钟，其余 20 个模块并发约 20 分钟。
 
-*首屏：项目统计（1 部秘籍 / 5 境界 / 5 招式 / 3 风险 / 6 钩子）、秘籍目录左侧导航与「来源与真相」档案*
+![拆解项目总览：实体索引与全部模块入口](docs/preview/qlsn/overview.png)
 
-![境界—杀伤力梯度表与招式—破解—消耗三联表](docs/preview/manual-map-tables.png)
+*总览页：实体索引（2035 个实体 / 828 个别名 / 35 个同名组）与全部模块入口；未生成的模块是灰色占位，点任何卡片都不会 404*
 
-*正文：修炼方法、境界—杀伤力—代价梯度表（每一境界的对物/对人/防御/身法/续航/突破条件）、招式—破解—消耗三联表*
+![全书测绘：3255 章的章节指标与 5 阶段趋势](docs/preview/qlsn/book-map.png)
 
-![剧情钩子、数值曲线与框架用法](docs/preview/manual-map-summary.png)
+*L0 全书测绘：章节数 / 有效字数 / 句长 / 对白比 / 套路密度 / 情绪标签 / 第一人称七项指标，5 阶段趋势折线可切换指标，异常章（最长、最短、对白最高与最低）单独列出*
 
-*尾部：剧情钩子清单、战力/代价曲线平衡提示，以及「写前先填 3 张表」「强项必须配代价」的框架用法*
+![全书角色图谱：1673 个角色分 S/A/B/C 四层](docs/preview/qlsn/characters.png)
+
+*角色图谱：1673 个角色（S12 / A30 / B1200 / C431）、热度 Top15、S 级深卡带身份线索、年龄变化、提及密度，另有 80 条带证据的关系边与声线样本*
+
+![前 10 章开篇深拆：为什么让人一章接一章点下去](docs/preview/qlsn/opening.png)
+
+*黄金开篇：自动体检 72.8 分（C），六维分（钩子 84 / 回报 45 / 代入 76 / 信息 100 / 节奏 78 / 推进 75），对白与心理两个专项分单列不计入综合，并给出逐章对白统计*
+
+![番茄标签画像：频道、主分类与阶段漂移](docs/preview/qlsn/tags.png)
+
+*番茄标签画像：男频 90.2 vs 女频 56.7、主分类候选打分（都市修真 92.1 / 传统玄幻 84.9 / 东方仙侠 66.6 …）、前中后阶段漂移，最后收敛成开书表单草稿*
+
+![人情味拆解：L0 五手法 / 四场景 / 反例命中](docs/preview/qlsn/human-texture.png)
+
+*人情味拆解：16585 条正例线索、T1–T5 手法命中（借物传情 8600 / 口是心非 4808 / 小动作泄密 1997）、四类场景分布、反例命中（情绪说明书 510 处），并支持新手法自动进 L2 单书层*
+
+<details>
+<summary><b>另外 17 个功能页面（点开看原图）</b></summary>
+
+| 页面 | 报告内容 | 截图 |
+|---|---|---|
+| 剧情结构与伏笔账本 | 109 条剧情弧、250 个关键转折、60 条伏笔候选（56 条未回收） | [plot](docs/preview/qlsn/plot.png) |
+| 场景表现矩阵 | 情绪×对象×情境的语气/表情/动作候选 + OOC 禁区 | [performance](docs/preview/qlsn/performance.png) |
+| 全局时间线 | 主线阶段、关键节点、世界历史年表（故事时间 + 揭示顺序） | [timeline](docs/preview/qlsn/timeline.png) |
+| 世界地图与势力 | 65 个地点、50 个势力、边界关系与剧情关联 | [world-map](docs/preview/qlsn/world-map.png) |
+| 方位交互地图 | 东南西北分布，点地点看所在地全部角色 | [world-compass](docs/preview/qlsn/world-compass.png) |
+| 种族·阶层·服化道 | 四维种族、组织阶梯、人生阶段、服装阶段卡与一致性审计 | [identity](docs/preview/qlsn/identity.png) |
+| 装备与系统 | 30 件武器、28 件饰品、11 类货币/载体、角色阶段配置 | [systems](docs/preview/qlsn/systems.png) |
+| 武学体系 | 武学、门派、秘籍、传承、克制、代价反噬与剧情钩子 | [martial](docs/preview/qlsn/martial.png) |
+| 能力单元框架 v2 | 能力候选归类、路由与一张图一证据 | [capability-units](docs/preview/qlsn/capability-units.png) |
+| 百艺体系 | 24 类总纲、条目卡、上下游接口与自洽审计 | [arts](docs/preview/qlsn/arts.png) |
+| 百艺总纲参考页 | 道—术—艺—杂 24 类设计模式与空白设定表 | [arts-taxonomy](docs/preview/qlsn/arts-taxonomy.png) |
+| 人体经脉 3D 图谱 | 医武双轨、20 条经脉、362 个经穴、脏腑关系与来源校验 | [meridians](docs/preview/qlsn/meridians.png) |
+| 知识领域拆解 | 6 大类学科分布、补课清单、知识→剧情用法 | [knowledge](docs/preview/qlsn/knowledge.png) |
+| 七参数规格卡 | 七参数断言 + 数据 + ≤30 字原文短证 | [style-spec](docs/preview/qlsn/style-spec.png) |
+| 仿写陪练三阶段 | 同题仿写 → 异题移植 → 参数自查的任务书与进度 | [coach](docs/preview/qlsn/coach.png) |
+| 项目健康总览 | 20/25 模块状态、依赖顺序、孤儿页与失效链接 | [health](docs/preview/qlsn/health.png) |
+| 写作工艺拆解 | 爽点六步活塞、金手指三层、仇恨供应链、关键词首现锚点 | [craft](docs/preview/qlsn/craft.png) |
+
+</details>
+
+> 口径说明：以上全部是**自动层**产物（未写人工卡），页面内统一标注「自动层只是线索，需回原文复核」；报告里的原文证据均为 ≤30 字短引用，不含成段原文。《强龙神医》为公开连载作品，此处仅作方法演示与效果佐证，若权利人认为不妥可联系删除。
 
 ---
 

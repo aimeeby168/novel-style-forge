@@ -84,7 +84,13 @@ THEME_PACK_KEYWORDS: Dict[str, List[str]] = dict(_THEME_ASSET.get("pack_keywords
 def select_themes(profile: Optional[Dict[str, Any]] = None, tags_text: str = "") -> List[Dict[str, Any]]:
     """按单书 book-profile / 标签文本自动启用 general 主题与命中的题材包。"""
     profile = profile or {}
-    blob = " ".join([tags_text or "", str(profile.get("genre") or ""), " ".join(profile.get("theme_candidates") or [])])
+    raw_cands = profile.get("theme_candidates") or []
+    theme_text = " ".join(
+        str(x.get("name") or x.get("label") or "") if isinstance(x, dict) else str(x)
+        for x in raw_cands
+        if not isinstance(x, dict) or (x.get("name") or x.get("label"))
+    )
+    blob = " ".join([tags_text or "", str(profile.get("genre") or ""), theme_text])
     active_packs = {pack for pack, kws in THEME_PACK_KEYWORDS.items() if any(k in blob for k in kws)}
     out = []
     for t in DEFAULT_THEMES:
