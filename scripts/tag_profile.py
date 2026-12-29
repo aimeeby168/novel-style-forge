@@ -944,8 +944,9 @@ def render_html(profile: Dict[str, Any]) -> str:
         s = ch["scores"][name]
         bm = s.get("best_main") or {}
         active = " active" if name == ch["recommended"] else ""
+        badge = '<span class="tag">建议</span>' if active else ""
         channel_cards.append(
-            f'<div class="card channel{active}"><div class="card-top"><b>{esc(name)}</b>{"<span class=\"tag\">建议</span>" if active else ""}</div>'
+            f'<div class="card channel{active}"><div class="card-top"><b>{esc(name)}</b>{badge}</div>'
             f'<div class="scoreline"><span class="score">{s["score"]}</span></div>'
             f'<div class="muted small">最佳主分类：{esc(bm.get("name", "—"))}（{bm.get("score", "—")}） · 频道信号 {s["signal"]["score"]}</div></div>'
         )
