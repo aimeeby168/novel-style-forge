@@ -6,7 +6,7 @@
 > 一套面向中文网络小说的本地化 AI Agent Skill：把“拆文风、学写法、建档案、受控仿写”变成可复核、可回溯、可复用的工程化流水线。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Version](https://img.shields.io/badge/version-3.16.0-orange.svg)](VERSION)
 [![No Dependencies](https://img.shields.io/badge/dependencies-stdlib--only-brightgreen.svg)](#环境要求)
 
@@ -265,7 +265,7 @@ novel-style-forge/
 
 ## 环境要求
 
-- **Python 3.9+**（已验证 Python 3.13；仅使用标准库）
+- **Python 3.11+**（CI 覆盖 3.11 与 3.13；仅使用标准库。3.9 已于 2025-10 EOL，GitHub Actions 镜像也不再提供）
 - 操作系统：Windows / macOS / Linux
 - 文件编码：UTF-8（Windows PowerShell 建议加 `-X utf8`）
 - 无第三方依赖，无需联网、无需数据库服务
