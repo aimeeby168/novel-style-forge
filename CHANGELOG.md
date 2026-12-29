@@ -1,7 +1,21 @@
 # Changelog
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格与语义化版本（SemVer）。
-Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.0`。
+Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.1`。
+
+## [3.16.1] - 2026-12-29
+
+### Added
+- README 新增「兼容的 Agent 运行环境」章节：说明本 Skill 不绑定平台，豆包（Doubao Work / 办公模式）、WorkBuddy、DeepSeek Harness 以及 Claude Code / Cursor 等通用 Agent 框架均可接入，并列出宿主需满足的四条硬要求（可执行本地命令、可读写本地文件、可容纳分段读取、无需联网）。
+- 新增 `pyproject.toml`：声明 `requires-python = ">=3.11"`、MIT 许可与 3.11/3.12/3.13 分类器，并注明本目录为 Agent Skill、无需 `pip install`；同时纳入 preflight 必需文件清单。
+
+### Fixed
+- 补环境守卫：`scripts/preflight_check.py` 与 `scripts/deep_dive.py` 在导入本地模块前检测解释器版本，低于 3.11 时直接输出中文提示并 `exit 1`，不再让用户只看到 `f-string expression part cannot include a backslash` 这类语法报错。
+- `scripts/tag_profile.py` 第 948 行 f-string 表达式内含反斜杠（PEP 701，3.12+ 才允许），导致 3.11 及以下整套 CLI 导入失败；改为先取 `badge` 变量再拼进 f-string。
+
+### Changed
+- CI 矩阵由 `3.9 / 3.13` 调整为 `3.11 / 3.13`（ubuntu + windows 共 4 个 job），`actions/checkout@v4 → v7`、`actions/setup-python@v5 → v7`；README 徽章与「环境要求」统一为 Python 3.11+，并注明 3.9 已于 2025-10 EOL、Actions 镜像不再提供。
+- 角色图谱停用词表 `assets/character-taxonomy.json` 的 `name_stop` 由 218 项扩至 248 项，清理「无数 / 当即 / 纷纷」等被误判为 S 级角色的副词与泛称。
 
 ## [3.16.0] - 2026-12-29
 

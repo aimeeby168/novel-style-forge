@@ -2,12 +2,12 @@
 
 > 📌 **目前对仙侠类小说友好，其它类型后续增加。**
 
-> **novel-style-forge · v3.16.0**  
+> **novel-style-forge · v3.16.1**  
 > 一套面向中文网络小说的本地化 AI Agent Skill：把“拆文风、学写法、建档案、受控仿写”变成可复核、可回溯、可复用的工程化流水线。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-3.16.0-orange.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.16.1-orange.svg)](VERSION)
 [![No Dependencies](https://img.shields.io/badge/dependencies-stdlib--only-brightgreen.svg)](#环境要求)
 
 ---
@@ -24,6 +24,7 @@
 
 - [效果预览](#效果预览)
 - [这是什么](#这是什么)
+- [兼容的 Agent 运行环境](#兼容的-agent-运行环境)
 - [核心能力](#核心能力)
 - [仓库结构](#仓库结构)
 - [环境要求](#环境要求)
@@ -112,6 +113,29 @@
 
 > 项目中文名：《短中长篇小说文风深度拆解》  
 > 仓库名 / Skill 标识：`novel-style-forge`
+
+---
+
+## 兼容的 Agent 运行环境
+
+不绑平台，也不挑 Agent 品牌。这个 Skill 的本体只有两样东西：一份写给人也给模型看的 `SKILL.md` 操作说明书，和一组只用 Python 标准库的脚本。宿主只要能**读本地文件**、能**执行本地命令**，就能把整套流程跑完——换谁当大脑都行，产物格式、报告页、门禁规则完全一致。
+
+| 宿主 | 接入方式 | 状态 |
+|---|---|---|
+| **豆包**（Doubao Work / 办公模式） | 把整个目录放进 workspace 的 skill 目录，重启后直接说「拆这本书的文风」 | 已实测：20 万字级到 700 万字级长篇全流程跑通 |
+| **WorkBuddy** | 同样采用 skill 目录加载，放入后由对话触发 `SKILL.md` 里的命令语义 | 支持 |
+| **DeepSeek Harness** | 两种用法：直接调用 `scripts/deep_dive.py` 等命令行入口，或把 `SKILL.md` 注册为工具说明层 | 支持 |
+| **Claude Code / Cursor / 其它 Agent 框架** | 只要有 skill/工具目录或自定义命令机制，按同一份 `SKILL.md` 挂载即可 | 通用兼容 |
+| **纯命令行（不用 Agent）** | `python -X utf8 scripts/deep_dive.py <子命令>` 手动逐条执行 | 支持 |
+
+对宿主的实际要求只有四条：
+
+1. **能执行本地命令**（Python 3.11+ 已在 PATH 上）；
+2. **能读写本地文件**（要生成拆解项目目录、读原文本）；
+3. **能容纳较长上下文或分段读取**（长篇小说建议配长上下文模型，脚本会主动切章、切段，不必一次吞全文）；
+4. **不需要联网**（脚本不发起任何网络请求，文本只留在本机）。
+
+不同宿主的差别只在"谁来编排这一串命令"：豆包/WorkBuddy 这类由 Agent 读 `SKILL.md` 自己决定顺序；DeepSeek Harness 这类可以把脚本当工具逐个调；没有 Agent 时，人按 README「快速开始」的顺序手动敲也一样出结果。
 
 ---
 
@@ -517,5 +541,5 @@ python -X utf8 scripts/preflight_check.py
 
 ## 版本
 
-当前版本：**v3.16.0**（Skill 内显示为 v3.16）。详见 [CHANGELOG.md](CHANGELOG.md) 与 [VERSION](VERSION)。
+当前版本：**v3.16.1**（Skill 内显示为 v3.16）。详见 [CHANGELOG.md](CHANGELOG.md) 与 [VERSION](VERSION)。
 
