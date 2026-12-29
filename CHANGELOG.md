@@ -17,6 +17,7 @@ Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.1`。
 - `scripts/tag_profile.py` 第 948 行 f-string 表达式内含反斜杠（PEP 701，3.12+ 才允许），导致 3.11 及以下整套 CLI 导入失败；改为先取 `badge` 变量再拼进 f-string。
 
 ### Changed
+- 效果预览按《强龙神医》最新拆解状态更新：`overview.png` 换为模块入口区（23/25 可点、秘籍卡仍为灰色待构建），`health.png` 换为 23/25 状态；新增 `enemies.png`、`enemy-system.png`、`author-profile.png` 三张页面图（0 卡占位形态），README 效果预览的折叠表由 17 项扩到 20 项，并补「占位说明」口径段。
 - CI 矩阵由 `3.9 / 3.13` 调整为 `3.11 / 3.13`（ubuntu + windows 共 4 个 job），`actions/checkout@v4 → v7`、`actions/setup-python@v5 → v7`；README 徽章与「环境要求」统一为 Python 3.11+，并注明 3.9 已于 2025-10 EOL、Actions 镜像不再提供。
 - 角色图谱停用词表 `assets/character-taxonomy.json` 的 `name_stop` 由 218 项扩至 248 项，清理「无数 / 当即 / 纷纷」等被误判为 S 级角色的副词与泛称。
 
