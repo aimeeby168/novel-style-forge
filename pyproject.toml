@@ -1,0 +1,23 @@
+[project]
+name = "novel-style-forge"
+version = "3.16.0"
+description = "中文短中长篇小说文风深度拆解与受控仿写的本地化 AI Agent Skill（仅用 Python 标准库）"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["novel", "style", "deconstruction", "pastiche", "chinese-webnovel", "agent-skill"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Chinese (Simplified)",
+]
+
+[tool.novel-style-forge]
+# 本目录是一个 Agent Skill，不是可安装的 Python 包：
+# 脚本以 `python -X utf8 scripts/<name>.py` 方式直接运行，不需要 pip install。
+skill-entry = "SKILL.md"
+scripts-dir = "scripts"
+python-floor-reason = "3.11 以下不支持本项目所用的 f-string 表达式规则与内置泛型写法"

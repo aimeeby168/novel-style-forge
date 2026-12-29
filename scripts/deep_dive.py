@@ -41,6 +41,15 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+# 环境守卫：3.9/3.10 会在导入期语法报错，先给一句人话再退出。
+if sys.version_info < (3, 11):
+    sys.stderr.write(
+        "[FAIL] 环境要求不满足：需要 Python 3.11 及以上，当前为 %d.%d.%d。\n"
+        "       本项目使用 3.11+ 语法，3.9/3.10 会直接语法报错；请升级 Python 后重试（详见 README「环境要求」）。\n"
+        % (sys.version_info.major, sys.version_info.minor, sys.version_info.micro)
+    )
+    raise SystemExit(1)
+
 import style_forge as sf
 import book_scan as bs
 import enemy_audit as ea

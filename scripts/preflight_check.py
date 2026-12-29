@@ -31,8 +31,22 @@ from pathlib import Path
 from typing import List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
+
+MIN_PYTHON = (3, 11)
+if sys.version_info < MIN_PYTHON:
+    sys.stderr.write(
+        "[FAIL] 环境要求不满足：需要 Python %d.%d 及以上，当前为 %d.%d.%d。\n"
+        "       本项目使用 3.11+ 语法（f-string 表达式规则、内置泛型等），"
+        "3.9/3.10 会在导入阶段直接语法报错。\n"
+        "       请升级 Python 后重试，详见 README「环境要求」。\n"
+        % (MIN_PYTHON[0], MIN_PYTHON[1],
+           sys.version_info.major, sys.version_info.minor, sys.version_info.micro)
+    )
+    raise SystemExit(1)
+
 REQUIRED = [
     "README.md", "LICENSE", "VERSION", "CHANGELOG.md", "CONTRIBUTING.md",
+    "pyproject.toml",
     "CODE_OF_CONDUCT.md", "SECURITY.md", "SKILL.md", ".gitignore",
     ".github/workflows/validate.yml", "docs/DIRECTORY_STRUCTURE.md",
     "docs/RELEASE_CHECKLIST.md", "docs/GITHUB_PUBLISH_GUIDE.md",
