@@ -16,6 +16,7 @@ Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.1`。
 - 新增 `pyproject.toml`：声明 `requires-python = ">=3.11"`、MIT 许可与 3.11/3.12/3.13 分类器，并注明本目录为 Agent Skill、无需 `pip install`；同时纳入 preflight 必需文件清单。
 
 ### Fixed
+- `scripts/martial_atlas.py` 门派/势力概览的构建时机错误：原来只在自动层扫完后算一次，人工卡 / 秘籍卡合并到 `arts` 之后不重算，于是出现「已有 30 部秘籍归属、势力却显示 0」。现抽成 `_build_factions()`，人工卡合并后再算一遍；同时保留世界势力表漏收的小门派/家族（标记 `source=人工卡/秘籍卡归属`），并过滤「座大殿 / 户人家 / 第五层」这类截断词位。示例书效果：势力 `0 → 24`、武学 `40 → 56`、秘籍载体 `7 → 37`、传承谱系 `0 → 117`、关系边 `1 → 65`、缺口 `41 → 26`。
 - 补环境守卫：`scripts/preflight_check.py` 与 `scripts/deep_dive.py` 在导入本地模块前检测解释器版本，低于 3.11 时直接输出中文提示并 `exit 1`，不再让用户只看到 `f-string expression part cannot include a backslash` 这类语法报错。
 - `scripts/tag_profile.py` 第 948 行 f-string 表达式内含反斜杠（PEP 701，3.12+ 才允许），导致 3.11 及以下整套 CLI 导入失败；改为先取 `badge` 变量再拼进 f-string。
 
@@ -25,6 +26,7 @@ Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.1`。
 - 示例拆解从 23/25 提升到 24/25：把原文里能取证的功法逐部写成 `deep-dive/inputs/martial-manuals.json`，`manual build --input --strict` 校验 0 错误 0 警告，规模从 3 部扩到 **18 部**（63 境界、40 招式、39 条风险、46 个钩子）；README 的秘籍图说明同步改为 18 部，并列出仍待补的 12 部功法与补法。
 - 示例拆解第三轮（全量）：秘籍卡从 18 部续补到 **30 部**（99 境界、64 招式、63 条风险、70 个钩子、64 条克制关系），`manual build --strict` 仍 0 错误 0 警告；`martial-manual.png` 与 `overview.png` 按 30 部版重截；README 秘籍说明与「占位说明」数字同步，原“仍待补 12 部”一段改为全量口径段（150 条候选的判定账）。
 - 示例拆解补「覆盖率审计」产物：`deep-dive/coverage/manual-coverage.md`（150 条候选逐条定性）与 `deep-dive/inputs/manual-coverage-verdict.json`（merge 6 / non_manual 20 / noise 61 / pending 37 的判定表）；`deep_dive.py health` 与 `index` 重算后仍为模块 24/25、HTML 26 个、孤儿页 0、失效链接 0，`project check --strict` 返回 0。
+- 武学体系补人工卡 `deep-dive/martial/cards.json`：把 30 部秘籍的势力归属、84 条传承、64 条克制关系同步进 martial 层，`martial scan --cards --strict` 返回 0；`martial.png` 重截为 56 武学 / 24 势力版，README 预览表同步。
 - CI 矩阵由 `3.9 / 3.13` 调整为 `3.11 / 3.13`（ubuntu + windows 共 4 个 job），`actions/checkout@v4 → v7`、`actions/setup-python@v5 → v7`；README 徽章与「环境要求」统一为 Python 3.11+，并注明 3.9 已于 2025-10 EOL、Actions 镜像不再提供。
 - 角色图谱停用词表 `assets/character-taxonomy.json` 的 `name_stop` 由 218 项扩至 248 项，清理「无数 / 当即 / 纷纷」等被误判为 S 级角色的副词与泛称。
 

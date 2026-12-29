@@ -99,7 +99,7 @@ python -X utf8 scripts/coverage_audit.py manual \
 | 方位交互地图 | 东南西北分布，点地点看所在地全部角色 | [world-compass](docs/preview/qlsn/world-compass.png) |
 | 种族·阶层·服化道 | 四维种族、组织阶梯、人生阶段、服装阶段卡与一致性审计 | [identity](docs/preview/qlsn/identity.png) |
 | 装备与系统 | 30 件武器、28 件饰品、11 类货币/载体、角色阶段配置 | [systems](docs/preview/qlsn/systems.png) |
-| 武学体系 | 武学、门派、秘籍、传承、克制、代价反噬与剧情钩子 | [martial](docs/preview/qlsn/martial.png) |
+| 武学体系 | 武学 56（含 16 部秘籍卡并入）、门派/势力 24、秘籍载体 37、传承 117、关系 65 与剧情钩子 | [martial](docs/preview/qlsn/martial.png) |
 | 能力单元框架 v2 | 能力候选归类、路由与一张图一证据 | [capability-units](docs/preview/qlsn/capability-units.png) |
 | 武功秘籍档案卡 | 30 部原文功法、99 境界、64 招式、63 条风险，含来源/限制/代价/克制/门禁/版本钩子 | [martial-manual](docs/preview/qlsn/martial-manual.png) |
 | 百艺体系 | 24 类总纲、条目卡、上下游接口与自洽审计 | [arts](docs/preview/qlsn/arts.png) |

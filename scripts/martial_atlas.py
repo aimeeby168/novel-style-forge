@@ -358,6 +358,60 @@ def _extract_relation_hits(sent: str, names: List[str]) -> List[Tuple[str, str, 
     return hits
 
 
+def _build_factions(arts: List[Dict[str, Any]], factions: List[Dict[str, Any]],
+                    used_factions: set) -> List[Dict[str, Any]]:
+    """汇总门派/势力：世界势力表命中的 + 人工卡/秘籍卡带出来的（世界表漏收的小门派也要保留，
+    否则“门派/势力 0”会把真实归属丢掉）。人工卡合并后需要重算，所以独立成函数。"""
+    out: List[Dict[str, Any]] = []
+    for f in factions:
+        fn = str(f["name"])
+        owns = [a for a in arts if a.get("faction_ref") == str(f.get("id") or "")]
+        if (fn in used_factions or owns) and _faction_hits(fn):
+            fields = f.get("fields") or {}
+            out.append({
+                "id": str(f.get("id") or ""), "name": fn,
+                "system_refs": [a["id"] for a in owns],
+                "signature_arts": [{"id": a["id"], "name": a["name"], "mentions": a["mentions"]}
+                                   for a in sorted(owns, key=lambda x: -x["mentions"])[:8]],
+                "inheritance_rule": wa._trim((fields.get("hierarchy") or {}).get("value", "")
+                                             if isinstance(fields.get("hierarchy"), dict) else "", 80),
+                "gate_rules": [], "relations": [],
+            })
+    known = {x["name"] for x in out}
+    extra: Dict[str, List[Dict[str, Any]]] = {}
+    for a in arts:
+        fname = str(a.get("faction_name") or "").strip()
+        if not fname or fname == FIELD_MISSING or fname.startswith("无") or fname in known:
+            continue
+        if not _faction_hits(fname):
+            continue
+        extra.setdefault(fname, []).append(a)
+    for fname, items in extra.items():
+        out.append({
+            "id": "", "name": fname,
+            "system_refs": [a["id"] for a in items],
+            "signature_arts": [{"id": a["id"], "name": a["name"], "mentions": a["mentions"]}
+                               for a in sorted(items, key=lambda x: -x["mentions"])[:8]],
+            "inheritance_rule": "", "gate_rules": [], "relations": [],
+            "source": "人工卡/秘籍卡归属",
+        })
+    if not out:
+        for f in factions[:12]:
+            out.append({"id": str(f.get("id") or ""), "name": str(f.get("name") or ""), "system_refs": [],
+                        "signature_arts": [], "inheritance_rule": "", "gate_rules": [], "relations": []})
+    return out
+
+
+def _faction_hits(name: str) -> bool:
+    """过滤不是门派/势力的截断词（座大殿 / 户人家 / 什么会 这类世界层噪声）。"""
+    s = (name or "").strip()
+    if not s or len(s) < 2:
+        return False
+    if s[0] in "座件名什么户位条只":
+        return False
+    return True
+
+
 def analyze(source: str, book_map_path: str, out_dir: Path, world_arg: str = "", chars_arg: str = "",
             systems_arg: str = "", arts_arg: str = "", exclude_arg: str = "", cards_arg: str = "") -> Dict[str, Any]:
     src = Path(source)
@@ -786,24 +840,7 @@ def analyze(source: str, book_map_path: str, out_dir: Path, world_arg: str = "",
                 art["relation_refs"].append(r["id"])
 
     # ---------- 门派武学概览 ----------
-    faction_summary: List[Dict[str, Any]] = []
-    for f in factions:
-        fn = str(f["name"])
-        owns = [a for a in arts if a["faction_ref"] == str(f.get("id") or "")]
-        if fn in used_factions or owns:
-            fields = f.get("fields") or {}
-            faction_summary.append({
-                "id": str(f.get("id") or ""), "name": fn,
-                "system_refs": [a["id"] for a in owns],
-                "signature_arts": [{"id": a["id"], "name": a["name"], "mentions": a["mentions"]} for a in sorted(owns, key=lambda x: -x["mentions"])[:8]],
-                "inheritance_rule": wa._trim((fields.get("hierarchy") or {}).get("value", "") if isinstance(fields.get("hierarchy"), dict) else "", 80),
-                "gate_rules": [], "relations": [],
-            })
-    if not faction_summary:
-        # 未识别势力时也保留世界势力表前 12 个作为“无武学线索”的对照
-        for f in factions[:12]:
-            faction_summary.append({"id": str(f.get("id") or ""), "name": str(f.get("name") or ""), "system_refs": [],
-                                    "signature_arts": [], "inheritance_rule": "", "gate_rules": [], "relations": []})
+    faction_summary = _build_factions(arts, factions, used_factions)
 
     # ---------- 缺口与建议 ----------
     gaps: List[Dict[str, Any]] = []
@@ -851,6 +888,9 @@ def analyze(source: str, book_map_path: str, out_dir: Path, world_arg: str = "",
     rep["manual"]["cards_invalid"] = len(invalid_cards)
     if valid_cards:
         _manual_apply(rep, valid_cards)
+        # 人工卡带来新的势力归属，门派概览要重算，否则仍显示 0
+        rep["factions"] = _build_factions(rep["arts"], factions, used_factions)
+        rep["summary"]["factions"] = len(rep["factions"])
     if invalid_cards:
         rep["warnings"].append(f"有 {len(invalid_cards)} 张无效人工卡未合并；请检查 title 与卡片段。")
     if not valid_cards:
