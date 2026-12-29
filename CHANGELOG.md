@@ -6,6 +6,9 @@ Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.1`。
 ## [3.16.1] - 2026-12-29
 
 ### Added
+- 新增 `scripts/coverage_audit.py`（全量覆盖率审计）：扫全书候选 → 与出卡 JSON 对表 → 用判定表逐条定性（出卡 / 合并 / 非本类 / 噪声 / 待补），输出 `*coverage.md` 报告；**判定率非 100% 返回 1**，把“只写几部就交付”变成过不去的门禁。参数 `--source / --inputs / --verdict / --min-count / --write / --json / --no-fail`，退出码 `0` 全覆盖 / `1` 有候选没结论 / `2` 参数或文件错。
+- `SKILL.md` 新增核心铁律第 11 条「全量优先，禁止抽样交付」与独立小节「全量交付铁律（不可抽样）」：四步硬流程（全量候选 → 逐条定性 → 硬门禁 → 交付带账）、门禁命令、禁止清单；质量门禁新增“全量交付已交账”检查项；frontmatter 补触发语（用户强调“每次拆解必须全量/不许抽样”时走该流程）。
+- README 新增「全量交付铁律（v3.16.1）」章节：四条规矩 + 示例书实测表（候选 150 / 出卡 30 / 并入 6 / 非本类 20 / 噪声 61 / 待补 37 / 未判定 0 / 判定率 100%）+ 门禁命令；核心能力表新增「全量覆盖率审计」一行。
 - 新增 `scripts/check_update.py`：比对本地 `VERSION` 与 GitHub 最新 Release，支持 `--json` / `--quiet`（有新版本才 exit 1）/ `--force` / `--ttl`。这是全仓库唯一的联网脚本，只请求 `GET /repos/<repo>/releases/latest` 读公开版本号，不上传任何本地文本；结果缓存 24 小时于 `.forge/update-check.json`。退出码 `0` 已最新 / `1` 有新版本 / `2` 检查失败（离线、限流、404），联网失败时不谎报"已是最新"。
 - `scripts/preflight_check.py` 新增 `--check-update` 开关：本地自检通过后顺带查一次版本，联网失败只提示、不影响自检结论；默认仍完全离线，CI 四个 job 不受影响。
 - README 新增「检查和更新」章节，`SKILL.md` 新增「版本与更新检查」小节并在 frontmatter 补触发语（用户问"有没有新版本 / 怎么更新"时先跑 `check_update.py --json`）。
@@ -20,6 +23,8 @@ Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.1`。
 - 效果预览按《强龙神医》最新拆解状态更新（第一轮）：`overview.png` 换为模块入口区，`health.png` 换为当时状态；新增 `enemies.png`、`enemy-system.png`、`author-profile.png` 三张页面图（0 卡占位形态），README 折叠表由 17 项扩到 20 项，并补「占位说明」口径段。
 - 效果预览第二轮：`overview.png` 换为完整模块入口区（1400×1500，24/25 可点、只剩 1 张灰卡），`health.png` 换为 24/25 状态；新增 `martial-manual.png` 作为第 7 张主页图（3 部真实秘籍的档案页），README 折叠表补「武功秘籍档案卡」一项（21 项），并把「占位说明」改为"秘籍卡已出、只剩 300 字验货样例是灰位"。
 - 示例拆解从 23/25 提升到 24/25：把原文里能取证的功法逐部写成 `deep-dive/inputs/martial-manuals.json`，`manual build --input --strict` 校验 0 错误 0 警告，规模从 3 部扩到 **18 部**（63 境界、40 招式、39 条风险、46 个钩子）；README 的秘籍图说明同步改为 18 部，并列出仍待补的 12 部功法与补法。
+- 示例拆解第三轮（全量）：秘籍卡从 18 部续补到 **30 部**（99 境界、64 招式、63 条风险、70 个钩子、64 条克制关系），`manual build --strict` 仍 0 错误 0 警告；`martial-manual.png` 与 `overview.png` 按 30 部版重截；README 秘籍说明与「占位说明」数字同步，原“仍待补 12 部”一段改为全量口径段（150 条候选的判定账）。
+- 示例拆解补「覆盖率审计」产物：`deep-dive/coverage/manual-coverage.md`（150 条候选逐条定性）与 `deep-dive/inputs/manual-coverage-verdict.json`（merge 6 / non_manual 20 / noise 61 / pending 37 的判定表）；`deep_dive.py health` 与 `index` 重算后仍为模块 24/25、HTML 26 个、孤儿页 0、失效链接 0，`project check --strict` 返回 0。
 - CI 矩阵由 `3.9 / 3.13` 调整为 `3.11 / 3.13`（ubuntu + windows 共 4 个 job），`actions/checkout@v4 → v7`、`actions/setup-python@v5 → v7`；README 徽章与「环境要求」统一为 Python 3.11+，并注明 3.9 已于 2025-10 EOL、Actions 镜像不再提供。
 - 角色图谱停用词表 `assets/character-taxonomy.json` 的 `name_stop` 由 218 项扩至 248 项，清理「无数 / 当即 / 纷纷」等被误判为 S 级角色的副词与泛称。
 
