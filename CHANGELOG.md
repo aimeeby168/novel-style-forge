@@ -6,6 +6,9 @@ Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.1`。
 ## [3.16.1] - 2026-12-29
 
 ### Added
+- 新增 `scripts/check_update.py`：比对本地 `VERSION` 与 GitHub 最新 Release，支持 `--json` / `--quiet`（有新版本才 exit 1）/ `--force` / `--ttl`。这是全仓库唯一的联网脚本，只请求 `GET /repos/<repo>/releases/latest` 读公开版本号，不上传任何本地文本；结果缓存 24 小时于 `.forge/update-check.json`。退出码 `0` 已最新 / `1` 有新版本 / `2` 检查失败（离线、限流、404），联网失败时不谎报"已是最新"。
+- `scripts/preflight_check.py` 新增 `--check-update` 开关：本地自检通过后顺带查一次版本，联网失败只提示、不影响自检结论；默认仍完全离线，CI 四个 job 不受影响。
+- README 新增「检查和更新」章节，`SKILL.md` 新增「版本与更新检查」小节并在 frontmatter 补触发语（用户问"有没有新版本 / 怎么更新"时先跑 `check_update.py --json`）。
 - README 新增「兼容的 Agent 运行环境」章节：说明本 Skill 不绑定平台，豆包（Doubao Work / 办公模式）、WorkBuddy、DeepSeek Harness 以及 Claude Code / Cursor 等通用 Agent 框架均可接入，并列出宿主需满足的四条硬要求（可执行本地命令、可读写本地文件、可容纳分段读取、无需联网）。
 - 新增 `pyproject.toml`：声明 `requires-python = ">=3.11"`、MIT 许可与 3.11/3.12/3.13 分类器，并注明本目录为 Agent Skill、无需 `pip install`；同时纳入 preflight 必需文件清单。
 

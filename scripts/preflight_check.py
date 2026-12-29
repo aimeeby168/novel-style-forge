@@ -5,6 +5,7 @@
 用法：
     python -X utf8 scripts/preflight_check.py
     python -X utf8 scripts/preflight_check.py --quiet
+    python -X utf8 scripts/preflight_check.py --check-update   # 额外联网比对最新 Release（默认不做）
 
 检查项：
 1. 必要仓库文件是否存在（README/LICENSE/VERSION/CHANGELOG/CONTRIBUTING/SKILL.md 等）
@@ -16,7 +17,7 @@
 7. scripts/*.py 是否含明显个人绝对路径（提醒项，不失败）
 8. 核心 CLI 的 --help 是否可运行
 
-退出码：0 全部通过；1 存在失败项。
+退出码：0 全部通过；1 存在失败项。`--check-update` 只打印版本信息，不影响退出码。
 """
 from __future__ import annotations
 
@@ -60,6 +61,7 @@ REQUIRED = [
     "scripts/style_thresholds.py", "scripts/style_spec.py", "scripts/report_policy.py", "scripts/coach.py",
     "scripts/discovery_utils.py", "scripts/enemy_discovery.py", "scripts/capability_discovery.py", "scripts/evidence_pack.py",
     "scripts/project_space.py",
+    "scripts/check_update.py",
     "scripts/config_loader.py", "scripts/text_structure.py", "scripts/book_profile.py", "scripts/evolve.py",
     "scripts/timeline_atlas.py", "assets/timeline-taxonomy.json", "references/27-timeline-atlas.md",
     "scripts/human_texture.py", "scripts/human_texture_full.py", "assets/human-texture-taxonomy.json",
@@ -167,9 +169,32 @@ def check() -> Tuple[List[str], List[str]]:
     return errors, warnings
 
 
+def report_update(quiet: bool) -> None:
+    """按需调用 check_update.py；联网失败只提示，不影响自检结论。"""
+    p = ROOT / "scripts" / "check_update.py"
+    if not p.is_file():
+        if not quiet:
+            print("[WARN] 未找到 scripts/check_update.py，跳过版本检查")
+        return
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    r = subprocess.run([sys.executable, "-X", "utf8", str(p)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       cwd=str(ROOT), env=env)
+    out = (r.stdout or "").strip()
+    err = (r.stderr or "").strip()
+    if not quiet:
+        print("-" * 48)
+        if out:
+            print(out)
+        if err:
+            print(err)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="novel-style-forge 仓库提交前自检")
     ap.add_argument("--quiet", action="store_true", help="只输出失败项")
+    ap.add_argument("--check-update", action="store_true",
+                    help="额外联网比对 GitHub 最新 Release（默认不做，离线环境可忽略）")
     args = ap.parse_args()
     errors, warnings = check()
     if not args.quiet:
@@ -188,6 +213,8 @@ def main() -> int:
         print(f"[OK] 必要文件、版本号、frontmatter、Python 语法、JSON 资源、CLI 自检全部通过")
         if warnings:
             print(f"[OK] 共 {len(warnings)} 条提醒（不阻塞提交）")
+    if args.check_update:
+        report_update(args.quiet)
     return 0
 
 

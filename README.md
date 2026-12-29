@@ -29,6 +29,7 @@
 - [仓库结构](#仓库结构)
 - [环境要求](#环境要求)
 - [安装](#安装)
+- [检查更新](#检查更新)
 - [快速开始](#快速开始)
 - [功能说明](#功能说明)
 - [输出产物](#输出产物)
@@ -329,6 +330,26 @@ python -X utf8 scripts/preflight_check.py
 ```
 
 > 所有脚本都支持从任意工作目录执行，不依赖当前路径。
+
+---
+
+## 检查更新
+
+全仓库只有 `scripts/check_update.py` 会联网，而且必须显式调用；拆解、扫描、自检的默认路径全部离线。
+
+```bash
+python -X utf8 scripts/check_update.py            # 本地 vs 最新 Release，人类可读
+python -X utf8 scripts/check_update.py --json      # 机器可读，供自动化解析
+python -X utf8 scripts/check_update.py --quiet     # 静默：有新版本才 exit 1，适合挂定时任务
+python -X utf8 scripts/check_update.py --force     # 忽略缓存，立即联网
+python -X utf8 scripts/preflight_check.py --check-update   # 自检跑完后顺带查一次
+```
+
+- **只打一个接口**：`GET /repos/aimeeby168/novel-style-forge/releases/latest`，只读取公开版本号，不上传任何本地文本、小说内容或统计信息。
+- **缓存 24 小时**：结果写 `.forge/update-check.json`，`--ttl 6` 可改有效期；未登录的 GitHub API 限 60 次/小时，走缓存完全够用。
+- **退出码**：`0` 已是最新 / `1` 有新版本 / `2` 检查失败（离线、限流、404），脚本不会因为联网失败而谎报"已是最新"。
+- **更新方式**：git 安装用 `git -C <skill 目录> pull`；zip 安装下载对应 Release 的 `novel-style-forge-vX.Y.Z.zip` 覆盖本目录即可（`VERSION` 与 `SKILL.md` 会一起换）。
+- **零代码的提醒**：在仓库页点 `Watch` → `Custom` → 只勾 `Releases`，每次发版 GitHub 会发邮件通知。
 
 ---
 
