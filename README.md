@@ -97,7 +97,7 @@ python -X utf8 scripts/coverage_audit.py manual \
 | 全局时间线 | 主线阶段、关键节点、世界历史年表（故事时间 + 揭示顺序） | [timeline](docs/preview/qlsn/timeline.png) |
 | 世界地图与势力 | 65 个地点、50 个势力、边界关系与剧情关联 | [world-map](docs/preview/qlsn/world-map.png) |
 | 方位交互地图 | 东南西北分布，点地点看所在地全部角色 | [world-compass](docs/preview/qlsn/world-compass.png) |
-| 种族·阶层·服化道 | 四维种族、组织阶梯、人生阶段、服装阶段卡与一致性审计 | [identity](docs/preview/qlsn/identity.png) |
+| 种族·阶层·服化道 | 四维种族 22、组织阶梯 9、人生/服装阶段 5 段（吴北 3 + 唐紫怡 2，逐条原文取证）与一致性审计 | [identity](docs/preview/qlsn/identity.png) |
 | 装备与系统 | 30 件武器、28 件饰品、11 类货币/载体、角色阶段配置 | [systems](docs/preview/qlsn/systems.png) |
 | 武学体系 | 武学 56（含 16 部秘籍卡并入）、门派/势力 24、秘籍载体 37、传承 117、关系 65 与剧情钩子 | [martial](docs/preview/qlsn/martial.png) |
 | 能力单元框架 v2 | 能力候选归类、路由与一张图一证据 | [capability-units](docs/preview/qlsn/capability-units.png) |

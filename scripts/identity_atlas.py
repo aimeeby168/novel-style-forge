@@ -19,7 +19,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-VERSION = "1.1"
+VERSION = "1.2"
 SCHEMA = "novel-style-forge/identity-atlas@1"
 _IT = cfg.load_asset("identity-taxonomy.json", {}) or {}
 ALLOWED_DIMS = tuple(_IT.get("allowed_dims") or ())
@@ -562,6 +562,116 @@ def _audit(rep: Dict[str, Any]) -> List[Dict[str, Any]]:
     return audit
 
 
+_COSTUME_GARMENT = ("旗袍", "长袍", "道袍", "僧袍", "官服", "制服", "白大褂", "衬衫", "西装", "T恤", "夹克",
+                    "风衣", "连衣裙", "牛仔裤", "马靴", "靴子", "皮鞋", "运动鞋", "斗篷", "披风", "貂裘",
+                    "兽皮", "甲胄", "战甲", "长裙", "短裙", "半身裙", "裙", "长袍子", "袍子", "衣衫", "上衣")
+_COSTUME_HAIR = ("马尾", "发髻", "长发", "短发", "卷发", "束发", "披发", "寸头", "发簪", "盘发", "短发")
+_COSTUME_ACC = ("玉簪", "耳环", "项链", "手镯", "戒指", "玉佩", "腰牌", "面具", "面纱", "披帛", "腰坠")
+_COLOR = "白黑红青紫金银灰蓝绿黄褐粉"
+_ROLE_WORDS = {"宗主", "师尊", "皇帝", "邪魔", "怪物", "长老", "掌门", "族长", "将军", "公主",
+               "圣女", "圣子", "城主", "少爷", "小姐", "先生", "前辈", "师兄", "师姐"}
+_ROLE_SUFFIX = ("宗主", "师尊", "长老", "掌门", "族长", "便", "们")
+
+
+def _auto_costume(characters: List[Dict[str, Any]], sents: Sequence[Tuple[int, str, str]],
+                  limit: int = 12) -> int:
+    """自动层服装阶段：只从“角色名 + 颜色/衣饰词”同句里抓视觉锚点，按章节位置切早/中/晚三段。
+    产出标 canon_status=原文线索、带章节与短引文；缺的字段写“原文未提及”，不补造。"""
+    if not characters:
+        return 0
+    ranked = sorted(characters, key=lambda c: -int(c.get("mentions") or 0))[:limit]
+    made = 0
+    for ch in ranked:
+        name = str(ch.get("name") or "")
+        if len(name) < 2 or name in _ROLE_WORDS or name.endswith(_ROLE_SUFFIX):
+            continue
+        hits: List[Tuple[int, str, str]] = []
+        cue_re = re.compile(
+            re.escape(name) + r".{0,4}?(穿着|身着|身穿|一身|换上|换了一身|披着|围着|系着|戴着|披了|戴了)"
+            r"(.{0,12}?)(" + "|".join(_COSTUME_GARMENT + _COSTUME_HAIR) + ")")
+        for no, _title, sent in sents:
+            if name not in sent:
+                continue
+            # 必须“角色名 + 穿衣动词 + 衣饰词”连读；同句里别人的衣服不算到本人头上
+            m = cue_re.search(sent)
+            if not m:
+                continue
+            frag = m.group(0)
+            if any(bad in frag for bad in ("那种", "级别", "一样", "似的")):
+                continue
+            hits.append((no, sent.strip(), frag))
+        if len(hits) < 3:
+            continue
+        seen = set()
+        uniq = []
+        for no, s, frag in hits:
+            key = (no, s[:30])
+            if key in seen:
+                continue
+            seen.add(key)
+            uniq.append((no, s, frag))
+        if len(uniq) < 3:
+            continue
+        lo, hi = uniq[0][0], uniq[-1][0]
+        span = max(1, hi - lo + 1)
+        buckets: List[List[Tuple[int, str, str]]] = [[], [], []]
+        for no, s, frag in uniq:
+            idx = min(2, int((no - lo) / span * 3))
+            buckets[idx].append((no, s, frag))
+        stages: List[Dict[str, Any]] = []
+        labels = ("早段", "中段", "晚段")
+        for i, bucket in enumerate(buckets):
+            if not bucket:
+                continue
+            # 选信息量最大的一句：有色 + 有衣饰词
+            def score(item: Tuple[int, str, str]) -> int:
+                _no, _s, frag = item
+                sc = 0
+                if re.search(f"[{_COLOR}]", frag):
+                    sc += 2
+                if any(g in frag for g in _COSTUME_GARMENT):
+                    sc += 1
+                if any(h in frag for h in _COSTUME_HAIR):
+                    sc += 1
+                return sc
+            no, sent, frag = max(bucket, key=score)
+            win = frag
+            outer = ""
+            m2 = re.search(f"([{_COLOR}])(.{{0,4}}?)({'|'.join(_COSTUME_GARMENT)})", win)
+            if m2:
+                outer = f"{m2.group(1)}{m2.group(2)}{m2.group(3)}"
+            else:
+                g = next((g for g in _COSTUME_GARMENT if g in win), "")
+                outer = g or "原文未提及"
+            hair = next((h for h in _COSTUME_HAIR if h in win), "原文未提及")
+            acc = next((a for a in _COSTUME_ACC if a in win), "原文未提及")
+            shoes = "马靴" if "马靴" in win else ("靴子" if "靴" in win else "原文未提及")
+            occasion = "日常（自动线索）"
+            for cue, lab in (("战", "交战/对峙"), ("宴", "宴席"), ("婚", "婚仪"), ("葬", "丧仪"),
+                             ("医", "行医/救人"), ("宗门", "宗门场合"), ("拍卖", "拍卖/交易")):
+                if cue in sent:
+                    occasion = lab + "（自动线索）"
+                    break
+            stages.append({
+                "stage_id": f"{i + 1}-{no}",
+                "label": f"阶段{i + 1}（{labels[i]}·约第{no}章）",
+                "age_text": "原文未提及", "realm": "原文未提及", "map": "原文未提及",
+                "outfit": {"outer": outer, "mid": "原文未提及", "inner": "", "bottom": "原文未提及",
+                           "shoes": shoes, "hair": hair, "accessory": acc},
+                "palette": {}, "signature_item": acc if acc != "原文未提及" else "",
+                "occasion": occasion,
+                "narrative_function": "身份/处境/心境的外化（自动线索，待人工确认）",
+                "key_events": [], "turning_point": "原文未提及",
+                "evidence": [{"chapter": no, "quote": _quote(sent, limit=44)}],
+                "canon_status": "原文线索", "source": "自动线索", "gaps": [],
+            })
+        if stages:
+            ch["stages"] = stages
+            ch["costume_auto"] = True
+            made += len(stages)
+    return made
+
+
 def analyze(source: str, book_map: str, out_dir: Path, cards_arg: str = "") -> Dict[str, Any]:
     text, src_name = _collect_source(source)
     chapters = _split_chapters(text)
@@ -571,6 +681,8 @@ def analyze(source: str, book_map: str, out_dir: Path, cards_arg: str = "") -> D
     species = _auto_species(text, sents)
     ladders = _auto_ladders(text, sents)
     chars_doc = _auto_chars(out_dir)
+    # 自动层先给服装阶段打底（只抓同句视觉锚点），人工卡再覆盖
+    _auto_costume(chars_doc["characters"], sents)
     rep: Dict[str, Any] = {
         "schema": SCHEMA, "generator": f"identity_atlas.py v{VERSION}", "generated_at": _now(),
         "meta": {"label": label, "source_file": src_name, "chapters": len(chapters), "setting_mode": _detect_mode(text),
