@@ -1,0 +1,458 @@
+# 《短中长篇小说文风深度拆解》
+
+> **novel-style-forge · v3.16.0**  
+> 一套面向中文网络小说的本地化 AI Agent Skill：把“拆文风、学写法、建档案、受控仿写”变成可复核、可回溯、可复用的工程化流水线。
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/version-3.16.0-orange.svg)](VERSION)
+[![No Dependencies](https://img.shields.io/badge/dependencies-stdlib--only-brightgreen.svg)](#环境要求)
+
+---
+
+> **v3.12 敌方与能力单元**：新增公共发现层、敌方/对抗单元 v2、能力单元 v2（秘籍只是典籍功法子类），`enemies scan/prepare/aggregate/query/check` 与 `manual scan/build --from-scan/query/check` 全链路可跑；跨模块接入 entity_index / health_report / coach / report_policy / preflight。
+
+> **v3.16 人情味拆解（自识别 + 自动进化）**：新增 `human_texture.py` / `human_texture_full.py`，L0 通用5手法/4场景/3反例/25格schema + L1题材包 + L2单书自动添加；新手法/新场景/新反例/新称谓/新时间词自动进 L2，反馈调权，跨书复现生成 L1/L0 提议（显式确认才晋升）；接入健康总览、总入口、报告政策与仿写陪练。
+>
+> **v3.15 全局时间线与世界历史**：新增 `timeline` 模块（`timeline_atlas.py`）拆主线阶段、关键节点、演进关系与按故事时间排序的世界历史年表（单列首次揭示章与揭示顺序），接入健康总览、索引、报告政策与仿写陪练写前约束包；通用词表在 `assets/timeline-taxonomy.json`，单书覆盖与反馈走 `book-lexicon.json` + `learn record --module timeline`。
+>
+> **v3.14 去硬编码 · 自动识别 · 可进化**：P0 把书专属白名单/词表移出通用脚本（统一沉淀为 `assets/*-taxonomy.json`，单书词放项目 `_forge/book-lexicon.json`）；新增统一章节解析 `text_structure.py`（中文数字/回/节/卷/篇/Chapter N）与模块注册表 `module-registry.json`；P1 新增 `config_loader.py`、`book_profile.py`（`deep_dive.py profile`）与日期化平台快照；P2 新增反馈闭环 `evolve.py`（`deep_dive.py learn`：record/stats/rank/propose/promote/rollback/eval）与 `tests/gold/` 金标回归。
+
+## 目录
+
+- [这是什么](#这是什么)
+- [核心能力](#核心能力)
+- [仓库结构](#仓库结构)
+- [环境要求](#环境要求)
+- [安装](#安装)
+- [快速开始](#快速开始)
+- [功能说明](#功能说明)
+- [输出产物](#输出产物)
+- [注意事项与边界](#注意事项与边界)
+- [提交前检查](#提交前检查)
+- [贡献](#贡献)
+- [许可证](#许可证)
+
+---
+
+## 这是什么
+
+《短中长篇小说文风深度拆解》是一个可本地运行的 **AI Agent Skill**，面向短篇、中篇、长篇中文小说（尤其番茄小说等网文章节体），提供从全书测绘到逐章写作的全链路工具：
+
+- **拆得清**：全书结构、黄金开篇、角色图谱、场景表现矩阵、写作工艺、世界地图、势力关系、装备/货币/角色阶段、武学体系、敌方 IQ、番茄标签、知识领域。
+- **路径不迷路**：按小说名统一建项目文件夹（`<输出根>/<小说名>/book-map` + `deep-dive`），根入口自动跳总览；未生成模块卡片不可点，报告里指向未生成模块的链接自动改回总览、补生成后自动恢复直链。
+- **像得有标准**：七参数文风规格卡（源书实测 ± 容差 → 试稿目标区间 + 原文短证）、300 字逐行验货、仿写陪练三阶段（同题仿写 → 异题移植 → 参数自查，不过打回重写）。
+- **写得像但不像抄**：蒸馏多文档写作 DNA，通过七道去 AI 味门禁、六项一致性门禁和原创性 n-gram 审计，受控仿写原创章节；所有深拆报告统一带“学与不学 + 版权红线”。
+- **管得住**：章节提交/回滚、伏笔矩阵、情感弧线、角色状态、连续性检查、本地 SQLite 检索。
+- **可复核**：所有自动结论都附章节与短引文；信息不足标「原文未提及」，推断标「推测/自动判断」，人工确认标「人工确认」。
+- **零外部依赖**：全部脚本仅使用 Python 标准库，无需 `pip install`，不读取网络、不上传文本。
+
+> 项目中文名：《短中长篇小说文风深度拆解》  
+> 仓库名 / Skill 标识：`novel-style-forge`
+
+---
+
+## 核心能力
+
+| 层级 / 模块 | 命令入口 | 解决的问题 | 主要产物 |
+|---|---|---|---|
+| **统一项目目录** | `deep_dive.py project init / adopt / check` | 按小说名建 `<输出根>/<小说名>/`，book-map/deep-dive 全放其下；根 index 跳转到 deep-dive 总览；检查/保护导航链接不 404 | `project.json`、`index.html`、`book-map/`、`deep-dive/` |
+| **L0 全书测绘** | `book_scan.py scan` | 几十万到几百万字先看结构：章节指标、5 阶段趋势、异常章节、角色出场 | `book-map/book-map.{json,md,html}`、`chapter-metrics.csv` |
+| **L1 抽样深拆** | `deep_dive.py prepare / aggregate` | 分层抽 30–50 章真读原文写章节卡，聚合作者底色 | `plan/`、`inputs/`、`cards/`、`author-profile.*` |
+| **黄金开篇** | `deep_dive.py opening scan` | 前 N 章为什么吸引人：钩子链、回报节奏、共情、信息控制、对白/心理专项与风险 | `opening/opening-map.*`、`opening-brief.md` |
+| **全书角色图谱** | `deep_dive.py characters scan` | 全量角色名录、S/A/B/C 分层、年龄/时间线/技能/行为智商/关系/声线/风险 | `characters/characters-map.*`、`timeline.*`、`relationships.json` |
+| **场景表现矩阵** | `deep_dive.py performance scan / query / check` | 情绪×对话对象×情境下的语气、表情、身体、行为、表里反差、OOC 禁区；写前查询与写后检查 | `characters/performance-map.*`、`performance-brief.md`、`performance-card.template.json` |
+| **剧情结构与伏笔账本** | `deep_dive.py plot scan / query / check` | 全书剧情弧、关键转折、章节事件、章末钩子、伏笔埋设-回收候选；写前检查前情/伏笔/草稿 | `plot/plot-map.*`、`plot-brief.md`、`foreshadow-ledger.md`、`plot-card.template.json` |
+| **写作工艺层** | `deep_dive.py craft scan` | 爽点六步活塞、金手指三层、仇恨供应链、货币轮转、关键词锚点、章节施工蓝图；阈值读题材配置 | `craft/craft-map.*`、`craft-brief.md` |
+| **七参数规格卡** | `deep_dive.py spec build / verify` | 把“像不像”落成 7 参数目标区间 + ≤30 字原文短证；300 字逐行验货给技术动作、提醒、改法与拟合分 | `spec/style-spec.*`、`style-spec-brief.md`、`spec/verify/verify-300.*` |
+| **仿写陪练三阶段** | `deep_dive.py coach init / brief / review / status` | 写前约束包（角色/演技/剧情/身份/武学/百艺/系统/门禁）+ 同题仿写 → 异题移植 → 参数自查；写后跨模块提示，`warn` 计入需修改，`--strict` 非通过返回 2；页面显示进度与分数趋势 | `coach/coach-map.*`、`coach/write-brief.*`、`coach/reviews/stage-N-round-R.*` |
+| **项目健康总览** | `deep_dive.py health` | 模块状态/缺 JSON/HTML/源或上游过期提醒、依赖关系、建议重跑顺序、孤儿页与失效链接 | `health/health-report.{json,md,html}` |
+| **报告政策统一注入** | `deep_dive.py` 自动 / `deep_dive.py policy` | 所有深拆 HTML/MD 追加“✅ 可以学 / ⚠️ 不要学 / 🚫 版权红线”，幂等；craft 自带政策段自动跳过 | 政策段标记 `POLICY_SECTION_START/END` |
+| **题材阈值配置** | `style_thresholds.py` / `deep_dive.py spec thresholds` | 12 个题材的七参数基线、容差、工艺阈值、陪练阈值，可编辑 | `assets/style-thresholds.json` |
+| **世界地图与势力** | `deep_dive.py world scan` | 地域/势力/边界/驻地/架构/核心人物/敌友/地形气候/地标/秘境/密室/宝藏/禁地/剧情关联 + 东/南/西/北交互图 | `world/world-map.*`、`world/world-compass.html` |
+| **系统设计** | `deep_dive.py systems scan` | 武器库、饰品系统、货币系统、角色年龄/成长阶段配置对照表；别名归并、颜色变体、设计状态判断 | `systems/system-map.*`、`system-brief.md` |
+| **武学体系** | `deep_dive.py martial scan` | 门派/帮派武学、秘籍、传承谱系、功能定位、修炼条件、等级、获取途径、克制、代价反噬、门禁保密、剧情钩子 | `martial/martial-map.*`、`martial-brief.md` |
+| **人体经脉 3D 图谱** | `deep_dive.py meridians scan` | 十二正经+奇经八脉 20 条；医武双轨 3D 交互（医学实线/武学虚线/对比）、125 要穴、脏腑关系、GB/T 12346-2021 与 WHO 口径校验 | `meridians/meridians-map.html`、`meridians-map.*`、`meridians-brief.md` |
+| **武功秘籍内容框架** | `deep_dive.py manual build` | 18 项核心字段；境界—杀伤力—代价、招式—破解—消耗、风险反噬、克制关系、门禁传承、四方认知、版本与钩子；`--strict` 校验 | `martial-manual/manual-map.*`、`manual-brief.md` |
+| **百艺体系（Arts Atlas）** | `deep_dive.py arts scan / taxonomy` | 24 类总纲（四层道/术/艺/杂 × 五域；武学 7 类 + 百艺 17 类）、五要素/不可能三角/品阶锚点/18 条接口/自洽六问；自动扫描+人工卡合并，`--strict` 门禁 | `arts/arts-map.*`、`arts-brief.md`、`arts-card.template.json`、`arts/arts-taxonomy.html` |
+| **统一实体索引** | `deep_dive.py index` | 跨模块名称/别名/变体 → ID 对照，项目总入口 HTML，排查同名不同类实体 | `entity-index.json`、`index.html` |
+| **L2 专题取证** | `deep_dive.py themes` | 全书专题检索取证，交叉验证抽样结论 | `themes/theme-evidence.*` |
+| **敌方与 IQ 审计** | `deep_dive.py enemies scan / aggregate / iq` | 敌方/对手候选扫描、阵营卡聚合、行为智商与决策质量审计 | `enemies/enemy-system.*`、`iq-report.*` |
+| **番茄标签画像** | `deep_dive.py tags scan` | 频道/主分类/阅读标签/内容标签候选、阶段漂移、按番茄上限收敛表单 | `tags/tag-profile.*`、`tag-form-fit.md` |
+| **知识领域拆解** | `deep_dive.py knowledge scan` | 6 大类学科分布、硬软叙事、补课清单、官方免费参考目录、知识→剧情用法 | `knowledge/knowledge-map.*`、`knowledge-*.md` |
+| **写作 DNA 蒸馏** | `writing_dna.py distill` | 自动抽样生成文风基线、语言/结构/视角/视觉 DNA 草稿 | `style/style-profile.json`、`writing-dna.auto.md` |
+| **门禁与原创性** | `gate_audit.py` / `originality.py` | 七道去 AI 味门禁、六项一致性、角色 OOC、术语、连续 n-gram 重合审计 | `gate.{md,json,html}`、`originality.*` |
+| **章节管理** | `chapter_commit.py` | 提交、回滚、备份、状态、伏笔矩阵、情感弧线刷新 | `status.md`、`commit.json`、`.forge/` |
+| **本地检索** | `search_index.py` | SQLite + 中文二元组检索正文/角色/事实/伏笔/摘要/DNA | `.forge/search.sqlite` |
+| **短剧流水线** | `shortdrama.py` | 短剧五类 JSON、质量门、分镜表、Seedance/H3 导出 | `adapters/shortdrama/` |
+
+---
+
+## 仓库结构
+
+```text
+novel-style-forge/
+├── README.md                     # 项目说明（本文件）
+├── LICENSE                       # MIT 许可证
+├── VERSION                       # 语义化版本号
+├── CHANGELOG.md                  # 版本变更记录
+├── CONTRIBUTING.md               # 贡献指南
+├── CODE_OF_CONDUCT.md            # 行为准则
+├── SECURITY.md                   # 安全与隐私说明
+├── SKILL.md                      # ★ Skill 主入口与完整工作流（Agent 必读）
+├── .gitignore
+├── .gitattributes
+├── .editorconfig
+├── .github/
+│   ├── workflows/validate.yml    # CI：语法 / 资源 / 结构自检
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── ISSUE_TEMPLATE/
+│       ├── bug_report.yml
+│       └── feature_request.yml
+├── docs/
+│   ├── DIRECTORY_STRUCTURE.md    # 目录与文件详细结构说明（本仓库全量文件）
+│   ├── GITHUB_PUBLISH_GUIDE.md   # 上传 GitHub 与发版步骤
+│   └── RELEASE_CHECKLIST.md      # 提交前检查清单
+├── scripts/                      # 29 个核心脚本 + 仓库自检脚本
+│   ├── style_forge.py
+│   ├── writing_dna.py
+│   ├── book_scan.py
+│   ├── deep_dive.py              # 专业模块统一入口
+│   ├── opening_audit.py
+│   ├── character_atlas.py
+│   ├── craft_audit.py
+│   ├── world_atlas.py
+│   ├── compass_map.py
+│   ├── system_atlas.py
+│   ├── martial_atlas.py
+│   ├── performance_atlas.py      # v3.3 场景表现矩阵
+│   ├── plot_atlas.py             # v3.4 剧情结构与伏笔账本
+│   ├── style_thresholds.py       # v3.5 题材阈值配置读取/校验
+│   ├── style_spec.py             # v3.5 七参数规格卡 + 300 字逐行验货
+│   ├── report_policy.py          # v3.5 全报告政策统一注入
+│   ├── coach.py                  # v3.11 仿写陪练三阶段 + 跨模块写前包/写后检查
+│   ├── health_report.py          # v3.11 项目健康总览：模块状态/过期/孤儿页/依赖与重跑顺序
+│   ├── project_space.py          # v3.6 按小说名建统一项目文件夹 + 导航保护/检查
+│   ├── meridian_atlas.py         # v3.7 人体经脉医武双轨 3D 交互图谱（零依赖 Canvas 3D）
+│   ├── manual_forge.py           # v3.10 武功秘籍内容框架：校验与档案卡（境界—杀伤力—代价/招式破解）
+│   ├── arts_atlas.py             # v3.10 百艺体系 24 类总纲：自动扫描 + 人工卡合并 + 五域矩阵/接口/自洽审计
+│   ├── identity_atlas.py         # v3.10 种族·阶层·人生阶段·服化道图谱：四维种族/组织阶梯/服装阶段/一致性审计
+│   ├── entity_index.py
+│   ├── enemy_audit.py
+│   ├── tag_profile.py
+│   ├── knowledge_map.py
+│   ├── gate_audit.py
+│   ├── originality.py
+│   ├── chapter_commit.py
+│   ├── search_index.py
+│   ├── shortdrama.py
+│   └── preflight_check.py        # 仓库提交前自检
+├── references/                   # 22 份按需加载的方法论手册
+│   ├── 01-github-capability-map.md
+│   ├── 02-style-analysis.md
+│   ├── 03-role-engine.md
+│   ├── 04-narrative-continuity.md
+│   ├── 05-deai-and-validation.md
+│   ├── 06-prompt-templates.md
+│   ├── 07-genre-profiles.md
+│   ├── 08-enemy-system-and-iq.md
+│   ├── 09-tomato-tag-profile.md
+│   ├── 10-knowledge-domains.md
+│   ├── 11-opening-audit.md
+│   ├── 12-character-atlas.md
+│   ├── 13-craft-playbook.md
+│   ├── 14-world-atlas.md
+│   ├── 15-system-atlas.md
+│   ├── 16-martial-atlas.md
+│   ├── 17-performance-atlas.md
+│   ├── 18-plot-atlas.md
+│   ├── 19-style-spec-and-coach.md
+│   ├── 20-project-workspace.md
+│   ├── 21-meridians-and-3d-body.md
+│   ├── 22-martial-manual-framework.md
+│   └── 23-arts-atlas.md
+│     ├── 24-costume-identity-lifecycle.md # v3.10 种族·阶层·人生阶段·服化道连续性
+│     └── 25-coach-integration-and-health.md # v3.11 陪练跨模块闭环/健康总览/双版本口径
+└── assets/
+    ├── lexicons.json             # AI 套路词表
+    ├── genre-profiles.json       # 12 套题材画像
+    ├── tomato-tags.json          # 番茄男频/女频标签清单与上限
+    ├── tomato-tag-lexicon.json   # 番茄标签同义词/语境词库
+    ├── knowledge-domains.json    # 知识领域词库
+    ├── knowledge-sources.json    # 官方免费参考目录
+    ├── style-thresholds.json     # v3.5 题材阈值配置（七参数/工艺/陪练）
+    ├── meridians-data.json       # v3.7 人体经脉数据（20 经 / 125 个 3D 要穴 / 医武双路线）
+    ├── martial-manual-template.json # v3.10 武功秘籍空白模板（18 项核心字段）
+    ├── martial-manual-example.json  # v3.10 武功秘籍原创示例《玄河九转诀》
+├── arts-taxonomy.json            # v3.10 百艺体系 24 类总纲（四层×五域/五要素/品阶/接口）
+├── arts-carrier-template.json     # v3.10 百艺载体模板（丹方/阵图/符谱/曲谱等）
+├── costume-card.template.json     # v3.10 服化道与角色阶段卡模板
+├── identity-card.template.json    # v3.10 种族·阶层·人生阶段卡模板
+    ├── project-template/         # 新小说项目模板
+    └── shortdrama-template/      # 短剧五类 JSON 模板
+├── examples/
+│   └── martial-manual/         # v3.10 示例产物：manual-map.html / .md / .json、manual-brief.md
+```
+
+> 原则：**Skill 目录只放可分发内容**。不要提交小说原文、拆解试点产物（`book-map/`、`deep-dive/`、`chapters/`）、个人配置、`.env` 或任何密钥。
+>
+> 每个文件的职责、读取顺序与运行时产物目录，见 **[docs/DIRECTORY_STRUCTURE.md](docs/DIRECTORY_STRUCTURE.md)**。
+
+---
+
+## 环境要求
+
+- **Python 3.9+**（已验证 Python 3.13；仅使用标准库）
+- 操作系统：Windows / macOS / Linux
+- 文件编码：UTF-8（Windows PowerShell 建议加 `-X utf8`）
+- 无第三方依赖，无需联网、无需数据库服务
+
+---
+
+## 安装
+
+### 方式 A：作为 Agent Skill 使用（推荐）
+
+1. 克隆仓库：
+
+```bash
+git clone https://github.com/<your-name>/novel-style-forge.git
+```
+
+2. 把整个 `novel-style-forge/` 目录放入你的 AI Agent Skill 目录，例如：
+
+```text
+# 通用 Agent（以实际宿主为准）
+~/.agents/skills/novel-style-forge/
+
+# 豆包 / workspace 模式示例
+<workspace>/.user_skills/novel-style-forge/
+```
+
+3. 重启或刷新 Agent，让它读取 `SKILL.md`；之后直接说：
+
+> 帮我拆解这本小说的文风，先做全书测绘和角色图谱。
+
+### 方式 B：直接本地运行脚本
+
+```bash
+cd novel-style-forge
+python -X utf8 scripts/deep_dive.py --help
+python -X utf8 scripts/preflight_check.py
+```
+
+> 所有脚本都支持从任意工作目录执行，不依赖当前路径。
+
+---
+
+## 快速开始
+
+以下命令以 Windows PowerShell 为例；macOS / Linux 将 `$S` 改为 `./scripts`、路径改为 `/path/...` 即可。
+
+```powershell
+$S = "<项目目录>\novel-style-forge\scripts"
+$T = "<你的小说.txt>"
+$P = "<受控仿写项目目录>"      # 只写新书时用，style_forge.py init 创建
+$D = "<拆解输出根>\<小说名>"   # project init 输出里的 project_dir
+
+# 0.5 拆书第一步：按小说名建统一项目文件夹（book-map/deep-dive 都放这里）
+python -X utf8 "$S\deep_dive.py" project init $T --root "<拆解输出根>"
+
+# 1. 初始化写作项目（如果要受控仿写）
+python -X utf8 "$S\style_forge.py" init $P --title "我的新书" --genre "都市异能" --purity "神似"
+
+# 2. 全书测绘（L0）
+python -X utf8 "$S\book_scan.py" scan $T --out "$D\book-map"
+
+# 3. 核心深拆：开篇 + 角色 + 场景表现 + 工艺 + 世界 + 系统 + 武学 + 经脉
+python -X utf8 "$S\deep_dive.py" opening scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive" --chapters 10
+python -X utf8 "$S\deep_dive.py" characters scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive" --scope all
+python -X utf8 "$S\deep_dive.py" performance scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive\characters"
+python -X utf8 "$S\deep_dive.py" craft scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive"
+python -X utf8 "$S\deep_dive.py" world scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive"
+python -X utf8 "$S\deep_dive.py" systems scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive"
+python -X utf8 "$S\deep_dive.py" martial scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive"
+python -X utf8 "$S\deep_dive.py" meridians scan --out "$D\deep-dive" --name "书名"
+# 百艺体系（24 类总纲 + 自动扫描 + 人工卡）
+python -X utf8 "$S\deep_dive.py" arts scan "${TXT:-<原书txt>}" --out "$D\deep-dive" --strict
+python -X utf8 "$S\deep_dive.py" arts taxonomy --out "$D\deep-dive"
+
+# 武功秘籍框架（先把模板填到 inputs/martial-manuals.json）
+python -X utf8 "$S\deep_dive.py" manual build --input "$D\deep-dive\inputs\martial-manuals.json" --out "$D\deep-dive" --strict
+
+# 4. 七参数规格卡 + 300 字验货 + 仿写陪练（v3.5）
+python -X utf8 "$S\deep_dive.py" spec build $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive"
+python -X utf8 "$S\deep_dive.py" spec verify "$D\deep-dive" --draft "<你的试稿.txt>"
+python -X utf8 "$S\deep_dive.py" coach init "$D\deep-dive" --topic "同题练笔方向"
+python -X utf8 "$S\deep_dive.py" coach brief "$D\deep-dive"
+python -X utf8 "$S\deep_dive.py" coach review "$D\deep-dive" --stage 1 --draft "<你的试稿.txt>"
+python -X utf8 "$S\deep_dive.py" health "$D\deep-dive"
+
+# 5. 生成统一实体索引和项目总入口（每次模块成功运行会自动重建，可手动补跑）
+python -X utf8 "$S\deep_dive.py" index "$D\deep-dive"
+python -X utf8 "$S\deep_dive.py" project check $D --strict
+
+# 6. 番茄标签 + 知识领域（可选）
+python -X utf8 "$S\deep_dive.py" tags scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive"
+python -X utf8 "$S\deep_dive.py" knowledge scan $T --book-map "$D\book-map\book-map.json" --out "$D\deep-dive"
+
+# 7. 写作 DNA 蒸馏 + 立档 + 审计
+python -X utf8 "$S\writing_dna.py" distill $T --project $P --label "对标作品-作者"
+python -X utf8 "$S\style_forge.py" check-state $P
+```
+
+> 各模块的完整参数、人工卡模板与 `--strict` 用法见 [SKILL.md](SKILL.md) 及 `references/01–21`；`deep_dive.py <模块> --help` 可随时查看。
+
+### 人工卡与严格校验
+
+自动层只给原文线索；关键结论请按各模块的 `*-prompt.md` 真读原文填写 `*-card.template.json`，再合并并开启 `--strict`：
+
+```powershell
+python -X utf8 "$S\deep_dive.py" martial scan $T --book-map "$P\book-map\book-map.json" --out "$P\deep-dive" `
+  --cards "$P\deep-dive\martial\cards.json" --strict
+python -X utf8 "$S\deep_dive.py" world scan $T --book-map "$P\book-map\book-map.json" --out "$P\deep-dive" `
+  --cards "$P\deep-dive\world\cards.json" --strict
+python -X utf8 "$S\deep_dive.py" systems scan $T --book-map "$P\book-map\book-map.json" --out "$P\deep-dive" `
+  --cards "$P\deep-dive\systems\cards.json" --strict
+```
+
+### 退出码约定
+
+| 退出码 | 含义 |
+|---|---|
+| `0` | 成功 |
+| `1` | 参数 / 文件 / JSON 错误 |
+| `2` | 开启 `--strict` 或门禁检查发现必须处理的问题 |
+
+---
+
+## 功能说明
+
+### 1. 三层漏斗拆解
+
+- **L0 全书测绘**：不读大段原文，先用统计看整本结构，发现异常卷/章节。
+- **L1 抽样深拆**：分层抽 30–50 章，真读原文写章节卡，聚合作者底色。
+- **L2 专题取证**：针对具体问题全书检索，交叉验证，不靠抽样拍脑袋。
+
+### 2. 专业模块（v3.11 完整覆盖）
+
+| 模块 | 手册 | 重点 |
+|---|---|---|
+| 黄金开篇 | `references/11-opening-audit.md` | 前 10 章钩子链、回报节奏、共情、信息控制、对白/心理专项 |
+| 角色图谱 | `references/12-character-atlas.md` | 全量角色、S/A/B/C 分层、年龄、时间线、技能、行为智商、声线、风险 |
+| 场景表现矩阵 | `references/17-performance-atlas.md` | 六维模型、3×3 九宫格、语气/表情/身体/行为/反差/OOC、query 写前查询、check 写后检查 |
+| 剧情结构与伏笔账本 | `references/18-plot-atlas.md` | 全书剧情弧、关键转折、章节事件、章末钩子、伏笔埋设-回收候选、query/check 写前写后检查 |
+| 文风规格卡与陪练 | `references/19-style-spec-and-coach.md` | 七参数规格卡、300 字逐行验货、报告政策统一注入、仿写陪练三阶段（不过打回重写）、题材阈值配置 |
+| 项目文件夹与导航 | `references/20-project-workspace.md` | 按小说名建统一项目目录、根入口跳转、未生成模块不可点、失效链接自动回总览/补生成后恢复直链 |
+| 写作工艺 | `references/13-craft-playbook.md` | 六步活塞、金手指三层、仇恨供应链、货币轮转、施工蓝图 |
+| 世界地图 | `references/14-world-atlas.md` | 地域/势力/边界/驻地/架构/核心人物/敌友/地标/秘境/禁地 + 方位交互图 |
+| 装备/货币系统 | `references/15-system-atlas.md` | 武器库、饰品系统、货币系统、角色阶段配置；别名归并、颜色变体、年龄阶段修正 |
+| 武学体系 | `references/16-martial-atlas.md` | 武学 10 项必答 + 来源/代价/反噬/克制/门禁/传承/钩子/信息差/缺口 |
+| 人体经脉 3D 图谱 | `references/21-meridians-and-3d-body.md` | 20 经/362 经穴口径、125 个 3D 要穴、医学/武学/对比三模式、脏腑关系、数据来源与准确性边界；v1.1 场景回放 10 组、GB/WHO 口径切换、骨度比例、脏腑层、写作卡导出 |
+| 武功秘籍内容框架 | `references/22-martial-manual-framework.md` | 18 项核心字段、境界—杀伤力—代价、招式破解消耗、代价反噬、克制关系、门禁传承版本、四方认知、遗漏清单与 20 条写作检查 |
+| 实体索引 | `README.md` / `SKILL.md 2.2k` | 跨模块 ID/别名/变体对照 + `index.html` 项目总入口 |
+| 其他 | `references/08–10` | 敌方 IQ、番茄标签画像、知识领域与官方免费参考目录 |
+
+### 3. 文风规格卡与仿写陪练（v3.5）
+
+1. `spec build` 把源书实测的 7 个参数（句长节奏、段落留白、对话风格、声效描写配比、视角/叙述者介入、词汇偏好、情绪处理）转成试稿目标区间与 ≤30 字原文短证。
+2. `spec verify` 对试稿前 300 字逐行标技术动作、提醒与改法，给拟合分与“通过 / 需修改 / 打回重写”结论。
+3. `coach init / review` 走三阶段：同题仿写 → 异题移植（专名避让 + 原文重合检查）→ 参数自查（至少覆盖 4 个参数）；非“通过”按重写指令改完再交，`--strict` 非通过返回 2。
+4. 题材阈值在 `assets/style-thresholds.json`（12 个题材可编辑），`craft scan`、`spec build`、`coach init/review` 均支持 `--genre/--thresholds`。
+
+### 4. 仿写与质量门禁
+
+1. 蒸馏写作 DNA → 人工定稿底色（`style-soul.md`、`perspective-dna.md` 优先于自动统计）。
+2. 写前读 `status.md`、`brief.md`、角色状态、连续性与 DNA。
+3. 写后跑 `gate_audit.py`（七道去 AI 味 + 六项一致性）与 `originality.py`（连续 8/12 字重合检查）。
+4. 用 `chapter_commit.py commit` 提交，自动刷新状态/伏笔矩阵/情感弧线，并支持回滚。
+
+### 5. 短剧适配
+
+`shortdrama.py` 提供 `init / check / render / export`，生成短剧五类 JSON 与分镜表，支持导出 Seedance / H3 提示词格式。
+
+---
+
+## 输出产物
+
+每个拆书项目的典型目录（均带 HTML 报告与 JSON 数据）：
+
+```text
+<项目目录>/
+├── <小说名>/                # 用 deep_dive.py project init 按书名创建
+│   ├── index.html           # 项目根入口 → deep-dive/index.html
+│   ├── project.json         # 书名/源文件/时间
+│   ├── book-map/            # L0 全书测绘
+│   └── deep-dive/           # 全部深拆报告
+│       ├── index.html       # ★ 项目总入口（已生成模块可点，未生成灰色不可点）
+│       ├── entity-index.json
+│       ├── opening/         # 黄金开篇
+│       ├── characters/      # 角色图谱 + performance-map.html 场景表现矩阵
+│       ├── plot/            # 剧情弧/章节事件/伏笔账本 + plot-map.html + cards/
+│       ├── spec/            # 七参数规格卡 + verify/verify-300.*
+│       ├── coach/           # 陪练地图/阶段说明/复盘 reviews/
+│       ├── craft/           # 写作工艺
+│       ├── world/           # 世界地图 + world-compass.html
+│       ├── systems/         # 装备/货币/角色阶段
+│       ├── martial/         # 武学体系
+│       ├── meridians/       # 人体经脉医武双轨 3D 图谱（可离线打开）
+│       ├── martial-manual/  # 武功秘籍内容框架档案卡（manual build 生成）
+│       ├── enemies/         # 敌方与行为智商
+│       ├── tags/            # 番茄标签画像
+│       ├── knowledge/       # 知识领域
+│       ├── themes/          # L2 专题取证
+│       └── plan/ · inputs/ · cards/
+```
+
+所有 HTML 均为 **HTML5 + CSS3 + emoji + 原生 JS 自包含单文件**，离线可打开，不依赖视口淡入动画，默认展示全部内容。
+
+---
+
+## 注意事项与边界
+
+1. **自动层只是线索，不是文学定论**：分类、势力归属、关系、强弱、设计状态等自动判断均标「推测/自动判断」；信息不足统一标「原文未提及」，绝不补设定。关键结论请用人工卡 `--strict` 确认。
+2. **只分析隐含作者**：文本拆解只能分析叙述者/隐含作者的价值取向与手法，**不得推断作者现实生平、人格或隐私**。
+3. **不抄句子、不洗稿**：仿写时不得复制或近义改写对标原文的独特句子、比喻、专名组合与情节桥段；连续 12 字以上相同视为红线，由 `originality.py` 把关。
+4. **版权与合规**：请确保你有权使用输入文本；不要将他人受版权保护的小说全文、拆解产物或私密手稿提交到本仓库。示例与测试请使用公版文本或自制文本。
+5. **行为智商不是现实 IQ**：角色行为智商/决策质量只是写作层面的自动线索，不是心理测量或现实评价。
+6. **人工卡必须真读原文**：`cards/*.json` 每张必须对应真实章节；不确定就留空/写 `null`，不许为了凑满卡数编造。
+7. **本地与隐私**：脚本全程本地运行，不上传文本、不调用外部 API；请勿在公开 Issue 中粘贴未公开小说全文或敏感信息。
+8. **脚本是体温计，不是判官**：不要为了降分把文字改得机械、残缺或声线趋同；删除上限 15%/25%/35%，不得删整段、伏笔、钩子和因果锚点。
+9. **不编造运行结果**：脚本没跑就标注 `NOT RUN`，不要伪称已审计、已通过、已提交。
+
+---
+
+## 提交前检查
+
+上传 GitHub 前请至少完成：
+
+```bash
+python -X utf8 scripts/preflight_check.py
+```
+
+并对照 [docs/GITHUB_STANDARD.md](docs/GITHUB_STANDARD.md)（仓库协作规范）与 [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 逐项确认：版本号、CHANGELOG、许可证、README、无试跑产物/小说原文/密钥、JSON/脚本语法通过、CI 通过。GitHub 上传步骤见 [docs/GITHUB_PUBLISH_GUIDE.md](docs/GITHUB_PUBLISH_GUIDE.md)。
+
+---
+
+## 贡献
+
+欢迎提交 Bug、功能建议、新模块与文档改进。开始前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)、[docs/GITHUB_STANDARD.md](docs/GITHUB_STANDARD.md) 和 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+
+- Bug / 功能建议：使用 `.github/ISSUE_TEMPLATE/` 模板。
+- 代码改动：Fork → 分支 → 修改 → 跑 `preflight_check.py` → 提交 PR。
+- 新增模块：请同步更新 `SKILL.md`、本 README 功能表、`references/` 对应手册与 `CHANGELOG.md`。
+
+---
+
+## 许可证
+
+本项目采用 **MIT License**，允许任何人自由使用、复制、修改、合并、发布、分发、再授权和/或销售本项目副本，只需保留版权声明与许可声明。详见 [LICENSE](LICENSE)。
+
+> 说明：MIT 许可证覆盖本仓库代码与文档；**不授予**任何输入小说原文、第三方作品或商标的版权许可。使用者需自行确保对输入文本拥有合法使用权。
+
+---
+
+## 版本
+
+当前版本：**v3.16.0**（Skill 内显示为 v3.16）。详见 [CHANGELOG.md](CHANGELOG.md) 与 [VERSION](VERSION)。
+

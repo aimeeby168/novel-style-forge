@@ -1,0 +1,37 @@
+{
+  "template": "gray_opponent",
+  "schema": "novel-style-forge/enemy-card@2",
+  "required": ["name", "type", "tier", "core_motive", "methods", "escalation_logic", "ending", "iq_audit", "evidence_quotes"],
+  "fields": {
+    "id": "eg001",
+    "name": "灰色对手名",
+    "aliases": [],
+    "type": "person|faction",
+    "actor_type": "person",
+    "enemy_role": "gray_opponent|frenemy",
+    "tier": "阶段对手|灰色对手",
+    "facets": {
+      "cause": "利益|权力|立场|生存",
+      "threat": ["武力", "权势", "信息", "资源"],
+      "arc": {"first": 0, "active": [0, 0], "exit": 0, "payoff": 0},
+      "relation": "同阵营→潜在对手|敌→盟友|盟友→敌|亦敌亦友",
+      "defeat_mode": "未败|被收编|和解|自身逻辑",
+      "narrative_function": "理念对照|情感冲突|伏笔载体",
+      "genre_function": "原文未提及"
+    },
+    "interests": "核心利益",
+    "red_lines": "不会越过的红线",
+    "betrayal_risk": "低|中|高",
+    "turning_condition": "何时转敌/转友",
+    "temporary_alliance": "暂时合作的条件",
+    "function_in_plot": "叙事功能",
+    "decision_episodes": [],
+    "iq_audit": {
+      "scores": {"info_use": 3, "planning": 3, "risk_control": 3, "learning": 3, "reading_opponent": 3, "emotional_control": 3, "resource_management": 3, "exit_discipline": 3},
+      "dumb_moments": [],
+      "counter_evidence": [],
+      "evidence_insufficient": false
+    },
+    "evidence_quotes": [{"chapter_no": 0, "quote": "不超过30字", "why": "证明了什么"}]
+  }
+}

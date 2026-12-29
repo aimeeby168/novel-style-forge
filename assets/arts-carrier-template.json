@@ -1,0 +1,55 @@
+{
+  "schema": "novel-style-forge/arts-carrier@1",
+  "note": "百艺载体模板：丹方/阵图/符谱/毒经/机关图/兽契/曲谱/文道作品等。武学秘籍请使用 assets/martial-manual-template.json；本模板不套用五境界—五招式结构。",
+  "carriers": [
+    {
+      "id": "bc001",
+      "name": "载体名称",
+      "class_id": "dandao",
+      "type": "丹方|阵图|符谱|医经|毒经|机关图|兽契|曲谱|画作|其他",
+      "subtitle": "一句话定位（可选）",
+      "meta": {
+        "author": "",
+        "era": "",
+        "rarity": "普通|稀有|镇派|传说",
+        "completeness": "完整|残篇|伪本|改良本",
+        "media": "玉简|帛书|残卷|口传|石碑|器物铭文",
+        "canon_status": "原文线索|人工确认"
+      },
+      "faction_ref": "",
+      "faction_name": "",
+      "location_ref": "",
+      "location_name": "原文未提及",
+      "guardian_ref": "",
+      "guardian_name": "原文未提及",
+      "requirements": {
+        "realm_min": "",
+        "knowledge": "",
+        "tools": "",
+        "materials": "",
+        "environment": ""
+      },
+      "method": {
+        "steps": [],
+        "key_points": [],
+        "success_rate": "",
+        "failure_modes": []
+      },
+      "costs": [],
+      "risks": [],
+      "access": {
+        "acquisition": "师承|秘境|遗迹|任务|交易|夺经|残篇补全",
+        "unlock_conditions": [],
+        "secrecy": {
+          "level": "公开|内门|核心|绝密",
+          "rules": [],
+          "penalty": ""
+        }
+      },
+      "versions": [],
+      "lineage": [],
+      "hooks": [],
+      "evidence": []
+    }
+  ]
+}

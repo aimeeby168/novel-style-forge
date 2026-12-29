@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0",
+  "style_bible": {
+    "visual_style": "写实电影感 / 国风插画 / 赛博朋克等",
+    "tone": "整体情绪基调",
+    "palette": ["主色", "辅色", "点缀色"],
+    "lighting": "光线方案",
+    "camera": "镜头语言",
+    "negative": ["不要出现的元素"]
+  },
+  "characters": [
+    {
+      "id": "hero",
+      "ref_prompt": "角色定妆参考图提示词（外观固定特征）",
+      "outfit": "默认服装",
+      "consistency_tokens": ["固定特征 1", "固定特征 2"]
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_home",
+      "name": "地点名",
+      "ref_prompt": "场景参考图提示词",
+      "lighting": "场景光线"
+    }
+  ],
+  "props": []
+}

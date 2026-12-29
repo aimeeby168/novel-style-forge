@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0",
+  "title": "短剧名",
+  "genre": "都市",
+  "platform": "抖音 / 红果",
+  "episode_count": 60,
+  "episode_duration_sec": [60, 120],
+  "aspect_ratio": "9:16",
+  "logline": "一句话故事：主角想要什么、谁阻拦、代价是什么",
+  "adaptation_source": "",
+  "notes": ""
+}

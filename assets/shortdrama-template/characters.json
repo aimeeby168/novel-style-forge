@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.0",
+  "roles": [
+    {
+      "id": "hero",
+      "name": "角色名",
+      "address": "常用称呼",
+      "identity": "身份",
+      "goal": "想要什么",
+      "fear": "最怕什么",
+      "secret": "秘密",
+      "arc": "本剧人物弧线",
+      "voice": "说话风格/口头禅",
+      "appearance": "外观固定特征（用于美术与分镜一致性）"
+    }
+  ]
+}

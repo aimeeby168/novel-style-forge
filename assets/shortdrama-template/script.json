@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.0",
+  "episodes": [
+    {
+      "ep": 1,
+      "title": "第一集标题",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "location_id": "loc_home",
+          "time": "夜",
+          "characters": ["hero"],
+          "goal": "这场戏谁想达成什么",
+          "conflict": "阻力",
+          "turn": "转折/反转",
+          "action": ["关键动作 1", "关键动作 2"],
+          "dialogue": [
+            {
+              "speaker": "hero",
+              "line": "台词",
+              "emotion": "情绪"
+            }
+          ],
+          "hook_end": true
+        }
+      ]
+    }
+  ]
+}

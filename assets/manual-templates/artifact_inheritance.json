@@ -1,0 +1,25 @@
+{
+  "template": "artifact_inheritance",
+  "schema": "novel-style-forge/capability-unit@2",
+  "required": ["title", "type", "payload"],
+  "fields": {
+    "id": "cu003",
+    "title": "神器/器灵传承名",
+    "aliases": [],
+    "type": "artifact_inheritance",
+    "primary_class": "artifact_inheritance",
+    "facets": {"carrier": "artifact_spirit", "domain": "artifact_craft|other", "structure": "inheritance_pack", "growth": "staged"},
+    "confidence": 0.0,
+    "canon_status": "原文线索|人工确认",
+    "evidence": [{"chapter": 0, "quote": "不超过30字", "field": "naming"}],
+    "payload": {
+      "artifact": "神器本体名（本体归 systems，能力卡引用 artifact_ref）",
+      "artifact_ref": "systems 卡/武器 id（可空）",
+      "spirit": {"exists": "是|否|原文未提及", "identity": "器灵身份（原文未提及）", "awake_chapter": "原文未提及"},
+      "unlock_stages": [{"stage": "阶段名", "condition": "解锁条件", "benefit": "获得能力", "chapter": "原文未提及"}],
+      "limits": ["限制（原文未提及）"],
+      "lineage": [{"generation": 1, "person": "传承人", "status": "原文未提及"}],
+      "knowledge_state": {"truth": "原文未提及", "public_belief": "原文未提及", "protagonist_belief": "原文未提及", "enemy_belief": "原文未提及"}
+    }
+  }
+}

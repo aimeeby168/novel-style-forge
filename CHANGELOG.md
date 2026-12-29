@@ -1,0 +1,330 @@
+# Changelog
+
+本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格与语义化版本（SemVer）。
+Skill 内显示版本为 `v3.16`，仓库发布版本号为 `3.16.0`。
+
+## [3.16.0] - 2026-12-29
+
+### Added
+- 新增 `human_texture.py`（v1.0）与一键入口 `human_texture_full.py`：人情味拆解 L0/L1/L2 三层、自识别六步、25 格 schema 与 5手法×5场景采样、缺口显式标注。
+- 新增 `assets/human-texture-taxonomy.json`（L0 零专名：借物传情/留白不解释/口是心非/小动作泄密/日常烟火气；4场景；3反例；终审三问；25格字段；L1题材包）与 `assets/human-texture-learned.json`（L1/L0 晋升资产）。
+- 自动进化：新手法/新场景/新反例/新称谓/新时间词达到阈值自动写入 L2（`book-profile.json` + `book-lexicon.json` 的 `human_texture.auto_added`），反馈 reject/accept/rename 重跑即生效；确认率 Beta(2,2) 平滑调权，小样本标 `needs_review`；跨书 ledger 按 book_id 去重，≥2 本生成 L1 提议、≥3 本生成 L0 提议，`promote` 显式确认才晋升并备份/可回滚。
+- 版本化：每次扫描写 `human-texture/rules.json` 与 `run-manifest.json`，旧规则自动备份 `rules.bak-*.json`；L0 零专名自动守卫。
+- 接入 `deep_dive.py human-texture`、module-registry、entity_index 总入口、health_report、report_policy、coach 写前约束包与 review 反例提醒、preflight 与 GitHub Actions。
+- 两本小说实跑：试点《乡村神医》630章、正例4998、采样25、L2自动添加（手法9/场景7/反例6/称谓38/时间16）；《葬神刀》3591章、正例11010、采样25、L2自动添加（手法7/场景6/反例25/称谓40/时间12），跨书 L1 提议14条。
+
+## [3.15.1] - 2026-12-29
+
+### Fixed / Changed
+- 能力单元扫描（`capability_discovery.py` v2.3）接入单书自动进化：`manual scan` 现在自动读取 `book-profile.json` 题材、`book-lexicon.json` 的 `blacklist/whitelist` 与 `feedback.jsonl`（`--module capability_units/capability/manual/manual_capability`）的 `reject/accept/rename`，并在输出 `feedback_applied` 统计；重跑 `manual scan` 即生效。
+- 澄清“武功秘籍内容框架”与“能力单元框架 v2”的区别：`manual scan` 产出能力单元图与 `manual-units.json`；`manual build --from-scan` 只校验不生成 `manual-map.html`，典籍档案页需 `manual build --input <秘籍 JSON>`。`manual_forge.py` 校验完成时打印该提示。
+- 总览页缺失卡片更明确：若能力单元已扫描但典籍档案未构建，显示“能力单元已扫描；典籍档案待构建（manual build --input）”，不再只显示“尚未生成”。
+
+## [3.15.0] - 2026-12-29
+
+### Added（全局时间线与世界历史历程）
+- 新增 `scripts/timeline_atlas.py`（v1.0）与 `deep_dive.py timeline` 子命令：
+  - `scan`：主线阶段自动切分（动态规划转折边界，1–10 阶段自适应）、阶段关键节点（18 类节点、前后变化、驱动、后续线索、回忆/插叙标记）、阶段演进关系（换地图/能级跃迁/冲突升级/信息揭示/整合/推进）；
+  - 世界历史年表：按“故事时间从早到晚”排序（仅明确 ≥100 年/时代词+时期标记/传说记载+历史动作才入选，防“上古功法”等形容词噪声），标 `revealed_at_chapter` 与 `order_basis`，另出 `reveal_order` 揭示顺序；
+  - `query`（章节/阶段/关键词）与 `check`（当前阶段、上一阶段演进、近期节点、截至本章已揭示历史）；
+  - 人工卡 `--cards`（阶段可覆盖自动阶段；节点/世界历史合并标 `source=manual`）；默认读取 `<deep-dive>/timeline/cards/`（跳过模板）。
+- 新增 `assets/timeline-taxonomy.json`（v1.0）：时间线索、18 类节点及排除正则、短标签、阶段边界/演进关系、时代带、噪声过滤；单书差异走 `_forge/book-lexicon.json` 的 `timeline` 段（`extra_node_keywords / blocked_keywords / phase_ranges`）与 `learn record --module timeline` 反馈闭环。
+- 模块联动：`module-registry.json` 新增 `timeline`（priority 6、dashboard 卡片、health 跟踪）并把 `coach` 依赖追加 `timeline`；`report_policy.py` 新增 timeline “学与不学 + 版权红线”；`coach.py` 写前约束包 `write-brief.md` 增加“3.5 全局时间线与世界历史”、`coach-map.html` 增加时间线链接，review 对时代线索给 timeline info 提醒。
+- 文档：新增 `references/27-timeline-atlas.md`；同步 `VERSION / SKILL.md / README.md / docs/GITHUB_* / RELEASE_CHECKLIST / DIRECTORY_STRUCTURE` 与 `docs/DIRECTORY_STRUCTURE.md`。
+
+### 验证
+- `preflight_check.py` 通过（清 `__pycache__` 后）。
+- 《乡村神医》：630 可扫描正文章 / 6 阶段 / 200 节点 / 48 条世界历史；`project check --strict` HTML 26，孤儿 0，失效链接 0。
+- 《葬神刀》：3591 章 / 10 阶段 / 260 节点 / 80 条世界历史；`project check --strict` HTML 21，孤儿 0，失效链接 0。
+- 临时目录验证：`learn record reject --module timeline` 过滤生效；人工卡阶段覆盖 + 人工节点/历史合并且 `source=manual`；`timeline query` / `timeline check --json` 可用。
+
+## [3.14.0] - 2026-12-29
+
+### Added（P0 去书专属硬编码与统一基础层）
+- 新增 `scripts/config_loader.py`：分层配置/资产加载、单书 `book-profile.json` 与 `book-lexicon.json`、反馈 JSONL、平台快照读取。
+- 新增 `scripts/text_structure.py`：统一章节解析（阿拉伯/中文数字、章/回/节/卷/篇、Chapter N），自动评分与置信度；`book_scan`、`writing_dna`、`identity_atlas` 复用。
+- 新增 `assets/world-taxonomy.json`、`character-taxonomy.json`、`craft-taxonomy.json`、`identity-taxonomy.json`、`theme-taxonomy.json`、`module-registry.json`、`policy-defaults.json`。
+- 扩展 `assets/enemy-taxonomy.json` / `manual-taxonomy.json` 吸收 `discovery_utils`、`enemy_discovery`、`enemy_audit`、`capability_discovery` 的词表；通用资产清理《乡村神医》《葬神刀》专属实体名/白名单，单书词改由项目 `_forge/book-lexicon.json` 注入。
+- `health_report.py` / `entity_index.py` / `project_space.py` 改读 `module-registry.json`（模块、卡片、类型标签、子链接、底部导航统一注册）。
+
+### Added（P1 自动识别与单书级配置）
+- 新增 `scripts/book_profile.py` 与 `deep_dive.py profile`：自动输出章节规则/置信度、题材、平台、主角候选、命名线索、主题候选与源路径模式。
+- 新增 `assets/platform-profiles/tomato/2026-12.json` 日期化平台快照；健康报告显示快照日期与超期提醒。
+- `deep_dive.py themes` 按 `book-profile` / 标签自动启用 general 主题与命中的题材包。
+- `coach.py` 默认值改读 `policy-defaults.json`，旧 `style-thresholds.json` 覆盖仍优先生效。
+
+### Added（P2 反馈闭环、金标回归与可进化资产）
+- 新增 `scripts/evolve.py`（`deep_dive.py learn`）：`record / stats / rank / propose / diff / promote / rollback / eval`。
+- 单书反馈写入 `<项目>/deep-dive/_forge/feedback.jsonl`；`promote --apply` 默认只改本书 `book-lexicon.json` 并留备份；全局晋升需 `--global --confirm-global` 并写入 `assets/asset-changelog.json`。
+- 新增 `tests/gold/` 金标回归夹具（《乡村神医》角色 5 项、《葬神刀》能力 22 项）与 CI 冒烟快照。
+- 新增 `references/26-evolution-and-config.md`。
+
+### Verification
+- `preflight_check.py` 通过（清理 `__pycache__` 后）；两项目 `project check --strict`：孤儿页 0、失效链接 0。
+- `book_profile`：《乡村神医》633 章 / 都市修真 / 主角候选 陈阳、苏媚儿、林婉清；《葬神刀》3594 章 / 传统玄幻 / 主角候选 江寒、寇天帝。
+- 金标回归：《葬神刀》能力 22/22 通过；《乡村神医》角色 5/5 通过。
+
+## [3.13.0] - 2026-12-29
+
+### Added（P0：效果词表 + 证据包护栏）
+- `assets/effects-taxonomy.json`：通用效果分类法 v1.0.0（战斗/成长/资源/信息/社会/约束 6 类 × 4 子类），采用“改变对象×方向×抽象量级”，不引入任何游戏数值/固定境界。
+- `scripts/evidence_pack.py` v1.0：`evidence_role=decision|dialogue|inner|narration|cooccurrence` 优先级排序、条数/字符预算裁剪、`forbidden_inferences` 7 条固定禁止推断；支持 markdown/compact 渲染。
+- 能力单元 v2.1：`classify_unit` 输出 `effects_evidence / facets.effects / effects_taxonomy_version / evidence_pack`；置信度权重改为 naming .25 / carrier .22 / structure .18 / usage .13 / cost_limit .10 / effects_taxonomy .12；缺效果只降分不丢候选。
+- `manual scan`：Top15 半自动卡写 `cards/*-evidence.md`，根目录写 `evidence-pack.md`；自动清理过期 `cu*.json`。
+- `enemies prepare`：写 `plan/evidence-pack.md` 与 `inputs/*-evidence.md`，候选输入文本按证据角色裁剪并附禁止推断护栏；`enemy-plan.md` 硬规则补充证据包说明。
+- `manual-schema.json`、`preflight_check.py`、`references/22`、`references/25` 同步。
+
+### Verification
+- 《葬神刀》能力金标保持 22/22；`manual scan` 输出 high 120 / mid 560 / low 1、路由 367、拒绝 120、半自动卡 15 张。
+- `enemies prepare --count 2` 成功生成取证包与证据包；`project check --strict` 孤儿页 0、失效链接 0；`preflight_check.py` 通过。
+
+## [3.12.0] - 2026-12-29
+
+### Added
+- **公共发现层** `scripts/discovery_utils.py`：停用词/专名/清洗/cap_quote≤30/原文子串校验/book_segments 阶段回退/项目源路径解析。
+- **敌方与对抗单元 v2**：`assets/enemy-taxonomy.json`、`enemy-schema.json`、`enemy-templates/*.json`（5 类）；`scripts/enemy_discovery.py` 多信号候选、主角/别名排除、盟友单列、facets/置信度、prepare v2、ladder/relations/query/check。
+- **能力单元 v2（Capability Unit）**：`assets/manual-taxonomy.json`、`manual-schema.json`、`manual-templates/*.json`（6 类：典籍功法/血脉神通/神器传承/道法法则/招式集/单一秘术）；`scripts/capability_discovery.py` 发现—归类—路由—取证（12 维 facets、证据/代价/缺口、Top-15 半自动卡、HTML/MD/CSV/JSON）。
+- **CLI**：`enemies scan/prepare/aggregate/query/check`、`manual scan|classify/build --from-scan/query/check`。
+- **跨模块**：`entity_index.py` 并入 `enemy_actor/adversarial_relation/capability_unit`；`health_report.py` 增加可选 `capability_units` 模块（不破坏旧试点 22 项口径）；`coach.py` 写前约束包纳入能力单元与敌方候选，写后给触达提示；`report_policy.py` 增加能力单元政策；`preflight_check.py` 校验新脚本/资产。
+
+### Changed
+- 仓库版本升至 `3.12.0`；《乡村神医》旧 `manual-map.json` 试点保持兼容；新增 `references/08/22/25` v3.12 章节与目录说明。
+
+### Fixed（v3.12.0 补丁）
+- 能力扫描：新增“招式枚举”抽取（如“杀神七式分为天杀、地杀……”），补回 `天杀`；恢复 `青帝鼎` 神器归属（artifact_inheritance）；去除裸“法”后缀与招式“第N式+任意四字”误抽；按“强命名信号 + sqrt(频次) + 置信度”排序并为低频强命名候选保留兜底名额，使《葬神刀》22 个能力金标全部进入输出（含 routed_out）。
+- 敌方扫描：过滤动作/地点/阵法碎片（偷袭、过去后、圣星阵、无尽雷渊、北殇城等），按名称后缀修正 `族/宗/门/宫` 等势力类型；输出 120 候选、盟友 40、拒绝 80 的更干净排序。
+
+### Known limits
+- 自动扫描仍是线索级候选；《葬神刀》敌方/能力金标仍未 100% 召回，低配扫描时低频金标可能落在截断线外，需提高 `--max-candidates` 或回原文补卡。
+
+## [3.11.0] - 2026-12-29
+
+### Added
+- **仿写陪练跨模块闭环**：`coach init/brief` 生成 `coach/write-brief.{json,md}`（七参数目标、角色声线/OOC、剧情弧与未回收伏笔、世界势力、种族/阶层/服化道、武学百艺代价、装备与最近门禁）；`coach review` 新增 `module_checks`（prompt/OOC、服化道穿帮、武学/百艺代价、伏笔关键词、原书装备名、门禁提示），`warn` 计入需修改、`info` 仅提醒。
+- **项目健康总览**：新增 `scripts/health_report.py` 与 `deep_dive.py health`，输出 `health/health-report.{json,md,html}`，含模块状态、缺页、源/上游过期提醒、依赖关系、建议重跑顺序、孤儿页与失效链接。
+- **孤儿页面检测与总入口补链**：`project check --strict` 新增孤儿页检测；总入口补齐 `author-profile.html`、`enemies/enemy-system.html`、`arts/arts-taxonomy.html`、`spec/verify/verify-300.html`、`health/health-report.html`；主卡子链用 `div.card > a.card-main` 避免嵌套 `<a>`。
+- **统一导航注入**：`project_space.ensure_nav_links()` 给 deep-dive 页面幂等追加“项目总览 / 仿写陪练 / 项目健康”底部导航。
+- **模板字段真正联动**：`identity_atlas.py` 自动读取 `characters/cards*` 的 `costume_profile` 与 `world/cards*` 的 `species_optional` / `social_ladders_optional` 合并进 Identity 图谱；`character_atlas.py` / `world_atlas.py` 报告展示对应可选段。
+- **陪练历史与评分趋势**：`coach-map.html` 增加逐阶段复盘链接、内联 SVG 分数趋势、写前约束包与接入模块清单。
+- **新增手册**：`references/25-coach-integration-and-health.md`（跨模块闭环、健康总览、导航自检、Skill/模块双版本口径）。
+
+### Changed
+- 仓库版本升至 `3.11.0`；同步 `VERSION`、`SKILL.md`、`README.md`、`CHANGELOG.md`、`docs/DIRECTORY_STRUCTURE.md`、`scripts/preflight_check.py`；改动到的核心脚本 `coach.py`、`entity_index.py`、`health_report.py`、`project_space.py`、`report_policy.py` 模块版本升至 `3.11.0`。
+- 《乡村神医》Identity 试点服装卡由“自建示例”替换为原文证据卡（3 角色 11 阶段，逐条章节引文；原文未写字段标“原文未细写”，不再补造夹克/西装/银铃等）。
+- 试点跑通 1 轮陪练：阶段 1 试稿《石桥镇雨夜》通过（85 分，跨模块 0 warn）；`coach-map.json` 已有真实进度与历史记录。
+
+### Fixed
+- 修复 `coach` 页面与 `spec/style-spec` 等模块页只有单一入口、互链不足的问题。
+- 修复 `entity_index` 子链接若写在主卡 `<a>` 内会产生非法嵌套 `<a>` 的问题（改为 `div.card` 包裹主链与子链）。
+
+## [3.10.0] - 2026-12-29
+
+### Added
+- **种族·阶层·人生阶段·服化道图谱（Identity Atlas）**：新增 `scripts/identity_atlas.py`、`deep_dive.py identity scan`、`assets/costume-card.template.json`、`assets/identity-card.template.json`、`references/24-costume-identity-lifecycle.md`。
+- **四维种族**：血统族裔/形态类别/修炼阵营/位阶果位/文明种族分开，内置东方仙侠/西幻/科幻/都市异能题材包；自动扫描原文关键词并附章节短证。
+- **组织与弟子阶梯**：宗门/家族/皇朝/魔门/妖族/神族/鬼族/兽族/现代企业阶梯，自动标注原文实际出现层级；人工卡确认本书生效层级。
+- **人生阶段与服化道**：人生阶段 6–12 节点；角色×阶段服装卡含三色、材质、轮廓、磨损、信物、场合适配、叙事功能与 canon_status；贴身层默认折叠、未成年不填。
+- **一致性审计与视觉导出**：校验设定模式穿帮、平台安全、种族四维混用、阶梯覆盖、三色/信物衔接、人生阶段节点与原文/自建标注；输出 `identity/identity-prompts.md` 供 Seedream/Seedance 参考图提示词使用（不导出贴身层）。
+- **试点**：《乡村神医》以现代都市+修真混合模式、3 个角色×4 阶段自建示例卡验证，缺口 0、坏卡 0；实体索引新增 species/social_ladder/costume_stage 类型与「🧬 种族·阶层·阶段·服化道」总览卡。
+- **P0 模板扩展**：`characters-card.template.json` 新增可选 `costume_profile`；`world-card.template.json` 新增可选 `species_optional` / `social_ladders_optional`。
+- **武功秘籍全量拆解（《乡村神医》）**：`manual build` 从单部《青玄心经》扩展为 14 部武功秘籍全量卡（42 境界 / 46 招式 / 0 错误 / 0 警告），覆盖青玄心经、混沌金身诀、混沌创世经、混沌九剑、开天三剑、五形长生拳、杀神六拳、千幻九影、太虚敛息诀、太虚敛神诀、混元太虚经、玄元素女经、斩神剑诀、兰陵侯炼体法。
+- **百艺人工补全卡与缺口清零**：`arts_atlas.py` 支持 `suppress_auto_classes` 关闭指定类别的自动候选噪声；新增 `arts-audit-fill.json` 补齐 13 条具名条目、5 个载体、8 条类别核查说明；`arts-map` 全局缺口 24 → 0。
+- **武学建议更新**：`martial_atlas.py` 在人工卡合并、缺口清零后移除过时的自动建议，改为记录关系/传承/钩子数量与留白提醒。
+
+### Changed
+- 仓库版本升至 `3.10.0`；同步 `VERSION`、`SKILL.md`、`README.md`、`docs/DIRECTORY_STRUCTURE.md`、`scripts/entity_index.py`、`scripts/report_policy.py`、`scripts/preflight_check.py`。
+
+### Fixed
+- 修复 `arts_atlas.py` 人工卡 `class_notes` 误改临时总纲对象导致类别 `present/manual_note` 不生效的问题；改为作用于报告类别对象。
+- 修复人工卡写入 `world_power_source` 后，自洽审计仍读取旧世界总电源对象导致误报 `warn` 的问题。
+- 修复 `arts_atlas.py` 中人工确认条目仍被重算缺口、载体未计入类别缺口判定，以及人工卡无法覆盖 `gaps` 的问题。
+
+## [3.9.0] - 2026-12-29
+
+### Added
+- **百艺体系（Arts Atlas）**：新增 `scripts/arts_atlas.py`、`deep_dive.py arts scan/taxonomy`、`assets/arts-taxonomy.json`、`assets/arts-carrier-template.json`、`references/23-arts-atlas.md`。一套总纲 24 类 = 已有四艺（丹道/阵法/医术/符文）+ 20 类补全（内功心法/炼体/炼神/武技/轻功/暗器/御物/音律/瞳术/易容/炼器/机关/傀儡/御兽/毒术/蛊术/卜算/堪舆/文道/杂学）。
+- **职责边界**：`martial_atlas` 继续负责 7 类武学，`arts_atlas` 负责 17 类百艺/杂术并引用武学卡，不复制 `ar` 实体；旧版 martial 的医术/阵法符箓分类做兼容引用。
+- **拆解产物**：`arts/arts-map.{json,md,html}`、`arts-brief.md`、`arts-card.template.json`、`arts-prompt.md`；含 24 类矩阵、世界总电源关键词、具名条目候选、载体、上下游接口、自洽性六问审计、缺口与建议；HTML 支持标签切换与搜索过滤。
+- **P1/P2 设计模式与产业链**：`arts taxonomy` 输出 `arts-taxonomy.html/.md` 与 `arts-design-template.json` 空白设定表；品阶九级换算锚点、五要素、不可能三角、环境依赖写入总纲；接口表带“总纲设计接口/两端均有原文线索”状态。
+- **人工卡与严格模式**：支持 `entries/class_notes/carriers/interfaces/hooks/suggestions/world_power_source`；`--strict` 要求至少 1 张有效卡且 0 张坏卡（退出码 2）；武学 7 类在 arts 人工卡中被拒绝，防止重复实体。
+- **统一索引与总入口**：`entity_index.py` 新增 `art_skill`（`by###`）/`art_carrier`（`bc###`）实体与「🏯 百艺体系」卡片；`report_policy.py` 新增 arts 报告政策；`preflight_check.py` 新增资产/脚本/手册必需项。
+
+### Changed
+- 仓库版本升至 `3.9.0`；同步 `VERSION`、`SKILL.md`、`README.md`、`CHANGELOG.md`、`docs/`、`scripts/entity_index.py`、`scripts/report_policy.py`。
+
+### Fixed
+- `performance scan` 的 `--out` 路径兼容提示：当 `<out>/characters.json` 不存在但 `<out>/characters/characters.json` 存在时，自动读取角色子目录（兼容用户直接传 deep-dive 根目录）。
+
+### Known Limits
+- 百艺自动层只做关键词与候选抽取，条目字段默认「原文未提及」，需人工卡定稿；不自动判断实际战力。
+- 世界总电源、自洽性六问中无法由自动层判定的项目只标 `warn/unknown`，不伪造 `pass`。
+
+## [3.8.0] - 2026-12-29
+
+### Added
+- **人体经脉图谱 v1.1 增强**：`meridian_atlas.py` 与生成页升级——GB/T 362（含印堂）与 WHO 361（印堂为奇穴）口径切换（督脉 28/29 穴、3D 隐藏印堂同步）、10 组病例/功法场景回放（医学 6 + 武学 4，编号步骤点可逐步回放联动）、骨度比例模拟（身高/体宽/四肢 92%–108%，整体拉伸示意）、脏腑示意层（肺心肝胃脾肾丹田透明椭圆+标签）、单经写作卡 `.md` 导出与摘要复制。
+- **武功秘籍内容框架**：新增 `scripts/manual_forge.py`、`deep_dive.py manual build`、`assets/martial-manual-template.json`、`assets/martial-manual-example.json`、`references/22-martial-manual-framework.md`。18 项核心字段（身份/元信息/势力/来源真相/分类/门槛/修炼/境界体系/境界—杀伤力—代价/招式—破解—消耗/风险救治/克制反制/门禁与解锁/传承/四方认知/版本/钩子/数值曲线）；`--strict` 校验 id、境界数量与连续、7 项伤害、招式破解与消耗、风险救治、关系反制、access 与 knowledge_state；生成 `martial-manual/manual-map.{json,md,html}`、`manual-brief.md`。
+- **原创示例**：`玄河九转诀`（5 境界 / 5 招式 / 3 风险 / 3 关系 / 2 版本线 / 6 钩子），输出到 `examples/martial-manual/`；总入口新增“📜 武功秘籍内容框架”卡片（文件存在时可点）。
+
+### Fixed
+- 修复 `meridian_atlas.py` 直接运行时 `ArgumentParser.add_parser` 的 CLI 入口错误；`deep_dive.py meridians` 路径不变。
+
+### Changed
+- 仓库版本升至 `3.8.0`；同步 `VERSION`、`SKILL.md`（2.2p、目录树、验收清单）、`README.md`、`docs/`、`preflight_check.py`（新增模板/示例/手册/脚本必需项）。
+
+### Known Limits
+- 经脉 362 穴逐穴坐标、GLB 人体、逐穴骨度分寸换算与执业中医师复核仍属 v2 待办；当前骨度与脏腑层均为示意。
+- 秘籍示例为原创虚构，不是任何既有小说原文；杀伤力为写作示例尺度，不构成现实训练/搏击指导。
+
+## [3.7.0] - 2026-12-29
+
+### Added
+- **人体经脉医武双轨 3D 交互图谱**：新增 `assets/meridians-data.json`、`scripts/meridian_atlas.py` 与 `deep_dive.py meridians scan`。基于 HTML5 Canvas 2D 自建 3D 投影（零外部依赖、单文件离线可开），生成 `meridians/meridians-map.{html,json,md}` 与 `meridians-brief.md`；总入口 `index.html` 新增“🫀 人体经脉 3D 图谱”卡片。
+- **20 经脉与要穴数据**：十二正经 12 条 + 奇经八脉 8 条；14 条经穴主干共 362 穴（GB/T 12346-2021，含督脉印堂 GV24+；WHO 2008 为 361 穴并显式标注差异）；按经选取 125 个 3D 标注要穴（远端八脉交会穴公孙/足临泣标 `onRoute:false` 不连线）。每条经含 `medical`（循行/传统应用/健康益处）、`martial`（路线名/行气顺序/重点/阶段/招式/反噬）、`comparison`、`organs`、`points`（代码/要穴/坐标/定位/功能/连线标记）、`writingHooks`。
+- **3D 页面交互**：T 姿线框人体（头颈躯干双腿双臂脚掌）、双侧经脉镜像、带脉环腰闭合折线；医学实线 / 武学金色虚线 / 医武对比三模式；粒子流向；正/背/左/右/复位视图；拖拽旋转、滚轮缩放、自动旋转；悬停穴位提示；点击目录/总表/3D 联动；搜索与分组（十二正经/奇经八脉/手三阴/手三阳/足三阳/足三阴/任督）；总表、医武对比、脏腑关系、来源与校验清单、建议与可行性边界。默认选中任脉并显示对比模式。
+- **写作手册**：新增 `references/21-meridians-and-3d-body.md`（数据口径、字段字典、CLI、医武对比写法、3D 技术难点、可行性与验收）。
+
+### Fixed
+- **报告政策段 HTML 属性引号嵌套**：`report_policy.py` 注入样式含单引号字体名导致 `markupIntegrity` 误报，改为双引号字体名。
+
+### Changed
+- 仓库版本升至 `3.7.0`；同步 `VERSION`、`SKILL.md`（第 2.2o 节、目录树、验收清单）、`README.md`、`docs/`、`使用说明.md`、`preflight_check.py`（新增 3 个必需文件）。
+- 更新 `scripts/deep_dive.py`（注册 `meridians`）、`scripts/entity_index.py`（新增经脉卡片、版本 3.6）、`scripts/report_policy.py`（新增经脉政策与路径规则）。
+
+### Known Limits
+- 3D 坐标为比例示意（y=0–100），不是毫米级解剖定位；当前标注 125 个示范要穴，非 362 穴全量坐标；页面为教学示意与写作设定参考，不构成诊疗或针刺定位建议；武学路线为小说设定，非医学结论。
+
+## [3.6.0] - 2026-12-29
+
+### Added
+- **按书名统一建拆解项目文件夹**：新增 `scripts/project_space.py` 与 `deep_dive.py project init / adopt / check`。`project init` 自动从小说文件名取书名（去 ` - 作者` 等后缀，支持 `--name` 与 `--root`），新建 `<拆解输出根>/<小说名>/`，统一包含 `project.json`、根 `index.html`（自动跳 `deep-dive/index.html`）、`book-map/`、`deep-dive/`；同源复用、同名不同源自动 `-2/-3`，不覆盖旧项目。默认输出根为 `<源小说所在目录>/小说拆解`，可用 `NOVEL_FORGE_PROJECTS_ROOT` 覆盖。
+- **项目根入口与占位页**：根 `index.html` 自动跳转 `deep-dive/index.html`；`project init` 先创建占位总览页，报告里的 `../index.html` 始终存在；`project adopt` 可把已有项目目录接管为规范结构（如本次试点），不移动内部文件。
+- **导航链接保护 `guard_links`**：每次 `deep_dive.py` 子命令成功后自动重建 `deep-dive/index.html` 并执行导航保护——报告里指向尚未生成模块的 `<a>` 自动改回 `../index.html`（保留 `data-target` 与提示），模块补生成后下一次命令自动恢复原直链；幂等、不产生 404。
+- **导航自检**：`deep_dive.py project check <项目目录或deep-dive> [--strict] [--fix-links] [--json]` 扫描全部 HTML 的相对 `href`，报告失效链接与待补模块链接；`--strict` 有失效链接返回 2；`--fix-links` 可手动把失效链接改为不可点文本兜底。
+
+### Fixed
+- **未生成模块卡片会点出 404**：`entity_index.py` 总览页中尚未生成的模块由 `<a class="card missing">` 改为不可点击的 `<div class="card missing">`（灰色虚线 + “尚未生成”），不再跳到不存在的文件。
+- **总览书名读取**：`entity_index.py` 优先读取 `project.json` 的 `name` 作为总览标题，其次才回退到目录名（兼容 `试点-` 前缀）。
+- **模块 `--out` 不一致**：`deep_dive.py` 主流程识别 `--out ...\deep-dive\characters`（performance 模块）并自动把导航/政策根目录上提到 `deep-dive`，避免只处理子目录。
+- **每次模块完成自动刷新总览**：`deep_dive.py` 成功执行后自动重建 `deep-dive/index.html`，总览卡片状态与已生成文件同步。
+
+### Changed
+- 仓库版本升级至 `3.6.0`（Skill 显示 v3.6）；新增 `references/20-project-workspace.md`；同步 `SKILL.md`（第 2.0 节必做第一步）、`README.md`、`docs/`、`使用说明.md`、`preflight_check.py`。
+- 拆解指定小说的标准流程改为：`project init` → `book_scan --out <项目>\book-map` → `deep_dive <模块> --out <项目>\deep-dive` → `project check --strict`；禁止把产物写进 Skill 安装目录。
+
+### Known Limits
+- `project check` 只检查 HTML 相对 `href`；`data-target` 指向未生成模块时算“待补模块”不算失效，用户点击会安全回到总览。
+- 源小说不会被复制进项目目录，`project.json` 只记录源绝对路径；移动源文件不影响已有报告与导航。
+
+## [3.5.0] - 2026-12-29
+
+### Added
+- **题材阈值配置**：新增 `assets/style-thresholds.json` 与 `scripts/style_thresholds.py`。含引擎容差、默认七参数基线、12 个题材 `override`、`craft`（六步覆盖/单一货币占比）与 `coach`（验货字数/通过分/打回分/最大轮数/最少字数）；`craft_audit.py` 改为读取本配置并支持 `--genre/--thresholds`。
+- **七参数文风规格卡**：新增 `scripts/style_spec.py` 与 `deep_dive.py spec build / thresholds`。七参数（句长节奏、段落留白、对话风格、声效描写配比、视角/叙述者介入、词汇偏好、情绪处理）输出源书实测、题材基线、试稿目标区间（实测 ± 容差）与 ≤30 字原文短证；产物 `spec/style-spec.{json,md,html}`、`spec/style-spec-brief.md`。
+- **300 字逐行验货**：`deep_dive.py spec verify` 取试稿前 300 个非空白字符，逐行（段落；单段按句）标技术动作/提醒/改法，逐指标对照给拟合分与“通过 / 需修改 / 打回重写”，输出 `spec/verify/verify-300.{json,md,html}`。
+- **报告政策统一注入**：新增 `scripts/report_policy.py`。`deep_dive.py` 成功后自动给该 out 目录下全部深拆 HTML/MD 追加“✅ 可以学 / ⚠️ 不要学 / 🚫 版权红线”，幂等标记 `POLICY_SECTION_START/END`；`craft-map` 自带政策段自动跳过；新增 `deep_dive.py policy` 手动补跑。`spec`/`coach` 生成路径显式注入。
+- **仿写陪练三阶段**：新增 `scripts/coach.py` 与 `deep_dive.py coach init / review / status`。阶段 1 同题仿写 → 阶段 2 异题移植（专名避让 + `originality` 原文重合检查）→ 阶段 3 参数自查（`--selfcheck` 至少覆盖 4 个参数）；非“通过”给重写指令，`--strict` 非通过返回 2；产物 `coach/coach-map.{json,md,html}`、`coach-brief.md`、`coach-prompt.md`、模板与 `coach/reviews/stage-N-round-R.*`。
+- **统一入口与自检**：`entity_index.py` 版本 3.5，总入口新增 `spec/style-spec.html`（📐）与 `coach/coach-map.html`（🎯）卡片；`preflight_check.py` 必需项新增 6 个文件；新增 `references/19-style-spec-and-coach.md`；同步 `SKILL.md`、`README.md`、`docs/`、`使用说明.md`。
+
+### Changed
+- `craft_audit.py` 的六步序列最少步数与单一货币占比提醒改为读题材阈值，报告写入阈值来源；修复模块别名被局部变量遮蔽的 `UnboundLocalError`。
+- 规格卡词汇偏好指标用每千字频率（`ai_word_per_1000`、`simile_per_1000`、`colloquial_per_1000`），不用随文本长度失真的 `unique_char_ratio`。
+- 陪练专名避让只收角色/地点/势力/武学/秘籍，普通物件（如银针）不误判；“通过”时的改写项改称可选打磨项。
+- 仓库版本升级至 `3.5.0`（Skill 显示 v3.5）。
+
+### Known Limits
+- 300 字验货与拟合分只做技术动作体检，不是文学裁判；不要为分数把稿子改机械。
+- 阶段 2 是否真的“换题”无法由脚本证明，自动只查专名/重合/参数，需作者确认。
+- `min_chars=300` 默认按硬失败处理，只差几个字也会打回；练笔建议直接写 800–1200 字。
+- 改阈值或容差后旧报告与新阈值不可直接比分数；`craft` 报告继续使用自带政策段。
+
+## [3.4.0] - 2026-12-29
+
+### Added
+- **剧情结构与伏笔账本（Plot Atlas）**：新增 `scripts/plot_atlas.py` 与 `deep_dive.py plot`（`scan / query / check`）。按章切剧情弧（默认 30 章）、抽关键转折、章节事件与章末钩子；按强句式抽伏笔并给出 ≤120 章内回收候选；合并人工卡 `plot/cards/*.json`（同 `id` 覆盖），输出 `plot/plot-map.{json,md,html}`、`plot-brief.md`、`foreshadow-ledger.md`、`plot-card.template.json`、`plot-prompt.md`。
+- **写前查询与写后检查**：`plot query` 支持 `--chapter/--arc/--open/--thread/--q/--json`，返回所在弧、上一章、进行中伏笔；`plot check` 给 `--draft` 时检查字数、对白比、章末钩子与伏笔关键词触达，`--strict` 有警告返回 2。
+- **人工主线卡**：试点新增 `plot/cards/乡村神医-主线人工卡.json`，登记 3 条自动层难识别的主线伏笔（太玄剑宗三年之约、余嫣然被追杀、白马寺密室囚女）。
+- **统一入口与自检**：`entity_index.py` 总入口页新增「剧情结构与伏笔账本」卡片；`preflight_check.py` 必需文件加入 `references/18-plot-atlas.md` 与 `scripts/plot_atlas.py`。
+- **文档**：新增 `references/18-plot-atlas.md`；同步 `SKILL.md`、`README.md`、`docs/`、`使用说明.md`。
+
+### Changed
+- 试点《乡村神医》630 章运行 `plot scan --cards plot/cards --strict`：21 个剧情弧、166 个关键转折、53 条伏笔（50 自动 + 3 人工；未回收 51、已回收候选 2）。
+- 试点补齐 L1 抽样 40 章章节卡并聚合作者画像（40/40 有效，`--strict` 通过）；补齐 11 个敌方单卡与 1 张敌方系统卡（平均行为智商 36.9，`--strict` 通过）。
+- 仓库版本升级至 `3.4.0`（Skill 显示 v3.4）。
+
+### Known Limits
+- 剧情弧为等距切片，不等于作者原卷；伏笔「已回收候选」只是同关键词 + 回收句式候选，需回原文复核；自动层抽取结果不替代人工定稿。
+
+## [3.3.0] - 2026-12-29
+
+### Added
+- **角色场景表现矩阵（Performance Atlas）**：新增 `scripts/performance_atlas.py` 与 `deep_dive.py performance`，按「情绪 × 对话对象 × 情境」自动抽取角色语气、表情、身体动作、行为选择与表里反差的候选，输出 `characters/performance-map.{json,md,html}`、`performance-brief.md` 与人工卡模板/提示词；支持 3×3 九宫格覆盖、缺口汇总与补充建议。
+- **写前查询与写后检查**：`performance query` 按角色/对象/情绪/场景返回基线声线、场景模板与 OOC 禁区；`performance check` 检查表情套路词、动作高频、人工卡禁用句/OOC 禁区与对白句长偏离，`--strict` 发现问题返回退出码 2。
+- **人工卡与严格模式**：`performance-card.template.json` 支持 `baseline` + `scenes` 合并，同 `scene_id` 覆盖、人工字段标「人工确认」；`--strict` 要求 ≥1 张有效卡且 0 坏卡。
+- **统一入口**：`entity_index.py` 总入口页新增「角色场景表现矩阵」卡片；`characters.json` 回填 `scene_performance` 摘要；角色图谱页补互链。
+- **文档**：新增 `references/17-performance-atlas.md`；同步 `SKILL.md`、`README.md`、`references/12-character-atlas.md`、`docs/DIRECTORY_STRUCTURE.md` 与 `preflight_check.py`。
+
+### Changed
+- 试点《乡村神医》630 章运行场景表现扫描：42 个 S/A 角色、自动场景 384 条、人工卡 0；自动层全部标「原文线索（待人工确认）」，九宫格自动覆盖偏低时在汇总缺口与建议中列出。
+- 仓库版本升级至 `3.3.0`（Skill 显示 v3.3）。
+
+## [Unreleased]
+
+- 计划：更多平台的安装说明、示例拆解报告（使用公版/自制文本）、自动化单元测试。
+
+## [3.2.0] - 2026-12-29
+
+### Added
+- **武学体系拆解（Martial Atlas）**：新增 `scripts/martial_atlas.py` 与 `deep_dive.py martial scan`，覆盖所属势力、名称、功能定位、修炼方法、条件限制、分类、等级、传承存放、获取途径、解锁条件 10 项必答字段，并补充来源、代价反噬、克制关系、门禁保密、传承谱系、剧情钩子、信息差与缺口建议；支持 `--arts/--exclude/--cards/--strict`。
+- **统一实体索引**：新增 `scripts/entity_index.py` 与 `deep_dive.py index`，生成 `entity-index.json` 与项目总入口 `index.html`（模块入口 + 实体类型统计 + 可搜索实体表 + 同名提醒）。
+- **仓库工程化文件**：`README.md`、`LICENSE`（MIT）、`VERSION`、`CHANGELOG.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`.gitignore`、`.gitattributes`、`.editorconfig`、GitHub Issue/PR 模板、CI 校验、`scripts/preflight_check.py`。
+
+### Fixed
+- **饰品别名重复**：`灵戒 / 储物灵戒 / 储物戒 / 储物戒指` 归并、`青岚佩 / 青岚玉佩` 归并，记录 `aliases` 与 `alias_groups`。
+- **颜色变体被吞**：`白色鬼脸面具 / 黑色鬼脸面具` 保留独立条目并标 `parent_name` / `variants`。
+- **年龄阶段错误**：过滤“二十来岁/十几岁”等约数年龄；年龄回退按噪声丢弃；取消“年龄变化只切 2 段就强制补 3 段并重置年龄”的回退逻辑。
+- **`world_refs` 全空**：修复世界地图路径解析与同句地点/势力 ID 回填；`owner_candidates` 增加角色引用 ID。
+- **HTML 互链缺失**：各报告 HTML 顶部增加项目总入口与相关模块导航；`world-compass.html` 可返回世界地图；解决 `__TITLE__` 等占位符残留。
+- **文档漏项与版本不一致**：统一 `SKILL.md`、`使用说明`、脚本与参考手册到 v3.2；补 `references/16-martial-atlas.md`；补全 `systems/martial/index` 命令清单；修正方案文档 ID 口径（武学使用 `ar/mn/ln/mr/hk`，避开货币 `m001`）。
+
+### Changed
+- 武学候选抽取增加泛称/组织名/序号招式/截断名清洗，并用全文计数挑选专名候选。
+- 试点《乡村神医》630 章重跑：武学 8、势力 6、秘籍 1、传承 12、钩子 5、缺口 7；系统饰品 11（功能 8）、角色阶段 35 行 / 12 角色；实体索引 405 个实体 / 159 条别名。
+
+## [3.1.0] - 2026-12
+
+### Added
+- 角色与世界观系统设计（`system_atlas.py`）：武器库、饰品系统、货币系统、角色年龄/成长阶段配置对照表、设计状态判断、人工卡与补充建议。
+- 方位交互地图（`compass_map.py`）：东/南/西/北分布、区域着色、同心圈层、主角足迹路线、地点关系/边界线，点击地点查看说明与所在地全部角色。
+
+## [3.0.0] - 2026-12
+
+### Added
+- 完整世界地图与势力资料（`world_atlas.py`）：地域地点、势力、边界关系、驻地、组织架构、核心人物、敌友关系、地形气候氛围、地标、秘境、密室、宝藏、禁地、剧情关联。
+
+## [2.9.0] - 2026-12
+
+### Added
+- 写作工艺层（`craft_audit.py`）：爽点六步活塞、金手指三层、仇恨供应链、爽点货币轮转、关键词首现锚点、章节施工蓝图与五填空。
+
+## [2.8.0] - 2026-12
+
+### Added
+- 全书角色图谱（`character_atlas.py`）：全量名录、S/A/B/C 分层、年龄、身份、技能事件、时间线、行为智商、关系边、声线、信息账本与风险。
+
+## [2.7.0] - 2026-12
+
+### Added
+- 黄金开篇深拆（`opening_audit.py`）：前 N 章钩子链、回报节奏、共情、信息控制、风险。
+- 对白专项与心理专项统计（v2.6→v2.7）。
+
+## [2.6.0] - 2026-12
+
+### Added
+- 前 10 章黄金开篇深拆初版。
+
+## [2.0.0] - 2026
+
+### Added
+- 三层漏斗（L0/L1/L2）、多文档写作 DNA 蒸馏、七道去 AI 味门禁、六项一致性门禁、原创性审计、章节提交/回滚、短剧流水线。
+- 敌方/对手系统与行为智商审计、番茄标签画像、知识领域拆解与官方免费参考目录。

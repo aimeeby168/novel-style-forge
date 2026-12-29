@@ -1,0 +1,51 @@
+{
+  "schema": "novel-style-forge/costume-card@1",
+  "version": "1.0",
+  "title": "服化道与角色阶段卡（空白模板）",
+  "note": "复制到 <deep-dive>/identity/cards/ 下填写；setting_mode 可选 仙侠 / 古代 / 现代 / 混合。default 全部可选，但填了某个阶段就建议补齐外衣/发型/场合/叙事功能。贴身层默认折叠，仅疗伤/搜身/换洗/落水/易容/囚禁等剧情需要时填写；未成年角色不填写贴身层。",
+  "setting_mode": "仙侠",
+  "rules": {
+    "adult_only": true,
+    "privacy_layer_optional": true,
+    "anti_cliche": ["妖族≠露肤", "魔族≠黑红", "神族≠全白"],
+    "one_anchor_per_scene": true,
+    "canon_labeling": true,
+    "no_info_dump": true
+  },
+  "characters": [
+    {
+      "name": "<角色名>",
+      "role": "主角|女主|导师|反派|对手|盟友|配角",
+      "setting_mode": "仙侠",
+      "palette": {"primary": "<主色>", "secondary": "<辅色>", "accent": "<点缀色>"},
+      "signature_item": "<贯穿一生的信物，如木簪/剑穗/铃铛/骨链>",
+      "canon_status": "原文|推断|自建设定",
+      "stages": [
+        {
+          "stage_id": "<角色拼音>-s1",
+          "label": "<阶段名，如：外门杂役 / 掌门飞升>",
+          "age_text": "<年龄或时期，如：18-20岁>",
+          "chapter_range": "<如：第1-50章，或 原文未提及>",
+          "status": "<身份/地位/境界>",
+          "occasion": "<日常|战斗|大典|潜入|疗伤|丧礼|囚禁|婚礼>",
+          "outfit": {
+            "outer": "<外衣：款/色/材>",
+            "middle": "<中层：款/色/材>",
+            "inner": "<内层：款/色/材>",
+            "lower": "<下装：款/色/材>",
+            "under": "<贴身层（可选，默认留空；未成年不填）>",
+            "shoes": "<鞋>",
+            "socks": "<袜/绑腿/赤足>",
+            "hair": "<发型与发饰>",
+            "accessories": "<配饰（含信物）>"
+          },
+          "condition": "<磨损/补丁/泥血/旧/新>",
+          "narrative_function": "<这一套服装承担的叙事功能：身份/处境/性格/计时>",
+          "evidence": [{"chapter": 0, "quote": "<≤30字原文；自建设定可留空>"}],
+          "canon_status": "原文|推断|自建设定"
+        }
+      ]
+    }
+  ],
+  "suggestions": []
+}

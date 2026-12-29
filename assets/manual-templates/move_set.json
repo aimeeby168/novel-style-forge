@@ -1,0 +1,22 @@
+{
+  "template": "move_set",
+  "schema": "novel-style-forge/capability-unit@2",
+  "required": ["title", "type", "payload"],
+  "fields": {
+    "id": "cu005",
+    "title": "招式集名",
+    "aliases": [],
+    "type": "move_set",
+    "primary_class": "move_set",
+    "facets": {"carrier": "oral_transmission|classic_text|self_insight", "domain": "martial_move", "structure": "move_set"},
+    "confidence": 0.0,
+    "canon_status": "原文线索|人工确认",
+    "evidence": [{"chapter": 0, "quote": "不超过30字", "field": "naming"}],
+    "payload": {
+      "parent": "父集名",
+      "moves": [{"name": "招式名", "effect": "原文未提及", "cost": "原文未提及", "counter": "原文未提及", "visible": "原文未提及", "chapter": "原文未提及"}],
+      "completeness": "完整|残篇|已见 N 式|原文未提及",
+      "learning_order": "原文未提及"
+    }
+  }
+}

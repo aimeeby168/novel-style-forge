@@ -1,0 +1,26 @@
+{
+  "template": "law_dao",
+  "schema": "novel-style-forge/capability-unit@2",
+  "required": ["title", "type", "payload"],
+  "fields": {
+    "id": "cu004",
+    "title": "道法/法则/融合能量名",
+    "aliases": [],
+    "type": "law_dao",
+    "primary_class": "law_dao",
+    "facets": {"carrier": "law_insight", "domain": "law_dao", "structure": "law_system|fusion|single"},
+    "confidence": 0.0,
+    "canon_status": "原文线索|人工确认",
+    "evidence": [{"chapter": 0, "quote": "不超过30字", "field": "naming"}],
+    "payload": {
+      "law": "法则/大道/能量名",
+      "kind": "法则|大道|融合能量|领域|原文未提及",
+      "sources": ["原文未提及"],
+      "comprehend_condition": "参悟条件（原文未提及）",
+      "domain_effect": "效果（原文未提及）",
+      "fusion": {"parents": [], "result": ""},
+      "counter": "克制关系（原文未提及）",
+      "cost": "代价/时限（原文未提及）"
+    }
+  }
+}

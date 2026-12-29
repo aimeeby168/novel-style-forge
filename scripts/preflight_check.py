@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""仓库提交前自检脚本（无第三方依赖）。
+
+用法：
+    python -X utf8 scripts/preflight_check.py
+    python -X utf8 scripts/preflight_check.py --quiet
+
+检查项：
+1. 必要仓库文件是否存在（README/LICENSE/VERSION/CHANGELOG/CONTRIBUTING/SKILL.md 等）
+2. VERSION 与 SKILL.md 版本号是否一致
+3. SKILL.md frontmatter 是否包含 name / description
+4. scripts/*.py 是否全部语法可编译
+5. assets/**/*.json 是否全部为合法 JSON
+6. 是否残留 __pycache__ / .pyc
+7. scripts/*.py 是否含明显个人绝对路径（提醒项，不失败）
+8. 核心 CLI 的 --help 是否可运行
+
+退出码：0 全部通过；1 存在失败项。
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import List, Tuple
+
+ROOT = Path(__file__).resolve().parent.parent
+REQUIRED = [
+    "README.md", "LICENSE", "VERSION", "CHANGELOG.md", "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md", "SECURITY.md", "SKILL.md", ".gitignore",
+    ".github/workflows/validate.yml", "docs/DIRECTORY_STRUCTURE.md",
+    "docs/RELEASE_CHECKLIST.md", "docs/GITHUB_PUBLISH_GUIDE.md",
+    "references/16-martial-atlas.md", "references/17-performance-atlas.md", "references/18-plot-atlas.md",
+    "references/19-style-spec-and-coach.md", "references/20-project-workspace.md",
+    "references/21-meridians-and-3d-body.md", "references/22-martial-manual-framework.md",
+    "references/23-arts-atlas.md", "references/24-costume-identity-lifecycle.md",
+    "references/25-coach-integration-and-health.md",
+    "scripts/martial_atlas.py", "scripts/meridian_atlas.py", "scripts/manual_forge.py", "scripts/entity_index.py", "scripts/performance_atlas.py", "scripts/plot_atlas.py",
+    "scripts/arts_atlas.py", "scripts/identity_atlas.py", "scripts/health_report.py",
+    "scripts/style_thresholds.py", "scripts/style_spec.py", "scripts/report_policy.py", "scripts/coach.py",
+    "scripts/discovery_utils.py", "scripts/enemy_discovery.py", "scripts/capability_discovery.py", "scripts/evidence_pack.py",
+    "scripts/project_space.py",
+    "scripts/config_loader.py", "scripts/text_structure.py", "scripts/book_profile.py", "scripts/evolve.py",
+    "scripts/timeline_atlas.py", "assets/timeline-taxonomy.json", "references/27-timeline-atlas.md",
+    "scripts/human_texture.py", "scripts/human_texture_full.py", "assets/human-texture-taxonomy.json",
+    "assets/human-texture-learned.json", "references/28-human-texture.md",
+    "assets/world-taxonomy.json", "assets/character-taxonomy.json", "assets/craft-taxonomy.json",
+    "assets/identity-taxonomy.json", "assets/theme-taxonomy.json", "assets/module-registry.json",
+    "assets/policy-defaults.json", "assets/asset-changelog.json",
+    "assets/platform-profiles/tomato/2026-12.json",
+    "references/26-evolution-and-config.md",
+    "tests/gold/zhuangshendao-capability.json", "tests/gold/xiangcun-characters.json",
+    "assets/effects-taxonomy.json",
+    "assets/enemy-taxonomy.json", "assets/enemy-schema.json", "assets/enemy-templates/person_boss.json",
+    "assets/manual-taxonomy.json", "assets/manual-schema.json", "assets/manual-templates/classic_manual.json",
+    "assets/style-thresholds.json",
+    "assets/meridians-data.json",
+    "assets/martial-manual-template.json",
+    "assets/martial-manual-example.json",
+    "assets/arts-taxonomy.json",
+    "assets/arts-carrier-template.json",
+    "assets/costume-card.template.json",
+    "assets/identity-card.template.json",
+]
+CORE_CLIS = ["style_forge.py", "deep_dive.py", "gate_audit.py", "book_scan.py", "book_profile.py", "evolve.py", "timeline_atlas.py", "human_texture.py", "human_texture_full.py"]
+
+
+def check() -> Tuple[List[str], List[str]]:
+    errors: List[str] = []
+    warnings: List[str] = []
+
+    for rel in REQUIRED:
+        if not (ROOT / rel).is_file():
+            errors.append(f"缺少必要文件：{rel}")
+
+    # 版本一致性
+    version = ""
+    vp = ROOT / "VERSION"
+    if vp.is_file():
+        version = vp.read_text(encoding="utf-8").strip()
+        if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+            errors.append(f"VERSION 不是语义化版本号：{version!r}")
+    skill = ROOT / "SKILL.md"
+    if skill.is_file():
+        text = skill.read_text(encoding="utf-8")
+        m = re.search(r"^---\s*\n(.*?)\n---", text, re.S)
+        if not m:
+            errors.append("SKILL.md 缺少 YAML frontmatter（--- ... ---）")
+        else:
+            fm = m.group(1)
+            if not re.search(r"^name:\s*\S+", fm, re.M):
+                errors.append("SKILL.md frontmatter 缺少 name")
+            if not re.search(r"^description:\s*", fm, re.M):
+                errors.append("SKILL.md frontmatter 缺少 description")
+        short_ver = ".".join(version.split(".")[:2]) if version else ""
+        if short_ver and f"v{short_ver}" not in text:
+            errors.append(f"SKILL.md 未出现与 VERSION 一致的 v{short_ver}")
+
+    # Python 语法
+    py_files = sorted((ROOT / "scripts").glob("*.py")) if (ROOT / "scripts").is_dir() else []
+    if len(py_files) < 20:
+        errors.append(f"scripts/*.py 数量不足（{len(py_files)}，期望 ≥20）")
+    for p in py_files:
+        try:
+            ast.parse(p.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"Python 语法错误：{p.relative_to(ROOT)} -> {e}")
+
+    # JSON 资源
+    assets = ROOT / "assets"
+    if assets.is_dir():
+        for p in sorted(assets.rglob("*.json")):
+            try:
+                json.loads(p.read_text(encoding="utf-8"))
+            except Exception as e:
+                errors.append(f"JSON 无效：{p.relative_to(ROOT)} -> {e}")
+
+    # 缓存残留
+    for p in ROOT.rglob("__pycache__"):
+        errors.append(f"发现缓存目录，提交前请删除：{p.relative_to(ROOT)}")
+    for p in ROOT.rglob("*.pyc"):
+        errors.append(f"发现 .pyc 文件，提交前请删除：{p.relative_to(ROOT)}")
+
+    # 个人绝对路径提醒（不失败）
+    abs_pat = re.compile(r"[A-Za-z]:\\Users\\|[A-Za-z]:\\小说|/Users/[^/\s]+/|/home/[^/\s]+/")
+    for p in py_files:
+        if p.name == "preflight_check.py":
+            continue
+        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if abs_pat.search(line) and "example" not in line.lower():
+                warnings.append(f"疑似个人绝对路径：{p.relative_to(ROOT)}:{i}")
+                break
+
+    # 核心 CLI 可运行
+    for name in CORE_CLIS:
+        p = ROOT / "scripts" / name
+        if not p.is_file():
+            errors.append(f"缺少核心脚本：scripts/{name}")
+            continue
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+        r = subprocess.run([sys.executable, "-X", "utf8", str(p), "--help"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           cwd=str(ROOT), env=env)
+        if r.returncode != 0:
+            errors.append(f"CLI --help 失败：scripts/{name}（exit {r.returncode}）")
+
+    return errors, warnings
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="novel-style-forge 仓库提交前自检")
+    ap.add_argument("--quiet", action="store_true", help="只输出失败项")
+    args = ap.parse_args()
+    errors, warnings = check()
+    if not args.quiet:
+        print(f"仓库：{ROOT}")
+        print(f"Python：{sys.version.split()[0]}")
+        print("-" * 48)
+    if warnings and not args.quiet:
+        for w in warnings:
+            print(f"[WARN] {w}")
+    if errors:
+        for e in errors:
+            print(f"[FAIL] {e}")
+        print(f"\n自检未通过：{len(errors)} 项失败")
+        return 1
+    if not args.quiet:
+        print(f"[OK] 必要文件、版本号、frontmatter、Python 语法、JSON 资源、CLI 自检全部通过")
+        if warnings:
+            print(f"[OK] 共 {len(warnings)} 条提醒（不阻塞提交）")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

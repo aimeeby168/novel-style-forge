@@ -1,0 +1,19 @@
+{
+  "schema": "novel-style-forge/gold@1",
+  "book": "试点-乡村神医",
+  "module": "characters",
+  "kind": "character",
+  "source": "回归快照（2026-12-29）：主角与主要角色；用于防止角色识别退化，非人工文学定论。",
+  "min_recall": 0.95,
+  "must_include": [
+    "陈阳",
+    "苏媚儿",
+    "林婉清",
+    "赵婷婷",
+    "王香兰"
+  ],
+  "must_exclude": [
+    "空间",
+    "目光"
+  ]
+}

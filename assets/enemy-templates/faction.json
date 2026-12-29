@@ -1,0 +1,47 @@
+{
+  "template": "faction",
+  "schema": "novel-style-forge/enemy-card@2",
+  "required": ["name", "type", "tier", "core_motive", "methods", "escalation_logic", "ending", "iq_audit", "evidence_quotes"],
+  "fields": {
+    "id": "ef001",
+    "name": "势力/族群名",
+    "aliases": [],
+    "type": "faction",
+    "actor_type": "sect|clan|family|alliance|dynasty",
+    "enemy_role": "invader|arc_boss|final_boss",
+    "tier": "阶段BOSS势力|终极BOSS势力|单元势力",
+    "facets": {
+      "cause": "种族|生存|扩张|利益|权力|立场",
+      "threat": ["武力", "大军", "资源", "联盟", "规则"],
+      "arc": {"first": 0, "active": [0, 0], "exit": 0, "payoff": 0},
+      "relation": "敌视主角|阶段敌对|亦敌亦友|盟友（排除）",
+      "faction_structure": {"leader": "待核", "core": [], "internal_conflict": "待核", "intel_sharing": "待核", "allies": "待核"},
+      "defeat_mode": "自身逻辑|主角成长|内部背叛|机械降神|降智|未败",
+      "narrative_function": "压迫源|世界观展示|阶段BOSS",
+      "genre_function": "原文未提及"
+    },
+    "structure": {"leader": "待核", "core": [], "internal_conflicts": "待核", "allies": "待核", "intel_sharing": "待核"},
+    "members": [],
+    "goal": "阵营目标",
+    "resources": [],
+    "methods": [],
+    "internal_conflict": "内部矛盾",
+    "protagonist_relation": "与主角关系",
+    "escalation_logic": "失败后如何升级/分裂",
+    "ending": "被灭|被收编|内部分裂|退场|未败|其他",
+    "function_in_plot": "叙事功能",
+    "decision_episodes": [],
+    "iq_audit": {
+      "scores": {"info_use": 3, "planning": 3, "risk_control": 3, "learning": 3, "reading_opponent": 3, "emotional_control": 3, "resource_management": 3, "exit_discipline": 3},
+      "dumb_moments": [],
+      "counter_evidence": [],
+      "evidence_insufficient": true
+    },
+    "system_iq_audit": {
+      "scores": {"coordination": 3, "intel_sharing": 3, "long_term_planning": 3, "risk_control": 3, "adaptation": 3},
+      "collective_dumb_moments": [],
+      "counter_evidence": []
+    },
+    "evidence_quotes": [{"chapter_no": 0, "quote": "不超过30字", "why": "证明了什么"}]
+  }
+}

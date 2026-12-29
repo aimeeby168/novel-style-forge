@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "note": "题材阈值配置：只提供可编辑的起手式，最终以对标文本与人工判断为准。改这里会影响 craft / spec / coach，改后请重跑；旧报告与新阈值不可直接比较。领域/题材覆盖写在 genres.<id>.override，未写的键继承 default。",
+  "thresholds_engine": {
+    "tolerance": {
+      "sentence_rhythm": {"avg_sentence_chars": 4.0, "short_ratio": 0.10, "long_ratio": 0.08},
+      "paragraph_space": {"avg_para_chars": 18.0, "single_sentence_para_ratio": 0.10},
+      "dialogue_style": {"dialogue_ratio": 0.12, "avg_dialogue_chars": 10.0, "question_ratio": 0.15, "tag_ratio": 0.20},
+      "sensory_sound": {"sensory_per_1000": 4.0, "sound_per_1000": 3.0},
+      "pov_narrator": {"first_person_ratio": 0.02, "narrator_marker_per_1000": 1.5, "explanation_ratio": 0.05},
+      "lexicon": {"ai_word_per_1000": 1.5, "simile_per_1000": 1.0, "colloquial_per_1000": 2.0},
+      "emotion_handling": {"explicit_per_1000": 1.0, "externalized_ratio": 0.15}
+    },
+    "how_to_read": "spec 卡里「题材基线」用 default+override 判定源书是否常见；「试稿目标」= 源书实测值 ± tolerance，用来验收仿写试稿是否贴近这本书，而不是要求所有书都落在通用基线。"
+  },
+  "default": {
+    "seven_params": {
+      "sentence_rhythm": {
+        "avg_sentence_chars": {"min": 10, "max": 32},
+        "short_ratio": {"min": 0.15, "max": 0.70},
+        "long_ratio": {"min": 0.0, "max": 0.35}
+      },
+      "paragraph_space": {
+        "avg_para_chars": {"min": 15, "max": 200},
+        "single_sentence_para_ratio": {"min": 0.10, "max": 0.90}
+      },
+      "dialogue_style": {
+        "dialogue_ratio": {"min": 0.10, "max": 0.70},
+        "avg_dialogue_chars": {"min": 6, "max": 50},
+        "question_ratio": {"min": 0.0, "max": 0.45},
+        "tag_ratio": {"min": 0.0, "max": 0.85}
+      },
+      "sensory_sound": {
+        "sensory_per_1000": {"min": 0.5, "max": 25.0},
+        "sound_per_1000": {"min": 0.0, "max": 10.0}
+      },
+      "pov_narrator": {
+        "first_person_ratio": {"min": 0.0, "max": 0.12},
+        "narrator_marker_per_1000": {"min": 0.0, "max": 8.0},
+        "explanation_ratio": {"min": 0.0, "max": 0.15}
+      },
+      "lexicon": {
+        "ai_word_per_1000": {"min": 0.0, "max": 4.0},
+        "simile_per_1000": {"min": 0.0, "max": 3.0},
+        "colloquial_per_1000": {"min": 0.0, "max": 15.0}
+      },
+      "emotion_handling": {
+        "explicit_per_1000": {"min": 0.2, "max": 12.0},
+        "externalized_ratio": {"min": 0.10, "max": 1.0}
+      }
+    },
+    "craft": {
+      "pleasure_loop": {"sequence_min_steps": 4},
+      "currency": {"single_currency_share_warn": 70}
+    },
+    "coach": {
+      "sample_chars": 300,
+      "pass_score": 75,
+      "revise_score": 55,
+      "max_rounds": 3,
+      "min_chars": 300
+    }
+  },
+  "genres": {
+    "xuanhuan": {
+      "label": "玄幻仙侠",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"avg_sentence_chars": {"min": 12, "max": 34}, "short_ratio": {"min": 0.20, "max": 0.70}},
+          "dialogue_style": {"dialogue_ratio": {"min": 0.10, "max": 0.60}},
+          "sensory_sound": {"sensory_per_1000": {"min": 1.0, "max": 25.0}},
+          "lexicon": {"ai_word_per_1000": {"min": 0.0, "max": 3.5}, "simile_per_1000": {"min": 0.0, "max": 2.5}}
+        }
+      }
+    },
+    "urban_realism": {
+      "label": "都市现实",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"short_ratio": {"min": 0.20, "max": 0.70}},
+          "dialogue_style": {"dialogue_ratio": {"min": 0.20, "max": 0.70}},
+          "lexicon": {"colloquial_per_1000": {"min": 1.0, "max": 15.0}}
+        }
+      }
+    },
+    "warlord": {
+      "label": "战神赘婿",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"avg_sentence_chars": {"min": 8, "max": 26}, "short_ratio": {"min": 0.28, "max": 0.80}},
+          "dialogue_style": {"dialogue_ratio": {"min": 0.28, "max": 0.75}},
+          "lexicon": {"ai_word_per_1000": {"min": 0.0, "max": 3.0}}
+        }
+      }
+    },
+    "mystery": {
+      "label": "悬疑推理",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"avg_sentence_chars": {"min": 12, "max": 30}},
+          "pov_narrator": {"narrator_marker_per_1000": {"min": 0.0, "max": 5.0}, "explanation_ratio": {"min": 0.0, "max": 0.10}},
+          "sensory_sound": {"sensory_per_1000": {"min": 1.5, "max": 25.0}}
+        }
+      }
+    },
+    "rule_horror": {
+      "label": "规则怪谈",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"avg_sentence_chars": {"min": 8, "max": 26}, "short_ratio": {"min": 0.28, "max": 0.80}},
+          "dialogue_style": {"dialogue_ratio": {"min": 0.10, "max": 0.55}},
+          "pov_narrator": {"explanation_ratio": {"min": 0.0, "max": 0.10}}
+        }
+      }
+    },
+    "scifi_apocalypse": {
+      "label": "科幻末世",
+      "override": {
+        "seven_params": {
+          "lexicon": {"ai_word_per_1000": {"min": 0.0, "max": 3.0}, "simile_per_1000": {"min": 0.0, "max": 2.0}},
+          "pov_narrator": {"explanation_ratio": {"min": 0.0, "max": 0.10}}
+        }
+      }
+    },
+    "history_spy": {
+      "label": "历史谍战",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"avg_sentence_chars": {"min": 14, "max": 38}},
+          "dialogue_style": {"dialogue_ratio": {"min": 0.20, "max": 0.65}},
+          "lexicon": {"colloquial_per_1000": {"min": 0.0, "max": 6.0}}
+        }
+      }
+    },
+    "ancient_romance": {
+      "label": "古言宅斗",
+      "override": {
+        "seven_params": {
+          "dialogue_style": {"dialogue_ratio": {"min": 0.22, "max": 0.65}},
+          "lexicon": {"colloquial_per_1000": {"min": 0.0, "max": 6.0}, "ai_word_per_1000": {"min": 0.0, "max": 3.0}}
+        }
+      }
+    },
+    "modern_romance": {
+      "label": "现言甜宠",
+      "override": {
+        "seven_params": {
+          "dialogue_style": {"dialogue_ratio": {"min": 0.30, "max": 0.75}},
+          "lexicon": {"colloquial_per_1000": {"min": 1.0, "max": 18.0}},
+          "emotion_handling": {"explicit_per_1000": {"min": 0.5, "max": 12.0}}
+        }
+      }
+    },
+    "period_farming": {
+      "label": "年代种田",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"avg_sentence_chars": {"min": 10, "max": 30}},
+          "lexicon": {"colloquial_per_1000": {"min": 2.0, "max": 20.0}}
+        }
+      }
+    },
+    "infinite_flow": {
+      "label": "无限流 / 游戏",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"avg_sentence_chars": {"min": 8, "max": 26}, "short_ratio": {"min": 0.28, "max": 0.80}},
+          "dialogue_style": {"dialogue_ratio": {"min": 0.20, "max": 0.65}}
+        }
+      }
+    },
+    "republic_romance": {
+      "label": "民国言情",
+      "override": {
+        "seven_params": {
+          "sentence_rhythm": {"avg_sentence_chars": {"min": 12, "max": 38}},
+          "lexicon": {"ai_word_per_1000": {"min": 0.0, "max": 3.0}, "colloquial_per_1000": {"min": 0.0, "max": 8.0}}
+        }
+      }
+    }
+  }
+}

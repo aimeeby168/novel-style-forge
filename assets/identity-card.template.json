@@ -1,0 +1,53 @@
+{
+  "schema": "novel-style-forge/identity-card@1",
+  "version": "1.0",
+  "title": "种族·阶层·人生阶段卡（空白模板）",
+  "note": "复制到 <deep-dive>/identity/cards/ 下填写。只记录原文出现过的种族/阶层；原文未提及写“未提及”，不要拿模板补成原著设定。",
+  "setting_mode": "仙侠",
+  "species": [
+    {
+      "name": "<族裔/类别名>",
+      "dimension": "血统族裔|形态类别|修炼阵营|位阶果位|文明种族",
+      "genre_pack": "东方仙侠|西幻|科幻|都市异能|通用",
+      "aliases": [],
+      "traits": ["<核心特征>"],
+      "hierarchy": ["<内部层级，如：妖兵→妖将→妖王>"],
+      "transformation": "<化形/晋升/瓶颈/渡劫>",
+      "narrative_use": ["<叙事用途：偏见/阵营/地图/身世>"],
+      "evidence": [{"chapter": 0, "quote": "<≤30字原文>"}],
+      "canon_status": "原文|人工确认|自建设定"
+    }
+  ],
+  "ladders": [
+    {
+      "name": "<阶层名，如：宗门弟子阶梯>",
+      "scope": "宗门|家族|皇朝|学院|魔门|妖族|神族|鬼族|兽族|现代企业|其他",
+      "present_levels": ["<本书实际出现的层级>"],
+      "levels": [
+        {"rank": 1, "name": "记名/童子", "desc": "<位置与待遇>"}
+      ],
+      "evidence": [{"chapter": 0, "quote": "<≤30字原文>"}],
+      "canon_status": "原文|人工确认|自建设定"
+    }
+  ],
+  "characters": [
+    {
+      "name": "<角色名>",
+      "role": "主角|女主|导师|反派|对手|盟友|配角",
+      "life_stages": [
+        {
+          "stage_id": "<角色拼音>-l1",
+          "label": "<人生阶段：出身/启蒙/成长/历练/大劫/巅峰/归途>",
+          "age_text": "<年龄或时期>",
+          "realm": "<境界或身份位阶；没有写 原文未提及>",
+          "map": "<所在地图/组织>",
+          "key_events": ["<关键事件>"],
+          "turning_point": "<转折/代价/顿悟>",
+          "evidence": [{"chapter": 0, "quote": "<≤30字原文；自建设定可留空>"}],
+          "canon_status": "原文|推断|自建设定"
+        }
+      ]
+    }
+  ],
+  "suggestions": []
+}

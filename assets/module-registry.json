@@ -1,0 +1,508 @@
+{
+  "schema": "novel-style-forge/module-registry@1",
+  "version": "1.2",
+  "description": "模块注册表：health_report / entity_index / project_space / deep_dive 的统一模块元数据来源。",
+  "modules": [
+    {
+      "id": "book_map",
+      "name": "全书测绘",
+      "html": "../book-map/book-map.html",
+      "json": "../book-map/book-map.json",
+      "deps": [],
+      "hint": "book_scan.py scan <源> --out <book-map>",
+      "icon": "🗺️",
+      "desc": "全书章节测绘与节奏指标",
+      "dashboard_card": false,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 1
+    },
+    {
+      "id": "spec",
+      "name": "七参数规格卡",
+      "html": "spec/style-spec.html",
+      "json": "spec/style-spec.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "deep_dive.py spec build <源> --out <deep-dive>",
+      "icon": "📐",
+      "desc": "句长/段落/对白/声效/视角/词汇/情绪的断言、数据与原文短引",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 2
+    },
+    {
+      "id": "characters",
+      "name": "人物图谱",
+      "html": "characters/characters-map.html",
+      "json": "characters/characters.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "deep_dive.py characters scan <源> --out <deep-dive>",
+      "icon": "👥",
+      "desc": "角色年龄、时间线、技能、行为智商、关系与声线",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 3
+    },
+    {
+      "id": "performance",
+      "name": "演技与声线",
+      "html": "characters/performance-map.html",
+      "json": "characters/performance-map.json",
+      "deps": [
+        "characters"
+      ],
+      "hint": "deep_dive.py performance scan <源> --out <deep-dive>/characters",
+      "icon": "🎭",
+      "desc": "情绪×对话对象×情境的语气、表情、身体、行为、表里反差与 OOC 禁区",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 4
+    },
+    {
+      "id": "plot",
+      "name": "剧情与伏笔",
+      "html": "plot/plot-map.html",
+      "json": "plot/plot-map.json",
+      "deps": [
+        "book_map",
+        "characters"
+      ],
+      "hint": "deep_dive.py plot scan <源> --out <deep-dive>",
+      "icon": "📖",
+      "desc": "全书剧情弧、关键转折、章节事件、伏笔埋设/回收与写前检查",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 5
+    },
+    {
+      "id": "timeline",
+      "name": "全局时间线",
+      "html": "timeline/timeline.html",
+      "json": "timeline/timeline-map.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "deep_dive.py timeline scan <源> --out <deep-dive>",
+      "icon": "🕰️",
+      "desc": "主线阶段、关键节点、演进关系、世界历史年表（故事时间 + 揭示顺序）",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 6
+    },
+    {
+      "id": "human_texture",
+      "name": "人情味拆解",
+      "html": "human-texture/human-texture.html",
+      "json": "human-texture/human-texture-map.json",
+      "deps": [
+        "book_map",
+        "characters"
+      ],
+      "hint": "human_texture_full.py <源txt> <项目目录>",
+      "icon": "💗",
+      "desc": "L0通用手法+L1题材包+L2单书自动进化：借物传情/留白/口是心非/小动作/烟火气、反例、25格采样与缺口",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 7
+    },
+    {
+      "id": "world",
+      "name": "世界地图与势力",
+      "html": "world/world-map.html",
+      "json": "world/world-map.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "deep_dive.py world scan <源> --out <deep-dive>",
+      "icon": "🗺️",
+      "desc": "地域、势力、边界、驻地、秘境与剧情关联",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 7
+    },
+    {
+      "id": "world_compass",
+      "name": "方位交互地图",
+      "html": "world/world-compass.html",
+      "json": "",
+      "deps": [
+        "world"
+      ],
+      "hint": "deep_dive.py world compass <源> --out <deep-dive>",
+      "icon": "🧭",
+      "desc": "东南西北分布、地点点击说明与所在地全部角色",
+      "dashboard_card": true,
+      "health_tracked": false,
+      "nav_footer": false,
+      "priority": 8
+    },
+    {
+      "id": "identity",
+      "name": "种族·阶层·服化道",
+      "html": "identity/identity-map.html",
+      "json": "identity/identity-map.json",
+      "deps": [
+        "book_map",
+        "characters",
+        "world"
+      ],
+      "hint": "deep_dive.py identity scan <源> --out <deep-dive>",
+      "icon": "🧬",
+      "desc": "四维种族、组织阶梯、人生阶段、角色服化道阶段与一致性审计",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 9
+    },
+    {
+      "id": "systems",
+      "name": "装备与系统",
+      "html": "systems/system-map.html",
+      "json": "systems/system-map.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "deep_dive.py systems scan <源> --out <deep-dive>",
+      "icon": "⚔️",
+      "desc": "武器库、饰品系统、货币系统、角色阶段配置",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 10
+    },
+    {
+      "id": "martial",
+      "name": "武学与战力",
+      "html": "martial/martial-map.html",
+      "json": "martial/martial-map.json",
+      "deps": [
+        "book_map",
+        "characters",
+        "systems"
+      ],
+      "hint": "deep_dive.py martial scan <源> --out <deep-dive>",
+      "icon": "🥋",
+      "desc": "门派武学、秘籍、传承、克制关系、门槛与剧情钩子",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 11
+    },
+    {
+      "id": "capability_units",
+      "name": "能力单元框架 v2",
+      "html": "martial-manual/manual-capability-map.html",
+      "json": "martial-manual/manual-units.json",
+      "deps": [
+        "martial"
+      ],
+      "hint": "deep_dive.py manual scan <源> --book-map <book-map.json> --out <deep-dive>",
+      "icon": "✨",
+      "desc": "发现—归类—路由—取证：血脉/神器/道法/招式集/秘术与半自动卡",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 12
+    },
+    {
+      "id": "martial_manual",
+      "name": "武功秘籍内容框架",
+      "html": "martial-manual/manual-map.html",
+      "json": "martial-manual/manual-map.json",
+      "deps": [
+        "martial"
+      ],
+      "hint": "deep_dive.py manual build <秘籍卡.json> --out <deep-dive>",
+      "icon": "📜",
+      "desc": "境界—杀伤力—代价、招式破解、来源/门禁/传承/版本/钩子",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 13
+    },
+    {
+      "id": "arts",
+      "name": "百艺体系",
+      "html": "arts/arts-map.html",
+      "json": "arts/arts-map.json",
+      "deps": [
+        "book_map",
+        "characters"
+      ],
+      "hint": "deep_dive.py arts scan <源> --out <deep-dive>",
+      "icon": "🏯",
+      "desc": "24类总纲（四艺+20类）、条目卡、上下游接口、自洽审计与人工卡",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 14
+    },
+    {
+      "id": "arts_taxonomy",
+      "name": "百艺 24 类总纲",
+      "html": "arts/arts-taxonomy.html",
+      "json": "",
+      "deps": [
+        "arts"
+      ],
+      "hint": "deep_dive.py arts taxonomy --out <deep-dive>",
+      "icon": "📚",
+      "desc": "百艺总纲单页",
+      "dashboard_card": false,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 15
+    },
+    {
+      "id": "meridians",
+      "name": "人体经脉 3D 图谱",
+      "html": "meridians/meridians-map.html",
+      "json": "meridians/meridians-map.json",
+      "deps": [
+        "martial"
+      ],
+      "hint": "deep_dive.py meridians scan <源> --out <deep-dive>",
+      "icon": "🫀",
+      "desc": "医武双轨、20 经走向、要穴、脏腑关联、风险与来源校验",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 16
+    },
+    {
+      "id": "craft",
+      "name": "写作工艺层",
+      "html": "craft/craft-map.html",
+      "json": "craft/craft-map.json",
+      "deps": [
+        "book_map",
+        "world"
+      ],
+      "hint": "deep_dive.py craft scan <源> --out <deep-dive>",
+      "icon": "🛠️",
+      "desc": "爽点循环、金手指、仇恨供应链与施工蓝图",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 17
+    },
+    {
+      "id": "opening",
+      "name": "黄金开篇深拆",
+      "html": "opening/opening-map.html",
+      "json": "opening/opening-map.json",
+      "deps": [
+        "book_map",
+        "characters"
+      ],
+      "hint": "deep_dive.py opening scan <源> --out <deep-dive>",
+      "icon": "🪝",
+      "desc": "前 N 章钩子链、回报节奏与读者吸引力",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 18
+    },
+    {
+      "id": "enemies",
+      "name": "敌方与行为智商",
+      "html": "enemies/iq-report.html",
+      "json": "enemies/iq-report.json",
+      "deps": [
+        "book_map",
+        "characters"
+      ],
+      "hint": "deep_dive.py enemies scan <源> --out <deep-dive>",
+      "icon": "🧠",
+      "desc": "敌方/对手候选、行为智商与决策质量审计",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 19
+    },
+    {
+      "id": "enemy_system",
+      "name": "敌方系统卡",
+      "html": "enemies/enemy-system.html",
+      "json": "enemies/enemy-system.json",
+      "deps": [
+        "enemies"
+      ],
+      "hint": "deep_dive.py enemies system --out <deep-dive>",
+      "icon": "🏛️",
+      "desc": "敌方阵营系统卡",
+      "dashboard_card": false,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 20
+    },
+    {
+      "id": "tags",
+      "name": "番茄标签画像",
+      "html": "tags/tag-profile.html",
+      "json": "tags/tag-profile.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "deep_dive.py tags scan <源> --out <deep-dive>",
+      "icon": "🏷️",
+      "desc": "频道、主分类、阅读标签与内容标签",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 21
+    },
+    {
+      "id": "knowledge",
+      "name": "知识领域拆解",
+      "html": "knowledge/knowledge-map.html",
+      "json": "knowledge/knowledge-map.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "deep_dive.py knowledge scan <源> --out <deep-dive>",
+      "icon": "🔎",
+      "desc": "学科分布、硬软叙事与官方免费参考入口",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 22
+    },
+    {
+      "id": "verify_300",
+      "name": "300 字验货样例",
+      "html": "spec/verify/verify-300.html",
+      "json": "",
+      "deps": [
+        "spec"
+      ],
+      "hint": "deep_dive.py spec verify <deep-dive> --draft <试稿>",
+      "icon": "🧪",
+      "desc": "300 字逐行验货样例",
+      "dashboard_card": false,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 23
+    },
+    {
+      "id": "author_profile",
+      "name": "作者画像聚合",
+      "html": "author-profile.html",
+      "json": "",
+      "deps": [
+        "book_map",
+        "characters",
+        "plot"
+      ],
+      "hint": "deep_dive.py aggregate --dir <deep-dive>",
+      "icon": "🪶",
+      "desc": "抽样章节聚合的叙述者/隐含作者候选画像（待人工确认）",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 24
+    },
+    {
+      "id": "coach",
+      "name": "仿写陪练",
+      "html": "coach/coach-map.html",
+      "json": "coach/coach-map.json",
+      "deps": [
+        "spec",
+        "characters",
+        "performance",
+        "plot",
+        "world",
+        "identity",
+        "martial",
+        "arts",
+        "systems",
+        "enemies",
+        "timeline",
+        "human_texture"
+      ],
+      "hint": "deep_dive.py coach brief <deep-dive>",
+      "icon": "🎯",
+      "desc": "同题仿写→异题移植→参数自查，按试稿打回重写",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": true,
+      "priority": 25
+    },
+    {
+      "id": "health",
+      "name": "项目健康总览",
+      "html": "health/health-report.html",
+      "json": "health/health-report.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "deep_dive.py health <项目>",
+      "icon": "🩺",
+      "desc": "模块状态、孤儿页面、依赖关系与建议重跑顺序",
+      "dashboard_card": true,
+      "health_tracked": false,
+      "nav_footer": true,
+      "priority": 26
+    }
+  ],
+  "type_labels": {
+    "place": "地点",
+    "faction": "势力",
+    "character": "角色",
+    "weapon": "武器",
+    "accessory": "饰品",
+    "currency": "货币/载体",
+    "martial_art": "武学",
+    "manual": "武学秘籍",
+    "art_skill": "百艺条目",
+    "art_carrier": "百艺载体",
+    "species": "种族/类别",
+    "social_ladder": "组织阶梯",
+    "costume_stage": "服化道阶段",
+    "enemy_actor": "敌方/对手",
+    "adversarial_relation": "对抗关系",
+    "capability_unit": "能力单元"
+  },
+  "sub_links": {
+    "enemies/iq-report.html": [
+      [
+        "enemies/enemy-system.html",
+        "🏛️ 敌方系统卡"
+      ]
+    ],
+    "martial-manual/manual-map.html": [
+      [
+        "martial-manual/manual-capability-map.html",
+        "✨ 能力单元框架 v2"
+      ]
+    ],
+    "arts/arts-map.html": [
+      [
+        "arts/arts-taxonomy.html",
+        "📚 百艺 24 类总纲"
+      ]
+    ],
+    "spec/style-spec.html": [
+      [
+        "spec/verify/verify-300.html",
+        "🧪 300 字验货样例"
+      ]
+    ]
+  },
+  "nav_footer": [
+    "coach",
+    "health"
+  ]
+}

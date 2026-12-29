@@ -1,0 +1,41 @@
+{
+  "template": "person_rival",
+  "schema": "novel-style-forge/enemy-card@2",
+  "required": ["name", "type", "tier", "core_motive", "methods", "escalation_logic", "ending", "iq_audit", "evidence_quotes"],
+  "fields": {
+    "id": "en002",
+    "name": "角色名",
+    "aliases": [],
+    "type": "person",
+    "actor_type": "person",
+    "enemy_role": "rival",
+    "tier": "单元反派|阶段对手",
+    "facets": {
+      "cause": "面子|利益|立场|名声|资源",
+      "threat": ["武力", "资源", "靠山", "名声"],
+      "arc": {"first": 0, "active": [0, 0], "exit": 0, "payoff": 0},
+      "relation": "竞争者|宿敌|敌→盟友",
+      "knowledge_state": {"enemy_knows": "待核", "enemy_misreads": "待核"},
+      "defeat_mode": "自身逻辑|主角成长|未败",
+      "narrative_function": "成长标尺|理念对照|打脸对象",
+      "genre_function": "原文未提及"
+    },
+    "competition_axis": "天赋|资源|靠山|名声|伴侣|地位",
+    "advantages": [],
+    "weaknesses": [],
+    "independent_goal": "不依赖主角存在的目标",
+    "three_encounters": [
+      {"chapter": 0, "outcome": "赢/输/平/未交手", "cost": "代价"}
+    ],
+    "ending": "被打败|被收编|和解|退场|未败|其他",
+    "function_in_plot": "给主角制造什么竞争压力",
+    "decision_episodes": [],
+    "iq_audit": {
+      "scores": {"info_use": 3, "planning": 3, "risk_control": 3, "learning": 3, "reading_opponent": 3, "emotional_control": 3, "resource_management": 3, "exit_discipline": 3},
+      "dumb_moments": [],
+      "counter_evidence": [],
+      "evidence_insufficient": false
+    },
+    "evidence_quotes": [{"chapter_no": 0, "quote": "不超过30字", "why": "证明了什么"}]
+  }
+}

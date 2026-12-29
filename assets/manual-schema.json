@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "novel-style-forge/capability-unit@2",
+  "title": "Capability Unit v2",
+  "type": "object",
+  "required": ["id", "title", "type", "facets", "confidence", "evidence"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(cu|mn)\\d{3,}$"},
+    "title": {"type": "string", "minLength": 2},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "type": {"enum": ["classic_manual", "bloodline_power", "artifact_inheritance", "law_dao", "move_set", "technique"]},
+    "primary_class": {"type": "string"},
+    "secondary_classes": {"type": "array", "items": {"type": "string"}},
+    "facets": {
+      "type": "object",
+      "required": ["carrier", "domain", "structure"],
+      "properties": {
+        "carrier": {"type": "string"}, "domain": {"type": "string"}, "structure": {"type": "string"},
+        "acquisition": {"type": "string"}, "growth": {"type": "string"}, "cost": {"type": "string"},
+        "role": {"type": "string"}, "narrative": {"type": "string"}, "access": {"type": "string"},
+        "validity": {"type": "object"}, "evidence": {"type": "string"}, "genre": {"type": "string"},
+        "effects": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "canon_status": {"type": "string"},
+    "evidence": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["chapter", "quote"],
+        "properties": {
+          "chapter": {"type": "integer"}, "quote": {"type": "string", "maxLength": 30},
+          "field": {"type": "string"}, "rule_id": {"type": "string"}
+        }
+      }
+    },
+    "payload": {"type": "object"},
+    "signal_components": {"type": "object"},
+    "cost_evidence": {"type": "array"},
+    "effects_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {"type": "string"}, "subcategory": {"type": "string"},
+          "label": {"type": "string"}, "matched_terms": {"type": "array", "items": {"type": "string"}},
+          "quote": {"type": "string", "maxLength": 30}, "chapter": {"type": ["integer", "null"]},
+          "evidence_role": {"type": "string"}
+        }
+      }
+    },
+    "effects_taxonomy_version": {"type": "string"},
+    "evidence_pack": {
+      "type": "object",
+      "properties": {
+        "schema": {"type": "string"}, "version": {"type": "string"}, "generated_at": {"type": "string"},
+        "subject": {"type": "string"}, "budget": {"type": "object"}, "role_counts": {"type": "object"},
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "chapter": {"type": ["integer", "null"]}, "title": {"type": "string"},
+              "quote": {"type": "string", "maxLength": 30}, "snippet": {"type": "string"},
+              "evidence_role": {"type": "string"}, "priority": {"type": "integer"},
+              "role_label": {"type": "string"}, "matched": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "routed_to": {"type": "string"},
+    "route_reason": {"type": "string"},
+    "links": {"type": "object"},
+    "gaps": {"type": "array", "items": {"type": "string"}}
+  }
+}

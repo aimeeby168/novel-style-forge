@@ -1,0 +1,41 @@
+{
+  "template": "classic_manual",
+  "schema": "novel-style-forge/capability-unit@2",
+  "description": "典籍型功法：保留 manual@1 的 18 项字段；仅 completeness=complete 时才强制完整境界梯。",
+  "required": ["id", "title", "type", "meta"],
+  "fields": {
+    "id": "cu001",
+    "title": "功法名",
+    "aliases": [],
+    "type": "classic_manual",
+    "primary_class": "classic_manual",
+    "secondary_classes": [],
+    "facets": {
+      "carrier": "classic_text|oral_transmission",
+      "domain": "internal_art|martial_move|body_tempering|movement|soul_art|secret_art",
+      "structure": "system_grade|move_set|single",
+      "acquisition": "fortune|master_transmission|inheritance|unknown",
+      "growth": "staged|fixed",
+      "cost": "duration_weakness|body_damage|resource_cost|unknown",
+      "role": "burst|sustain|defense|mobility|unknown",
+      "narrative": "golden_finger|arc_goal|conflict_source|foreshadowing",
+      "access": "public|sect_inner|bloodline_only|realm_only|forbidden|lost|incomplete",
+      "validity": {"first": 0, "last": 0},
+      "evidence": "explicit_name|effect_only|hearsay|inferred",
+      "genre": "xianxia|wuxia|fantasy|other"
+    },
+    "confidence": 0.0,
+    "canon_status": "原文线索|人工确认|原文未提及",
+    "evidence": [{"chapter": 0, "quote": "不超过30字", "field": "naming"}],
+    "meta": {"completeness": "complete|残篇|缺页|伪本", "media": "帛书|玉简|刻石|口传|图谱", "rarity": "常见|稀有|镇派|传说", "canon_status": "原文线索"},
+    "realms": [],
+    "moves": [],
+    "risks": [],
+    "relations": [],
+    "access": {},
+    "lineage": [],
+    "knowledge_state": {},
+    "versions": [],
+    "hooks": []
+  }
+}

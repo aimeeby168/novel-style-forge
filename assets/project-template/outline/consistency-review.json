@@ -1,0 +1,26 @@
+{
+  "plot_logic": {
+    "status": "pending",
+    "note": "关键事件有前提？关键决定有触发？关键变化有后果？"
+  },
+  "character_goal": {
+    "status": "pending",
+    "note": "主角本章想做什么？过程中有没有无故漂移？"
+  },
+  "emotion_relationship": {
+    "status": "pending",
+    "note": "情绪有来路？关系温度与上一场对得上？"
+  },
+  "body_information": {
+    "status": "pending",
+    "note": "伤势、疲劳、秘密、误会、已知信息有没有丢？"
+  },
+  "scene_transition": {
+    "status": "pending",
+    "note": "读者会不会迷路？上一场余力有没有带到下一场？"
+  },
+  "chapter_end": {
+    "status": "pending",
+    "note": "章末是否收在变化/钩子上？下一章第一拍能不能接住？"
+  }
+}

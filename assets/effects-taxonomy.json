@@ -1,0 +1,69 @@
+{
+  "schema": "novel-style-forge/effects-taxonomy@1",
+  "version": "1.0.0",
+  "title": "通用能力效果分类法",
+  "note": "仅借鉴“改变对象×作用方向×抽象量级”的分层思想独立编写；不含任何游戏数值、固定境界或模拟器字段。词表只作为原文证据线索：命中加分，缺失只降置信度，不直接判噪声。",
+  "quantity_anchors": ["弱", "中", "强", "越阶", "规则级"],
+  "categories": [
+    {
+      "id": "combat",
+      "name": "战斗",
+      "subcategories": [
+        {"id": "assault", "name": "强攻/杀伤", "direction": "increase", "keywords": ["斩杀", "击杀", "重创", "洞穿", "撕裂", "斩断", "轰碎", "一击", "毙命", "秒杀", "击退", "破防"]},
+        {"id": "defense", "name": "防御/护身", "direction": "increase", "keywords": ["护体", "护盾", "金刚", "防御", "挡住", "硬抗", "刀枪不入", "护罩", "屏障", "免疫", "抵消"]},
+        {"id": "mobility", "name": "身法/机动", "direction": "increase", "keywords": ["遁走", "瞬移", "闪现", "疾驰", "腾挪", "换位", "隐匿", "潜行", "飞跃", "缩地", "残影", "追踪"]},
+        {"id": "suppression", "name": "压制/越阶", "direction": "increase", "keywords": ["压制", "镇压", "威压", "禁锢", "封禁", "定身", "吸摄", "束缚", "越阶", "跨境", "碾压", "震慑"]}
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "成长",
+      "subcategories": [
+        {"id": "cultivation_speed", "name": "修炼提速", "direction": "increase", "keywords": ["修炼速度", "事半功倍", "一日千里", "加速修炼", "吐纳", "聚气", "吸纳灵气", "修为暴涨", "精进"]},
+        {"id": "breakthrough", "name": "突破/进阶", "direction": "increase", "keywords": ["突破", "破境", "晋阶", "瓶颈", "顿悟", "蜕变", "进阶", "打破桎梏", "筑基", "凝丹"]},
+        {"id": "lifespan_body", "name": "寿元/体质", "direction": "increase", "keywords": ["寿元", "延长寿命", "强身", "淬体", "洗髓", "脱胎换骨", "气血", "筋骨", "肉身", "恢复力", "再生"]},
+        {"id": "comprehension", "name": "悟性/推演", "direction": "increase", "keywords": ["悟性", "参悟", "领悟", "推演", "洞察", "看破", "明悟", "融会贯通", "记忆", "神识"]}
+      ]
+    },
+    {
+      "id": "resource",
+      "name": "资源",
+      "subcategories": [
+        {"id": "material", "name": "材料/灵物", "direction": "increase", "keywords": ["灵药", "灵果", "精血", "妖丹", "矿石", "材料", "血晶", "灵液", "药引", "天材地宝"]},
+        {"id": "pill_medicine", "name": "丹药/治疗", "direction": "increase", "keywords": ["丹药", "疗伤", "治愈", "解毒", "回春", "恢复", "药浴", "丹丸", "续命", "疗毒"]},
+        {"id": "weapon_tool", "name": "兵器/器物", "direction": "increase", "keywords": ["法宝", "神兵", "长剑", "长刀", "飞剑", "护甲", "傀儡", "阵盘", "符箓", "器具", "炉鼎"]},
+        {"id": "currency_energy", "name": "货币/能量储备", "direction": "increase", "keywords": ["灵石", "金币", "能量", "灵气", "本源", "吞噬", "吸收", "炼化", "储备", "晶石"]}
+      ]
+    },
+    {
+      "id": "information",
+      "name": "信息",
+      "subcategories": [
+        {"id": "vision", "name": "视野/勘测", "direction": "increase", "keywords": ["神识", "探查", "扫描", "感知", "窥视", "远眺", "看见", "洞察", "搜魂", "预知"]},
+        {"id": "secret", "name": "秘闻/情报", "direction": "increase", "keywords": ["秘闻", "情报", "线索", "记载", "得知", "消息", "秘密", "传承", "记忆", "真相"]},
+        {"id": "deduction", "name": "推演/预判", "direction": "increase", "keywords": ["推演", "卜算", "算命", "演算", "预判", "算计", "布局", "天机", "占卜", "提前知晓"]},
+        {"id": "concealment", "name": "隐匿/伪装", "direction": "decrease", "keywords": ["隐匿", "屏蔽", "伪装", "幻术", "遮蔽", "藏匿", "瞒过", "隐匿气息", "改换容貌"]}
+      ]
+    },
+    {
+      "id": "social",
+      "name": "社会",
+      "subcategories": [
+        {"id": "status", "name": "身份/地位", "direction": "increase", "keywords": ["身份", "地位", "声望", "名誉", "令牌", "拜入", "真传", "长老", "执事", "号令"]},
+        {"id": "faction", "name": "阵营/契约", "direction": "increase", "keywords": ["宗门", "阵营", "盟约", "契约", "结盟", "效忠", "臣服", "契约印记", "主仆", "召唤"]},
+        {"id": "influence", "name": "影响/号令", "direction": "increase", "keywords": ["号令", "统率", "调遣", "威名", "追随", "收服", "招揽", "议和", "胁迫", "谈判"]},
+        {"id": "trade", "name": "交易/交换", "direction": "neutral", "keywords": ["交易", "拍下", "换取", "贡品", "献上", "赠予", "赏赐", "筹码", "买卖", "交换"]}
+      ]
+    },
+    {
+      "id": "constraint",
+      "name": "约束",
+      "subcategories": [
+        {"id": "cost", "name": "代价/消耗", "direction": "restrict", "keywords": ["代价", "消耗", "耗费", "燃烧", "献祭", "透支", "寿元", "气血", "精血", "本源"]},
+        {"id": "backlash", "name": "反噬/损伤", "direction": "restrict", "keywords": ["反噬", "损伤", "受伤", "经脉寸断", "虚脱", "吐血", "崩碎", "心魔", "走火入魔", "神魂受创"]},
+        {"id": "cooldown_limit", "name": "冷却/时限", "direction": "restrict", "keywords": ["冷却", "时限", "一炷香", "半个时辰", "无法长时间", "只能维持", "虚弱", "每隔", "一日一次", "次数有限"]},
+        {"id": "condition_ban", "name": "条件/禁忌", "direction": "restrict", "keywords": ["不能", "不可", "禁止", "必须", "前提", "条件", "只有", "血脉", "禁术", "誓约", "封印", "反制", "破解"]}
+      ]
+    }
+  ]
+}

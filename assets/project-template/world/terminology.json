@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "notes": "专名、术语、称谓的统一写法。gate_audit 会检查 forbidden（报错）与 variants（提醒）。",
+  "usage": {
+    "canonical": "标准写法",
+    "variants": ["允许出现但不建议的变体"],
+    "forbidden": ["禁用错写/别称"],
+    "notes": "适用范围"
+  },
+  "terms": []
+}

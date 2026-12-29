@@ -1,0 +1,1920 @@
+{
+  "schema": "novel-style-forge/arts-taxonomy@1",
+  "version": "1.0",
+  "name": "道—术—艺—杂 · 24类百艺总纲",
+  "description": "24 类 = 已有四艺（丹道/阵法/医术/符文）+ 20 类补全。以四层（道/术/艺/杂）与五域（己身/外物/场域/他者/天机）做坐标；arts_atlas 负责 17 类百艺/杂术，martial_atlas 继续负责 7 类武学。",
+  "axes": {
+    "layers": [
+      {
+        "id": "dao",
+        "name": "道层",
+        "meaning": "根本法：修什么"
+      },
+      {
+        "id": "shu",
+        "name": "术层",
+        "meaning": "应用技：怎么打、怎么动"
+      },
+      {
+        "id": "yi",
+        "name": "艺层",
+        "meaning": "百艺：靠知识、材料、工具成事"
+      },
+      {
+        "id": "za",
+        "name": "杂层",
+        "meaning": "杂学：撑世界真实感与资源网络"
+      }
+    ],
+    "domains": [
+      {
+        "id": "self",
+        "name": "己身",
+        "meaning": "作用于自身修为、身体、心境"
+      },
+      {
+        "id": "object",
+        "name": "外物",
+        "meaning": "作用于器物、材料、媒介"
+      },
+      {
+        "id": "field",
+        "name": "场域",
+        "meaning": "作用于空间、地脉、环境"
+      },
+      {
+        "id": "other",
+        "name": "他者",
+        "meaning": "作用于他人、灵兽、群体"
+      },
+      {
+        "id": "heaven",
+        "name": "天机",
+        "meaning": "作用于信息、因果、趋势"
+      }
+    ]
+  },
+  "world_power_sources": [
+    "灵气",
+    "灵力",
+    "真气",
+    "内力",
+    "血气",
+    "神识",
+    "香火",
+    "文气",
+    "地脉",
+    "信仰",
+    "其他"
+  ],
+  "tier_anchors": [
+    {
+      "level": 1,
+      "label": "一品 / 一层",
+      "anchor": "入门；凡俗可备，效果有限，代价可承受"
+    },
+    {
+      "level": 2,
+      "label": "二品 / 二层",
+      "anchor": "小成；需师承或稳定材料，可稳定产出"
+    },
+    {
+      "level": 3,
+      "label": "三品 / 三层",
+      "anchor": "精通；小势力核心手段，开始形成资源门槛"
+    },
+    {
+      "level": 4,
+      "label": "四品 / 四层",
+      "anchor": "高手；一城一宗由此可见胜负"
+    },
+    {
+      "level": 5,
+      "label": "五品 / 五层",
+      "anchor": "镇派；需地脉/稀有材料/高手护法，失败代价高"
+    },
+    {
+      "level": 6,
+      "label": "六品 / 六层",
+      "anchor": "宗师；跨环境仍有效，但环境依赖仍可被针对"
+    },
+    {
+      "level": 7,
+      "label": "七品 / 七层",
+      "anchor": "大宗底蕴；一次出手可改变战场或局势"
+    },
+    {
+      "level": 8,
+      "label": "八品 / 八层",
+      "anchor": "传说/禁术；失传、反噬或资源断代风险极高"
+    },
+    {
+      "level": 9,
+      "label": "九品 / 九层",
+      "anchor": "飞升/灭世级传说；多为理论、残篇或仅存记载"
+    }
+  ],
+  "tier_note": "归一化等级只做跨类换算锚点；原书品阶（天地玄黄/九品/九转/天地人）保留在 tier.label，缺证据写“原文未提及”。",
+  "interfaces": [
+    {
+      "from": "yishu",
+      "to": "dandao",
+      "type": "基础/上游",
+      "desc": "医为丹之基：药理、君臣佐使与解毒体系相通"
+    },
+    {
+      "from": "dandao",
+      "to": "dushu",
+      "type": "同源/转化",
+      "desc": "丹毒同源，丹方与毒理互通"
+    },
+    {
+      "from": "dushu",
+      "to": "yishu",
+      "type": "反哺",
+      "desc": "毒理反哺医术：识毒、解毒、以毒攻毒"
+    },
+    {
+      "from": "fuwen",
+      "to": "zhenfa",
+      "type": "单元→规模化",
+      "desc": "符是阵的单元，阵是符的规模化"
+    },
+    {
+      "from": "zhenfa",
+      "to": "fuwen",
+      "type": "阵纹反哺",
+      "desc": "阵纹可作为高阶符纹"
+    },
+    {
+      "from": "zhenfa",
+      "to": "lianqi",
+      "type": "赋能",
+      "desc": "阵纹/阵基可入器，器成阵基"
+    },
+    {
+      "from": "dandao",
+      "to": "lianqi",
+      "type": "炉火支持",
+      "desc": "丹火助炼器"
+    },
+    {
+      "from": "lianqi",
+      "to": "jiguan",
+      "type": "器物基础",
+      "desc": "炼器为机关提供材料与核心部件"
+    },
+    {
+      "from": "kuilei",
+      "to": "fuwen",
+      "type": "符核驱动",
+      "desc": "傀儡以符核/神识操控"
+    },
+    {
+      "from": "kanyu",
+      "to": "zhenfa",
+      "type": "选址",
+      "desc": "堪舆看地脉，为阵法定址"
+    },
+    {
+      "from": "busuan",
+      "to": "zhenfa",
+      "type": "定位",
+      "desc": "卜算找阵眼，辅助布阵与破阵"
+    },
+    {
+      "from": "yushou",
+      "to": "dandao",
+      "type": "材料",
+      "desc": "灵兽材料进入丹道/符文/炼器"
+    },
+    {
+      "from": "yinlv",
+      "to": "lianshen",
+      "type": "养心/破幻",
+      "desc": "音律可养心境，音波可破幻"
+    },
+    {
+      "from": "wendao",
+      "to": "lianshen",
+      "type": "养性",
+      "desc": "文气、棋书画养性悟道"
+    },
+    {
+      "from": "anqi",
+      "to": "dushu",
+      "type": "淬毒",
+      "desc": "暗器与毒术交叉"
+    },
+    {
+      "from": "tongshu",
+      "to": "busuan",
+      "type": "观察辅助",
+      "desc": "望气观人辅助卜算与侦察"
+    },
+    {
+      "from": "yirong",
+      "to": "zaxue",
+      "type": "情报配合",
+      "desc": "易容潜行服务情报与杂学"
+    },
+    {
+      "from": "dandao",
+      "to": "yishu",
+      "type": "药品支持",
+      "desc": "丹药反哺医术疗伤"
+    }
+  ],
+  "audit_questions": [
+    {
+      "id": "power_source",
+      "question": "力量从哪来？世界总电源是否统一？"
+    },
+    {
+      "id": "overlap",
+      "question": "哪两类效果重叠？有没有一类明显最优？"
+    },
+    {
+      "id": "low_tier_prep",
+      "question": "低阶能否靠准备、材料、阵法越阶？代价是否成正比？"
+    },
+    {
+      "id": "resource_cost",
+      "question": "资源谁生产、代价是否真的痛？"
+    },
+    {
+      "id": "interfaces",
+      "question": "每类是否至少与两类有上下游接口？"
+    },
+    {
+      "id": "loss_recovery",
+      "question": "失传、断地脉、断材料之后世界怎么转？"
+    }
+  ],
+  "classes": [
+    {
+      "id": "dandao",
+      "name": "丹道",
+      "aliases": [
+        "炼丹",
+        "丹术",
+        "丹药之道"
+      ],
+      "layer": "艺",
+      "domain": "己身",
+      "secondary_domains": [
+        "外物"
+      ],
+      "owner_module": "arts",
+      "icon": "🧪",
+      "core": "以药石、灵植、兽材为料，借炉火与法诀炼成丹、散、膏、液，把药力压缩为可服、可存、可传的外丹；广义另含内丹，武侠秘籍多指外丹。",
+      "uses": [
+        "疗伤续命",
+        "解毒",
+        "突破瓶颈",
+        "增益修为",
+        "洗髓易筋",
+        "临时爆发",
+        "毒丹/兽丹/炸炉事故"
+      ],
+      "patterns": [
+        "丹方（君臣佐使）",
+        "火候（文武火）",
+        "丹炉与地火",
+        "药引",
+        "成丹率",
+        "丹纹品阶（九品或九转）",
+        "丹毒与耐药",
+        "炸炉",
+        "丹成异象",
+        "药材稀缺"
+      ],
+      "keywords": [
+        "炼丹",
+        "丹方",
+        "丹炉",
+        "丹经",
+        "丹诀",
+        "丹火",
+        "丹药",
+        "丹毒",
+        "炸炉",
+        "成丹",
+        "丹纹",
+        "九转",
+        "药引",
+        "炉火",
+        "药力"
+      ],
+      "name_suffixes": [
+        "丹方",
+        "丹经",
+        "丹诀",
+        "丹炉",
+        "丹谱",
+        "丹书"
+      ],
+      "pattern_suffixes": [
+        "丹",
+        "散",
+        "膏",
+        "液"
+      ],
+      "five_elements": {
+        "power_source": "药力 + 炉火/地火/灵力",
+        "talent_gate": "药理知识、火候控制、神识/内力",
+        "tools_materials": "丹炉、地火、药材、药引",
+        "cost_backlash": "丹毒、耐药、炸炉、药材稀缺",
+        "counter": "断药材、断火源、解毒丹/抗毒体、炸炉反噬"
+      },
+      "forbidden_triangle": "成丹率、丹毒代价、药材稀缺三者不可同时最优",
+      "environment_dependency": "丹炉与火源、稳定药材供应链",
+      "tier_scale": "原书九品/九转/丹纹；按原文，缺少则原文未提及",
+      "interfaces": [
+        "yishu",
+        "dushu",
+        "lianqi"
+      ]
+    },
+    {
+      "id": "zhenfa",
+      "name": "阵法",
+      "aliases": [
+        "阵道",
+        "阵术",
+        "阵法学"
+      ],
+      "layer": "艺",
+      "domain": "场域",
+      "secondary_domains": [
+        "外物"
+      ],
+      "owner_module": "arts",
+      "icon": "🌀",
+      "core": "以阵基、阵眼、阵旗、阵盘、地脉为节点，按方位与灵力回路布设，使一定空间按规则运转。",
+      "uses": [
+        "困",
+        "杀",
+        "幻",
+        "防",
+        "聚灵",
+        "传送",
+        "封印",
+        "镇压",
+        "隐匿",
+        "加持",
+        "试炼"
+      ],
+      "patterns": [
+        "阵眼即命门",
+        "需地形/地脉/灵石",
+        "阵旗阵盘便携，固定大阵难移",
+        "破阵三法（破眼、力破、以阵破阵）",
+        "启动时间与消耗",
+        "组合阵/叠阵/阵灵",
+        "阵法师需神识与算力"
+      ],
+      "keywords": [
+        "阵法",
+        "阵盘",
+        "阵旗",
+        "阵眼",
+        "阵基",
+        "阵图",
+        "地脉",
+        "灵石",
+        "困阵",
+        "杀阵",
+        "幻阵",
+        "聚灵阵",
+        "传送阵",
+        "护山阵",
+        "封印",
+        "禁制",
+        "破阵"
+      ],
+      "name_suffixes": [
+        "阵图",
+        "阵盘",
+        "阵旗",
+        "阵诀",
+        "大阵",
+        "杀阵",
+        "幻阵",
+        "困阵",
+        "聚灵阵",
+        "传送阵",
+        "护山阵"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "灵力 + 地脉/灵石/阵材",
+        "talent_gate": "神识、算力、方位五行知识",
+        "tools_materials": "阵基、阵眼、阵旗、阵盘、灵石、地形",
+        "cost_backlash": "启动时间、灵石消耗、阵眼被破、阵法反噬",
+        "counter": "破眼、力破、以阵破阵、断地脉、断灵石"
+      },
+      "forbidden_triangle": "覆盖范围、威力、布设速度不可同时拉满；固定大阵强但难移",
+      "environment_dependency": "地形、地脉、灵石补给；离开主场威力下降",
+      "tier_scale": "原书阵阶/品级；按原文，缺少则原文未提及",
+      "interfaces": [
+        "fuwen",
+        "lianqi",
+        "kanyu",
+        "busuan"
+      ]
+    },
+    {
+      "id": "yishu",
+      "name": "医术",
+      "aliases": [
+        "医道",
+        "医技",
+        "岐黄之术"
+      ],
+      "layer": "艺",
+      "domain": "他者",
+      "secondary_domains": [
+        "己身"
+      ],
+      "owner_module": "arts",
+      "icon": "🩺",
+      "core": "望闻问切、经络穴位、方剂、针灸、正骨、外科、祝由，以药石与内力调理己身或他人。",
+      "uses": [
+        "疗伤",
+        "解毒",
+        "诊脉辨病",
+        "续命",
+        "逼毒",
+        "金针渡穴激发潜能",
+        "验尸辨毒",
+        "正骨改形"
+      ],
+      "patterns": [
+        "医毒同源",
+        "久病成医",
+        "内力疗伤需属性相合",
+        "金针/银针/药箱",
+        "疑难杂症作剧情钩子",
+        "医者战力低",
+        "医者不自医",
+        "悬丝诊脉",
+        "祝由巫医",
+        "医案与秘方"
+      ],
+      "keywords": [
+        "医术",
+        "中医",
+        "诊断",
+        "望闻问切",
+        "针灸",
+        "银针",
+        "金针",
+        "方剂",
+        "药方",
+        "正骨",
+        "祝由",
+        "诊脉",
+        "把脉",
+        "草药",
+        "治病",
+        "疗伤",
+        "解毒",
+        "穴位"
+      ],
+      "name_suffixes": [
+        "医经",
+        "针法",
+        "秘方",
+        "古方",
+        "药典",
+        "医案",
+        "医典"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "药理 + 经络穴位 + 内力/真气",
+        "talent_gate": "医理、手感、辨证、内力属性相合",
+        "tools_materials": "银针/金针、药箱、药材、方剂",
+        "cost_backlash": "医者不自医、内力耗损、误诊/药毒",
+        "counter": "断绝药材、毒术反制、医者战力低、病情拖延"
+      },
+      "forbidden_triangle": "见效速度、治疗彻底度、自身代价不可同时最小",
+      "environment_dependency": "药材、针具、安静诊疗环境；重伤需护法",
+      "tier_scale": "原书医道品级/师承等级；按原文，缺少则原文未提及",
+      "interfaces": [
+        "dandao",
+        "dushu",
+        "gushu"
+      ]
+    },
+    {
+      "id": "fuwen",
+      "name": "符文",
+      "aliases": [
+        "符道",
+        "符箓",
+        "符文之道"
+      ],
+      "layer": "艺",
+      "domain": "外物",
+      "secondary_domains": [
+        "场域"
+      ],
+      "owner_module": "arts",
+      "icon": "🔯",
+      "core": "以文字、符号、纹路承载法则或灵力回路，书于纸帛、金石、器物、身体，激发成效。",
+      "uses": [
+        "符箓（雷/火/遁/护/传音/封禁）",
+        "铭文附魔",
+        "阵纹",
+        "血符体符",
+        "符宝符器"
+      ],
+      "patterns": [
+        "符纸/朱砂/兽血/符笔",
+        "一次性或充能",
+        "符文成句成阵",
+        "成功率与废符",
+        "流派文字（神文/魔纹/妖文）",
+        "符修需神识与手速",
+        "符可污损反噬"
+      ],
+      "keywords": [
+        "符箓",
+        "符文",
+        "符纸",
+        "符笔",
+        "朱砂",
+        "符咒",
+        "画符",
+        "血符",
+        "体符",
+        "符宝",
+        "符器",
+        "铭文",
+        "符纹",
+        "神文",
+        "魔纹",
+        "妖文"
+      ],
+      "name_suffixes": [
+        "符谱",
+        "符宝",
+        "符器",
+        "符纹",
+        "符经"
+      ],
+      "pattern_suffixes": [
+        "符"
+      ],
+      "five_elements": {
+        "power_source": "灵力/神识 + 符文规则",
+        "talent_gate": "神识、手速、符文文字天赋",
+        "tools_materials": "符纸、朱砂、兽血、符笔、载体",
+        "cost_backlash": "废符、成功率、污损反噬、一次性消耗",
+        "counter": "污损符纸、破符、消耗战、禁符/空符"
+      },
+      "forbidden_triangle": "制符速度、符威、材料成本不可兼得；高阶符无法批量廉价",
+      "environment_dependency": "材料、载体、安静绘制环境；湿损/污损即失效",
+      "tier_scale": "原书符阶/品级；按原文，缺少则原文未提及",
+      "interfaces": [
+        "zhenfa",
+        "lianqi",
+        "kuilei"
+      ]
+    },
+    {
+      "id": "neigong",
+      "name": "内功心法",
+      "aliases": [
+        "内功",
+        "心法",
+        "行气法",
+        "功法"
+      ],
+      "layer": "道",
+      "domain": "己身",
+      "secondary_domains": [
+        "天机"
+      ],
+      "owner_module": "martial",
+      "icon": "🧘",
+      "core": "行气路线、丹田经脉、内力属性与周天运行的根本功法。",
+      "uses": [
+        "修为根基",
+        "续航",
+        "护体",
+        "疗伤",
+        "御物的底子"
+      ],
+      "patterns": [
+        "功法品阶",
+        "周天与丹田",
+        "阴阳五行属性",
+        "走火入魔",
+        "师承与残缺秘籍",
+        "年限积累",
+        "内功相克"
+      ],
+      "keywords": [
+        "心法",
+        "内功",
+        "功法",
+        "真气",
+        "丹田",
+        "经脉",
+        "周天",
+        "行气",
+        "运功",
+        "走火入魔"
+      ],
+      "name_suffixes": [],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "真气/灵力/内力，沿经脉周天运行",
+        "talent_gate": "灵根/体质/经脉/悟性",
+        "tools_materials": "功法口诀、师承、丹药/灵液辅助",
+        "cost_backlash": "走火入魔、经脉受损、修为停滞",
+        "counter": "断其气源、破其周天、克制属性内劲"
+      },
+      "forbidden_triangle": "修炼速度、根基稳固、隐藏性不可兼得",
+      "environment_dependency": "灵气/灵液/安静闭关环境",
+      "tier_scale": "原书品阶/层数/境界；按原文，缺少则原文未提及",
+      "interfaces": [
+        "yishu",
+        "dandao",
+        "wuji"
+      ]
+    },
+    {
+      "id": "liti",
+      "name": "炼体/外功",
+      "aliases": [
+        "炼体",
+        "外功",
+        "横练",
+        "锻体"
+      ],
+      "layer": "道",
+      "domain": "己身",
+      "secondary_domains": [],
+      "owner_module": "martial",
+      "icon": "💪",
+      "core": "以锻打、药浴、横练淬炼皮肉筋骨髓。",
+      "uses": [
+        "抗打",
+        "近战",
+        "破防",
+        "负重",
+        "耐力"
+      ],
+      "patterns": [
+        "皮膜→筋骨→脏腑→髓",
+        "金钟罩/铁布衫",
+        "瀑布/打铁/药浴",
+        "刚猛但怕点穴与内劲",
+        "外功上限低，需内功补"
+      ],
+      "keywords": [
+        "炼体",
+        "外功",
+        "横练",
+        "金钟罩",
+        "铁布衫",
+        "药浴",
+        "锻体",
+        "淬体",
+        "皮膜",
+        "筋骨",
+        "脏腑",
+        "骨髓",
+        "抗打"
+      ],
+      "name_suffixes": [
+        "炼体诀",
+        "外功",
+        "横练功法",
+        "炼体术"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "血气 + 外力锻打 + 药浴",
+        "talent_gate": "体魄、耐痛、根骨",
+        "tools_materials": "药浴、锻打器械、瀑布/重物",
+        "cost_backlash": "暗伤、脏腑损、越练越难转内功",
+        "counter": "点穴、内劲透体、远程消耗、卸力"
+      },
+      "forbidden_triangle": "防御、敏捷、寿命不可同时拉满；横练越刚越笨",
+      "environment_dependency": "药浴材料、锻打场地、时间积累",
+      "tier_scale": "皮/筋/骨/脏/髓或原书品阶；按原文",
+      "interfaces": [
+        "neigong",
+        "dandao",
+        "yishu"
+      ]
+    },
+    {
+      "id": "lianshen",
+      "name": "炼神/心境",
+      "aliases": [
+        "炼神",
+        "心境",
+        "神魂",
+        "精神秘术"
+      ],
+      "layer": "道",
+      "domain": "己身",
+      "secondary_domains": [
+        "天机"
+      ],
+      "owner_module": "martial",
+      "icon": "🧠",
+      "core": "神识、观想、禅定、剑心与道心。",
+      "uses": [
+        "抗幻",
+        "感知",
+        "突破瓶颈",
+        "御物御剑",
+        "精神攻防"
+      ],
+      "patterns": [
+        "识海",
+        "心魔",
+        "顿悟",
+        "意境",
+        "精神消耗",
+        "幻术克星",
+        "心境不足易反噬"
+      ],
+      "keywords": [
+        "炼神",
+        "神识",
+        "观想",
+        "禅定",
+        "剑心",
+        "道心",
+        "心境",
+        "识海",
+        "心魔",
+        "顿悟",
+        "意境",
+        "精神力"
+      ],
+      "name_suffixes": [
+        "炼神诀",
+        "观想法",
+        "心境法"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "神识/精神力/心境意境",
+        "talent_gate": "神魂强度、悟性、心性",
+        "tools_materials": "观想图、静室、师承",
+        "cost_backlash": "心魔、精神耗损、幻境反噬、道心崩",
+        "counter": "音律/幻术扰乱、断其静境、攻心"
+      },
+      "forbidden_triangle": "感知范围、神识强度、精神稳定不可同时最大",
+      "environment_dependency": "静室、低干扰环境、心境支撑",
+      "tier_scale": "原书神魂/心境层次；按原文",
+      "interfaces": [
+        "yinlv",
+        "wendao",
+        "neigong"
+      ]
+    },
+    {
+      "id": "wuji",
+      "name": "武技/兵刃",
+      "aliases": [
+        "武技",
+        "兵刃",
+        "招式",
+        "拳掌腿指"
+      ],
+      "layer": "术",
+      "domain": "己身",
+      "secondary_domains": [
+        "外物"
+      ],
+      "owner_module": "martial",
+      "icon": "⚔️",
+      "core": "拳掌腿脚与剑刀枪棍等招式体系。",
+      "uses": [
+        "直接攻防",
+        "近身缠斗",
+        "以技补力"
+      ],
+      "patterns": [
+        "招式/套路/意境三层",
+        "门派绝学",
+        "刚柔与长短相克",
+        "无招胜有招",
+        "兵器谱",
+        "一招鲜与破绽"
+      ],
+      "keywords": [
+        "武技",
+        "剑法",
+        "刀法",
+        "拳法",
+        "掌法",
+        "腿法",
+        "套路",
+        "剑诀",
+        "剑谱",
+        "刀谱",
+        "枪法",
+        "棍法",
+        "招式"
+      ],
+      "name_suffixes": [
+        "剑法",
+        "刀法",
+        "拳法",
+        "掌法",
+        "腿法",
+        "枪法",
+        "棍法",
+        "剑诀",
+        "剑谱",
+        "刀谱",
+        "武技"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "内力/真气 + 招式技巧",
+        "talent_gate": "悟性、体格、兵器天赋",
+        "tools_materials": "兵器、秘籍、师承、陪练",
+        "cost_backlash": "体力/真气消耗、破绽、兵器损坏",
+        "counter": "克制兵刃、破招、以长打短、卸力"
+      },
+      "forbidden_triangle": "招式威力、出招速度、防守覆盖不可同时最大",
+      "environment_dependency": "兵器与场地；狭小空间限制长兵",
+      "tier_scale": "原书品阶/招式层次；按原文",
+      "interfaces": [
+        "neigong",
+        "liti",
+        "yuwu"
+      ]
+    },
+    {
+      "id": "qinggong",
+      "name": "轻功/身法",
+      "aliases": [
+        "轻功",
+        "身法",
+        "步法"
+      ],
+      "layer": "术",
+      "domain": "己身",
+      "secondary_domains": [],
+      "owner_module": "martial",
+      "icon": "🪶",
+      "core": "提纵、踏水、游墙、缩骨、瞬身等移动技艺。",
+      "uses": [
+        "机动",
+        "追击",
+        "逃生",
+        "越障",
+        "偷盗"
+      ],
+      "patterns": [
+        "内力+技巧+借力点",
+        "负重限制",
+        "距离随境界",
+        "轻功高但防御低",
+        "命名美学"
+      ],
+      "keywords": [
+        "轻功",
+        "身法",
+        "提纵",
+        "踏水",
+        "游墙",
+        "缩骨",
+        "瞬身",
+        "纵跃",
+        "流星步"
+      ],
+      "name_suffixes": [
+        "轻功",
+        "身法",
+        "步法",
+        "游身步"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "内力 + 借力技巧",
+        "talent_gate": "身轻、协调、内力控制",
+        "tools_materials": "借力点、绳索/墙面等环境",
+        "cost_backlash": "内力消耗、落地破绽、负重失效",
+        "counter": "限制地形、远程攻击、布网/陷阱、消耗"
+      },
+      "forbidden_triangle": "速度、隐蔽、负重不可兼得",
+      "environment_dependency": "可借力的地形；开阔地/负重时受限",
+      "tier_scale": "原书轻功层次/距离；按原文",
+      "interfaces": [
+        "neigong",
+        "yirong",
+        "anqi"
+      ]
+    },
+    {
+      "id": "anqi",
+      "name": "暗器",
+      "aliases": [
+        "暗器手法",
+        "飞镖",
+        "袖箭"
+      ],
+      "layer": "术",
+      "domain": "外物",
+      "secondary_domains": [],
+      "owner_module": "martial",
+      "icon": "🎯",
+      "core": "飞镖、袖箭、机括、毒针等隐蔽投掷与发射。",
+      "uses": [
+        "远程偷袭",
+        "以弱胜强",
+        "控场",
+        "逼位"
+      ],
+      "patterns": [
+        "手法+机括+毒",
+        "暗器囊与连发匣",
+        "一次性",
+        "正道不齿的名声代价",
+        "暗器谱"
+      ],
+      "keywords": [
+        "暗器",
+        "飞镖",
+        "袖箭",
+        "毒针",
+        "暗箭",
+        "飞刀",
+        "连发匣",
+        "暗器囊"
+      ],
+      "name_suffixes": [
+        "暗器",
+        "镖法",
+        "袖箭"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "手法/机括 + 内力 + 毒",
+        "talent_gate": "手眼、指力、隐蔽意识",
+        "tools_materials": "暗器囊、机括、毒药",
+        "cost_backlash": "一次性消耗、近身短板、名声代价",
+        "counter": "护具、听风辨位、拉开距离、封手"
+      },
+      "forbidden_triangle": "隐蔽、射程、单发威力不可同时最大",
+      "environment_dependency": "暗器补给、近身/掩体环境",
+      "tier_scale": "原书暗器品阶/手法层次；按原文",
+      "interfaces": [
+        "dushu",
+        "yirong",
+        "qinggong"
+      ]
+    },
+    {
+      "id": "yuwu",
+      "name": "御物/飞剑",
+      "aliases": [
+        "御物",
+        "御剑",
+        "飞剑",
+        "驭剑"
+      ],
+      "layer": "术",
+      "domain": "外物",
+      "secondary_domains": [],
+      "owner_module": "martial",
+      "icon": "🗡️",
+      "core": "以气或神识操控兵器、法器飞行。",
+      "uses": [
+        "远程斩击",
+        "群攻",
+        "护身",
+        "取物"
+      ],
+      "patterns": [
+        "神识操控",
+        "距离与重量上限",
+        "本命器",
+        "剑气与剑罡",
+        "剑修体系",
+        "以气驭剑 vs 以神驭剑"
+      ],
+      "keywords": [
+        "御物",
+        "驭剑",
+        "御剑",
+        "飞剑",
+        "本命剑",
+        "剑罡",
+        "剑气",
+        "以气驭剑",
+        "以神驭剑",
+        "法器飞行"
+      ],
+      "name_suffixes": [
+        "御剑术",
+        "驭剑术",
+        "御物术",
+        "飞剑诀"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "神识/真气/灵力 + 本命器",
+        "talent_gate": "神识、剑心、灵力",
+        "tools_materials": "飞剑/法器、本命器",
+        "cost_backlash": "神识耗损、距离重量限制、本命器损伤",
+        "counter": "断神识、护盾、重物压制、夺器"
+      },
+      "forbidden_triangle": "操控距离、威力、神识消耗不可同时拉满",
+      "environment_dependency": "灵力/神识状态；重压/禁制环境受限",
+      "tier_scale": "原书御物层次/剑阶；按原文",
+      "interfaces": [
+        "lianshen",
+        "neigong",
+        "lianqi"
+      ]
+    },
+    {
+      "id": "yinlv",
+      "name": "音律",
+      "aliases": [
+        "音功",
+        "乐修",
+        "声律"
+      ],
+      "layer": "术",
+      "domain": "他者",
+      "secondary_domains": [
+        "场域"
+      ],
+      "owner_module": "arts",
+      "icon": "🎵",
+      "core": "以乐器、声波、曲谱承载内力与心境。",
+      "uses": [
+        "群攻",
+        "惑心控场",
+        "辅助",
+        "疗愈",
+        "传讯",
+        "合击"
+      ],
+      "patterns": [
+        "内力化音",
+        "曲谱即秘籍",
+        "乐器即法器",
+        "乐理天赋",
+        "音波无形难防",
+        "以音破幻",
+        "琴心剑胆"
+      ],
+      "keywords": [
+        "音律",
+        "音功",
+        "琴音",
+        "琴声",
+        "箫声",
+        "笛声",
+        "曲谱",
+        "琴谱",
+        "音波",
+        "乐章",
+        "琴心",
+        "琵琶"
+      ],
+      "name_suffixes": [
+        "曲谱",
+        "琴谱",
+        "箫谱",
+        "笛谱",
+        "音功",
+        "乐章"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "内力 + 声波 + 乐理意境",
+        "talent_gate": "乐理天赋、内力控制、心境",
+        "tools_materials": "乐器、曲谱、扩音环境",
+        "cost_backlash": "内力耗损、乐器损坏、反震/惑心反噬",
+        "counter": "隔音/破乐器、静心、以音破音"
+      },
+      "forbidden_triangle": "范围、精度、隐蔽不可同时最大（大范围音攻易暴露）",
+      "environment_dependency": "乐器与声学环境；隔音/密室削弱",
+      "tier_scale": "原书音功品阶/曲谱层次；按原文",
+      "interfaces": [
+        "lianshen",
+        "zhenfa",
+        "yishu"
+      ]
+    },
+    {
+      "id": "tongshu",
+      "name": "瞳术/望气",
+      "aliases": [
+        "瞳术",
+        "望气",
+        "神眼",
+        "天眼"
+      ],
+      "layer": "术",
+      "domain": "天机",
+      "secondary_domains": [
+        "己身"
+      ],
+      "owner_module": "arts",
+      "icon": "👁️",
+      "core": "目力、夜视、破幻、望气观人、察言观色。",
+      "uses": [
+        "侦察",
+        "识人",
+        "破妄",
+        "辅助瞄准"
+      ],
+      "patterns": [
+        "天赋与血脉",
+        "瞳力等级",
+        "精神消耗、不可久用",
+        "见不可见之物",
+        "夺瞳与挖眼的剧情风险"
+      ],
+      "keywords": [
+        "瞳术",
+        "神眼",
+        "天眼",
+        "望气",
+        "夜视",
+        "破幻",
+        "目力",
+        "观气",
+        "望气术"
+      ],
+      "name_suffixes": [
+        "瞳术",
+        "神眼",
+        "天眼",
+        "望气术"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "血脉/精神力/灵气",
+        "talent_gate": "天赋、血脉、神魂",
+        "tools_materials": "眼部法器/药物（可选）",
+        "cost_backlash": "精神消耗、失明、夺瞳风险",
+        "counter": "遮目/强光、幻术反制、精神攻击"
+      },
+      "forbidden_triangle": "看穿强度、持续时间、隐蔽性不可同时最大",
+      "environment_dependency": "光线/精神力状态；强光、幻境、禁制会干扰",
+      "tier_scale": "原书瞳力等级；按原文",
+      "interfaces": [
+        "busuan",
+        "lianshen"
+      ]
+    },
+    {
+      "id": "yirong",
+      "name": "易容/潜行",
+      "aliases": [
+        "易容",
+        "潜行",
+        "隐匿",
+        "敛息"
+      ],
+      "layer": "术",
+      "domain": "己身",
+      "secondary_domains": [
+        "外物"
+      ],
+      "owner_module": "arts",
+      "icon": "🎭",
+      "core": "易容、变声、敛息、龟息、隐匿行迹。",
+      "uses": [
+        "情报",
+        "卧底",
+        "暗杀",
+        "逃生",
+        "潜入"
+      ],
+      "patterns": [
+        "人皮面具与药物易容",
+        "缩骨功",
+        "敛息术",
+        "破绽（气息、心跳、影子、习惯）",
+        "材料与天赋"
+      ],
+      "keywords": [
+        "易容",
+        "变声",
+        "敛息",
+        "龟息",
+        "隐匿",
+        "潜行",
+        "人皮面具",
+        "缩骨功",
+        "隐息"
+      ],
+      "name_suffixes": [
+        "易容术",
+        "敛息术",
+        "隐匿术",
+        "龟息功",
+        "缩骨功"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "技巧 + 内力/药物",
+        "talent_gate": "身体控制、观察力、心性",
+        "tools_materials": "面具、药物、衣物道具",
+        "cost_backlash": "身份暴露、气息/影子破绽、身体损伤",
+        "counter": "验气息、照影/镜、熟人试探、封锁出口"
+      },
+      "forbidden_triangle": "伪装完美度、维持时间、行动自由不可兼得",
+      "environment_dependency": "身份道具、环境掩护；空旷/强光处易破",
+      "tier_scale": "原书易容/潜行层次；按原文",
+      "interfaces": [
+        "zaxue",
+        "qinggong",
+        "anqi"
+      ]
+    },
+    {
+      "id": "lianqi",
+      "name": "炼器",
+      "aliases": [
+        "器道",
+        "锻造",
+        "铸器"
+      ],
+      "layer": "艺",
+      "domain": "外物",
+      "secondary_domains": [],
+      "owner_module": "arts",
+      "icon": "🔨",
+      "core": "以材料、炉火、锤法与灵力锻造兵器、防具、法器。",
+      "uses": [
+        "装备",
+        "强化战力",
+        "附灵",
+        "传承信物"
+      ],
+      "patterns": [
+        "材料/炉火/锤法",
+        "淬火/开锋",
+        "器胚→法器→灵器→道器",
+        "器灵/认主/器劫",
+        "与铭文、阵纹、丹火交叉"
+      ],
+      "keywords": [
+        "炼器",
+        "铸器",
+        "锻造",
+        "器胚",
+        "淬火",
+        "开锋",
+        "法器",
+        "灵器",
+        "道器",
+        "器灵",
+        "认主",
+        "器劫"
+      ],
+      "name_suffixes": [
+        "炼器术",
+        "器方",
+        "器谱",
+        "器诀"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "炉火 + 灵力 + 材料",
+        "talent_gate": "锤法、火候、神识、材料知识",
+        "tools_materials": "矿石、炉火、器胚、锤法",
+        "cost_backlash": "材料报废、器劫、炉火反噬",
+        "counter": "断材料、毁炉、夺器/断认主、器灵反噬"
+      },
+      "forbidden_triangle": "器物品阶、炼制速度、材料损耗不可同时最优",
+      "environment_dependency": "炉火、矿石供应链、稳定锻造环境",
+      "tier_scale": "原书器阶（器胚→法器→灵器→道器）；按原文",
+      "interfaces": [
+        "zhenfa",
+        "fuwen",
+        "jiguan",
+        "dandao"
+      ]
+    },
+    {
+      "id": "jiguan",
+      "name": "机关",
+      "aliases": [
+        "机关术",
+        "机括",
+        "机械"
+      ],
+      "layer": "艺",
+      "domain": "外物",
+      "secondary_domains": [
+        "场域"
+      ],
+      "owner_module": "arts",
+      "icon": "⚙️",
+      "core": "以机括、齿轮、榫卯、陷阱构成的机械装置。",
+      "uses": [
+        "守山",
+        "暗杀",
+        "工程",
+        "密室",
+        "以巧破力"
+      ],
+      "patterns": [
+        "图纸/材料/动力源",
+        "机关兽/机关城",
+        "怕水火、断电、卡壳",
+        "机关师主场无敌、客场脆弱"
+      ],
+      "keywords": [
+        "机关",
+        "机括",
+        "齿轮",
+        "榫卯",
+        "陷阱",
+        "机关兽",
+        "机关城",
+        "机关匣",
+        "发条",
+        "守山机关"
+      ],
+      "name_suffixes": [
+        "机关术",
+        "机关图",
+        "机关兽",
+        "机关城",
+        "机关匣"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "人力/畜力/灵石/发条等动力源",
+        "talent_gate": "机巧、图纸、算力",
+        "tools_materials": "图纸、材料、动力源、工具",
+        "cost_backlash": "卡壳、断动力、被水火破坏、误触",
+        "counter": "水火、断动力、卡死、远程拆解、诱导触发"
+      },
+      "forbidden_triangle": "机关规模、便携性、可靠性不可同时最大",
+      "environment_dependency": "固定场地/预设机关；离开主场效果大减",
+      "tier_scale": "原书机关品阶/规模；按原文",
+      "interfaces": [
+        "lianqi",
+        "zhenfa",
+        "kuilei"
+      ]
+    },
+    {
+      "id": "kuilei",
+      "name": "傀儡",
+      "aliases": [
+        "傀儡术",
+        "机关人",
+        "尸傀"
+      ],
+      "layer": "艺",
+      "domain": "外物",
+      "secondary_domains": [
+        "他者"
+      ],
+      "owner_module": "arts",
+      "icon": "🪆",
+      "core": "以线、神识或符核操控的人偶、机关人、尸傀。",
+      "uses": [
+        "替身",
+        "代战",
+        "侦察",
+        "群战",
+        "探路"
+      ],
+      "patterns": [
+        "傀儡核/操控距离/神识消耗",
+        "材料等级决定战力",
+        "尸傀属邪道",
+        "傀儡师本体脆弱",
+        "反噬失控"
+      ],
+      "keywords": [
+        "傀儡",
+        "傀儡术",
+        "傀儡核",
+        "尸傀",
+        "机关人",
+        "替身傀儡",
+        "操控傀儡"
+      ],
+      "name_suffixes": [
+        "傀儡术",
+        "傀儡",
+        "尸傀",
+        "傀儡核"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "神识/符核/丝线 + 材料",
+        "talent_gate": "神识、操控技巧、材料学",
+        "tools_materials": "傀儡核、材料、操控媒介",
+        "cost_backlash": "神识耗损、反噬失控、本体脆弱",
+        "counter": "断控制线、毁核心、攻击本体、神识干扰"
+      },
+      "forbidden_triangle": "傀儡数量、单体战力、操控距离不可同时最大",
+      "environment_dependency": "操控距离、材料维护；神识枯竭即失效",
+      "tier_scale": "原书傀儡品阶/核级；按原文",
+      "interfaces": [
+        "fuwen",
+        "lianqi",
+        "jiguan"
+      ]
+    },
+    {
+      "id": "yushou",
+      "name": "御兽",
+      "aliases": [
+        "驭兽",
+        "兽道",
+        "灵兽契约"
+      ],
+      "layer": "艺",
+      "domain": "他者",
+      "secondary_domains": [
+        "外物"
+      ],
+      "owner_module": "arts",
+      "icon": "🐾",
+      "core": "驯养、契约、兽语，与灵兽异兽结伴。",
+      "uses": [
+        "战宠",
+        "坐骑",
+        "侦察",
+        "群战",
+        "材料来源"
+      ],
+      "patterns": [
+        "血契/魂契/平等契约",
+        "亲和天赋",
+        "兽阶与成长",
+        "幼崽养成",
+        "反噬背叛",
+        "兽潮",
+        "灵兽图鉴",
+        "兽袋与驭兽环"
+      ],
+      "keywords": [
+        "御兽",
+        "驭兽",
+        "兽契",
+        "血契",
+        "魂契",
+        "灵兽",
+        "异兽",
+        "兽语",
+        "兽袋",
+        "驭兽环",
+        "契约兽",
+        "兽潮"
+      ],
+      "name_suffixes": [
+        "御兽术",
+        "驭兽术",
+        "兽契",
+        "兽语",
+        "兽袋",
+        "驭兽环"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "灵力/神识 + 灵兽血脉",
+        "talent_gate": "亲和天赋、神识、契约",
+        "tools_materials": "兽契、兽袋、驭兽环、灵兽食物",
+        "cost_backlash": "契约反噬、灵兽背叛、养成周期长",
+        "counter": "斩契约、斩本命联系、克制兽种、驱兽散"
+      },
+      "forbidden_triangle": "灵兽数量、单兽战力、控制稳定不可同时最大",
+      "environment_dependency": "灵兽食物/栖息环境、养成时间",
+      "tier_scale": "原书兽阶/契级；按原文",
+      "interfaces": [
+        "dandao",
+        "fuwen",
+        "dushu"
+      ]
+    },
+    {
+      "id": "dushu",
+      "name": "毒术",
+      "aliases": [
+        "毒道",
+        "毒功",
+        "毒理"
+      ],
+      "layer": "艺",
+      "domain": "他者",
+      "secondary_domains": [
+        "己身"
+      ],
+      "owner_module": "arts",
+      "icon": "☠️",
+      "core": "制毒、施毒、解毒、毒功与毒理。",
+      "uses": [
+        "暗杀",
+        "削弱",
+        "控场",
+        "逼供",
+        "以毒攻毒"
+      ],
+      "patterns": [
+        "毒经与毒源（草/虫/矿/尸）",
+        "潜伏期与发作条件",
+        "解药与抗毒体",
+        "毒功反噬",
+        "医毒同源",
+        "正道忌讳"
+      ],
+      "keywords": [
+        "毒术",
+        "毒经",
+        "毒功",
+        "毒药",
+        "毒草",
+        "毒虫",
+        "毒丹",
+        "解毒",
+        "施毒",
+        "毒理",
+        "抗毒体",
+        "以毒攻毒"
+      ],
+      "name_suffixes": [
+        "毒经",
+        "毒术",
+        "毒功",
+        "毒方",
+        "毒丹",
+        "毒谱"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "毒物 + 药理/内力",
+        "talent_gate": "毒理、抗毒体、施毒手法",
+        "tools_materials": "毒草/毒虫/毒矿、解药",
+        "cost_backlash": "毒功反噬、误伤自己、抗毒体、正道忌讳",
+        "counter": "解毒丹、抗毒体、闭气护体、断毒源"
+      },
+      "forbidden_triangle": "毒性、潜伏性、解药可控性不可同时最大",
+      "environment_dependency": "毒源供应链、下毒场景；正面战弱",
+      "tier_scale": "原书毒阶/毒经层次；按原文",
+      "interfaces": [
+        "yishu",
+        "dandao",
+        "anqi",
+        "gushu"
+      ]
+    },
+    {
+      "id": "gushu",
+      "name": "蛊术",
+      "aliases": [
+        "蛊道",
+        "养蛊",
+        "蛊虫"
+      ],
+      "layer": "艺",
+      "domain": "他者",
+      "secondary_domains": [
+        "己身"
+      ],
+      "owner_module": "arts",
+      "icon": "🐛",
+      "core": "以虫、血、魂养蛊，子母蛊、情蛊、金蚕蛊。",
+      "uses": [
+        "控制",
+        "追踪",
+        "暗杀",
+        "延寿",
+        "拷问"
+      ],
+      "patterns": [
+        "南疆与苗疆",
+        "养蛊反噬",
+        "母蛊解蛊",
+        "蛊虫等级",
+        "旁门标签",
+        "与御兽、毒术交叉"
+      ],
+      "keywords": [
+        "蛊术",
+        "养蛊",
+        "蛊虫",
+        "子母蛊",
+        "情蛊",
+        "金蚕蛊",
+        "本命蛊",
+        "母蛊",
+        "解蛊",
+        "苗疆",
+        "蛊师"
+      ],
+      "name_suffixes": [
+        "蛊术",
+        "蛊经",
+        "蛊虫",
+        "情蛊",
+        "子母蛊",
+        "金蚕蛊"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "蛊虫 + 血气/神魂/毒",
+        "talent_gate": "养蛊天赋、抗毒、心性",
+        "tools_materials": "蛊虫、母蛊、血食、蛊盆",
+        "cost_backlash": "养蛊反噬、母蛊受制、旁门代价",
+        "counter": "母蛊解蛊、解蛊药、斩蛊虫、隔绝接触"
+      },
+      "forbidden_triangle": "控制力、隐蔽性、反噬风险不可同时最优",
+      "environment_dependency": "蛊虫培养、血食/毒源、边地环境",
+      "tier_scale": "原书蛊阶/蛊虫等级；按原文",
+      "interfaces": [
+        "yishu",
+        "dushu",
+        "yushou"
+      ]
+    },
+    {
+      "id": "busuan",
+      "name": "卜算",
+      "aliases": [
+        "占卜",
+        "易数",
+        "天机术",
+        "算命"
+      ],
+      "layer": "艺",
+      "domain": "天机",
+      "secondary_domains": [],
+      "owner_module": "arts",
+      "icon": "🔮",
+      "core": "易数、卦象、星象、龟甲、因果推演。",
+      "uses": [
+        "趋吉避凶",
+        "寻人寻物",
+        "预判战局",
+        "找阵眼"
+      ],
+      "patterns": [
+        "天机反噬（折寿/失明/疯）",
+        "谶语模糊",
+        "媒介（铜钱/龟甲/星盘）",
+        "越准代价越大",
+        "不可滥用"
+      ],
+      "keywords": [
+        "卜算",
+        "占卜",
+        "卦象",
+        "易数",
+        "星象",
+        "龟甲",
+        "铜钱",
+        "谶语",
+        "天机",
+        "推演",
+        "算命"
+      ],
+      "name_suffixes": [
+        "卜算",
+        "卦术",
+        "卦经",
+        "星盘",
+        "龟甲",
+        "谶语"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "天机/因果/星象易数",
+        "talent_gate": "悟性、推演、媒介掌握",
+        "tools_materials": "铜钱、龟甲、星盘、卦辞",
+        "cost_backlash": "折寿、失明、疯癫、谶语模糊",
+        "counter": "遮蔽天机、扰乱星象、反噬其代价、信息差"
+      },
+      "forbidden_triangle": "准确度、频率、自身代价不可同时拉满",
+      "environment_dependency": "媒介、星象/安静推演环境；越精准代价越大",
+      "tier_scale": "原书卜算层次/代价等级；按原文",
+      "interfaces": [
+        "zhenfa",
+        "tongshu",
+        "kanyu"
+      ]
+    },
+    {
+      "id": "kanyu",
+      "name": "堪舆",
+      "aliases": [
+        "风水",
+        "堪舆术",
+        "寻龙点穴"
+      ],
+      "layer": "艺",
+      "domain": "场域",
+      "secondary_domains": [
+        "天机"
+      ],
+      "owner_module": "arts",
+      "icon": "🧭",
+      "core": "寻龙点穴、地脉龙气、风水局与选址。",
+      "uses": [
+        "建宗",
+        "墓葬",
+        "聚灵",
+        "破阵",
+        "改运"
+      ],
+      "patterns": [
+        "龙脉/地气/罗盘/方位五行",
+        "风水局",
+        "破风水",
+        "与阵法、卜算交叉",
+        "一命二运三风水"
+      ],
+      "keywords": [
+        "堪舆",
+        "风水",
+        "龙脉",
+        "地脉",
+        "龙气",
+        "寻龙点穴",
+        "罗盘",
+        "风水局",
+        "地气"
+      ],
+      "name_suffixes": [
+        "堪舆术",
+        "风水局",
+        "龙脉图",
+        "罗盘"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "地脉/龙气/方位五行",
+        "talent_gate": "地脉知识、罗盘、望气",
+        "tools_materials": "罗盘、堪舆图、地形",
+        "cost_backlash": "泄天机、地脉反噬、改运失衡",
+        "counter": "断地脉、破龙脉、移方位、镇压"
+      },
+      "forbidden_triangle": "聚灵速度、地脉稳定、隐蔽性不可同时最大",
+      "environment_dependency": "真实地形与地脉；固定选址不可移动",
+      "tier_scale": "原书风水局等级；按原文",
+      "interfaces": [
+        "zhenfa",
+        "busuan",
+        "tongshu"
+      ]
+    },
+    {
+      "id": "wendao",
+      "name": "文道",
+      "aliases": [
+        "文气",
+        "书道",
+        "画道",
+        "棋道"
+      ],
+      "layer": "艺",
+      "domain": "己身",
+      "secondary_domains": [
+        "天机",
+        "他者"
+      ],
+      "owner_module": "arts",
+      "icon": "✒️",
+      "core": "棋、书、画、诗词等以文气与意境入道。",
+      "uses": [
+        "养性",
+        "悟道",
+        "辅助",
+        "特殊攻防（画中世界/字成兵/棋局困敌）"
+      ],
+      "patterns": [
+        "文气/浩然气/意境",
+        "作品即法器",
+        "需心境与天赋",
+        "战力玄妙但不直接",
+        "与音律并称雅艺"
+      ],
+      "keywords": [
+        "文道",
+        "文气",
+        "浩然气",
+        "诗词",
+        "棋谱",
+        "棋局",
+        "书道",
+        "画道",
+        "画作",
+        "字成兵",
+        "画中世界"
+      ],
+      "name_suffixes": [
+        "棋谱",
+        "诗谱",
+        "画作",
+        "书帖",
+        "文道"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "文气/浩然气/意境",
+        "talent_gate": "文才、心境、悟性",
+        "tools_materials": "纸墨、棋局、画作、作品载体",
+        "cost_backlash": "心境反噬、作品被毁、浩然气冲突",
+        "counter": "焚作品、破意境、扰乱心境、蛮力直攻"
+      },
+      "forbidden_triangle": "战力显化、意境深度、出手速度不可兼得",
+      "environment_dependency": "作品载体与安静创作环境；作品被毁则效果受限",
+      "tier_scale": "原书文道境界；按原文",
+      "interfaces": [
+        "lianshen",
+        "yinlv",
+        "zhenfa"
+      ]
+    },
+    {
+      "id": "zaxue",
+      "name": "杂学",
+      "aliases": [
+        "盗术",
+        "商道",
+        "情报",
+        "厨道",
+        "香道",
+        "茶道"
+      ],
+      "layer": "杂",
+      "domain": "他者",
+      "secondary_domains": [
+        "外物",
+        "己身"
+      ],
+      "owner_module": "arts",
+      "icon": "🎲",
+      "core": "盗术、商道与情报、厨道、香道、茶道。",
+      "uses": [
+        "资源获取",
+        "情报",
+        "社交",
+        "日常",
+        "剧情推动"
+      ],
+      "patterns": [
+        "江湖规矩",
+        "眼力、手法、组织网络",
+        "生活流",
+        "不入战力表但撑世界真实感",
+        "可作低武世界的主舞台"
+      ],
+      "keywords": [
+        "盗术",
+        "偷盗",
+        "商道",
+        "情报",
+        "厨道",
+        "香道",
+        "茶道",
+        "江湖规矩",
+        "眼力",
+        "手法"
+      ],
+      "name_suffixes": [
+        "盗术",
+        "商道",
+        "厨道",
+        "香道",
+        "茶道"
+      ],
+      "pattern_suffixes": [],
+      "five_elements": {
+        "power_source": "经验、眼力、手法、人脉网络",
+        "talent_gate": "天赋、机敏、社交能力",
+        "tools_materials": "工具、渠道、店铺、情报网",
+        "cost_backlash": "暴露、断渠道、信誉损失、江湖追责",
+        "counter": "封渠道、验货、查眼线、规矩制裁"
+      },
+      "forbidden_triangle": "信息量、隐蔽性、变现速度不可同时最大",
+      "environment_dependency": "城市/江湖网络、渠道与供应链",
+      "tier_scale": "按原书声望/渠道等级；按原文",
+      "interfaces": [
+        "yirong",
+        "busuan",
+        "dandao"
+      ]
+    }
+  ]
+}

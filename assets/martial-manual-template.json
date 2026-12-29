@@ -1,0 +1,160 @@
+{
+  "schema": "novel-style-forge/martial-manual@1",
+  "version": "1.0",
+  "collection_title": "武功秘籍内容框架 · 空白模板",
+  "book": "示例项目",
+  "note": "示例模板：所有尖括号 <...> 为占位符，复制到 <项目目录>/deep-dive/inputs/martial-manuals.json 后填写；自动层不编造原文，缺失项写“原文未提及”，推断项写“推测”。",
+  "manuals": [
+    {
+      "id": "mn001",
+      "title": "<秘籍名称>",
+      "aliases": ["<别名/旧称>"],
+      "subtitle": "<一句话定位：内力/招式/轻功/医术/禁术…>",
+      "tagline": "<江湖上流传最广的一句评价或谣言>",
+      "meta": {
+        "author": "<创法者或“佚名”>",
+        "era": "<年代/朝代>",
+        "genre": "<武侠/仙侠/低武/高武>",
+        "rarity": "<镇派/秘传/常见/失传/禁忌>",
+        "completeness": "<全本/残篇/上下篇/缺页/伪经>",
+        "media": "<帛书/玉简/刻石/口传/图谱>",
+        "language": "<文言口诀/白话/图诀/密语>",
+        "length": "<篇幅>",
+        "reading_difficulty": "<低/中/高>",
+        "canon_status": "<原文/人工确认/原创示例>"
+      },
+      "faction": {
+        "ref": "<f001 或空>",
+        "name": "<所属势力>",
+        "relation": "<镇派/内门/外门/禁藏/流落江湖>"
+      },
+      "origin": {
+        "type": "<自创/师承/遗迹/血脉/交易/系统/改进>",
+        "creator": "<人物或“原文未提及”>",
+        "event": "<来历一句话>",
+        "truth": "<读者能确认的真相>",
+        "rumor": "<江湖误传>"
+      },
+      "taxonomy": {
+        "category": "<内功心法/外功招式/兵器武技/轻功身法/精神秘术/医术/阵法/炼体/禁术>",
+        "subcategory": "<细类>",
+        "tags": ["<续航>", "<爆发>", "<控制>"],
+        "element": "<金木水火土/无>",
+        "alignment": "<中正/阴柔/刚猛/诡谲/禁忌>",
+        "range": "<自身/近身/中距/远程/范围>",
+        "damage_type": "<内劲/点穴/寒毒/灼烧/精神冲击…>",
+        "hardness": "<刚/柔/刚柔并济>"
+      },
+      "requirements": {
+        "realm_min": "<最低境界>",
+        "constitution": "<体质要求>",
+        "age_window": "<年龄窗口>",
+        "qualities": "<心性/悟性/意志要求>",
+        "resources": ["<药材>", "<器械>", "<信物>"],
+        "environment": "<需要的环境>",
+        "teacher": "<是否必须师承>",
+        "oaths": ["<誓言/门规>"],
+        "hard_blocks": ["<硬性不能练>"],
+        "soft_blocks": ["<能练但进度/上限受影响>"]
+      },
+      "practice": {
+        "method": "<总体修炼法门>",
+        "daily": "<每日功课>",
+        "phases": [
+          { "stage": "<阶段名>", "duration": "<时长>", "signs": ["<进境征兆>"], "risk": "<此阶段风险>" }
+        ],
+        "milestones": ["<可验证的里程碑>"],
+        "substitute": "<缺主药/缺环境的替代与代价>",
+        "failure_correction": "<练错后的纠正方式>"
+      },
+      "realm_system": {
+        "name": "<本秘籍内部境界体系名>",
+        "count": 5,
+        "mapping_note": "<与通用战力梯的换算说明>"
+      },
+      "realms": [
+        {
+          "level": 1,
+          "name": "<第一境名称>",
+          "external_tier": "<通用战力梯对应档位>",
+          "internal_cue": "<体内感受>",
+          "damage": {
+            "vs_object": "<对物破坏效果示例>",
+            "vs_person": "<对人压制效果示例>",
+            "defense": "<防御/护体效果>",
+            "mobility": "<身法/速度效果>",
+            "range": "<有效距离>",
+            "sustain": "<续航/次数>",
+            "signature": "<最醒目的外在表现>"
+          },
+          "cost": "<该境界的代价>",
+          "breakthrough": "<突破下一境的条件>",
+          "failure": "<突破失败后果>"
+        }
+      ],
+      "moves": [
+        {
+          "name": "<招式名>",
+          "realm_required": "<所需境界>",
+          "type": "<直击/点穴/擒拿/身法/防御/范围>",
+          "windup": "<起手时间>",
+          "range": "<距离>",
+          "effect": "<效果描述>",
+          "visible": "<镜头可见画面>",
+          "counter": "<破解/反制窗口>",
+          "cost": "<消耗>"
+        }
+      ],
+      "risks": [
+        {
+          "type": "<反噬/走火入魔/心魔/毒/经脉损伤>",
+          "trigger": "<触发条件>",
+          "short_term": "<短期后果>",
+          "long_term": "<长期后果>",
+          "severity": "<低/中/高/致命>",
+          "rescue": "<如何救治/恢复>",
+          "prevent": "<如何预防>"
+        }
+      ],
+      "relations": [
+        {
+          "target": "<目标武功/秘籍>",
+          "type": "<克制/被克制/互补/同源冲突/中立>",
+          "condition": "<生效条件>",
+          "degree": "<强/中/弱>",
+          "counterplay": "<反制方式>"
+        }
+      ],
+      "access": {
+        "secrecy": "<核心/内门/外门/公开/禁忌>",
+        "gate_rules": ["<门禁规则>"],
+        "penalty": "<泄密/外传惩罚>",
+        "locations": [
+          { "name": "<存放地点>", "type": "<藏书阁/秘境/墓葬/师传>", "security": "<守卫/机关/条件>" }
+        ],
+        "acquisition": ["<获取途径>"],
+        "unlock_conditions": [
+          { "type": "<境界/信物/人物/事件/试炼>", "condition": "<条件>", "hard": true, "failure": "<失败结果>" }
+        ]
+      },
+      "lineage": [
+        { "generation": 1, "person": "<人物>", "role": "<创法/传人/守护/叛徒>", "status": "<已故/在世/失踪>", "chapter": "<章节或原文未提及>" }
+      ],
+      "knowledge_state": {
+        "truth": "<真相>",
+        "public_belief": "<江湖认知>",
+        "protagonist_belief": "<主角认知>",
+        "enemy_belief": "<敌方认知>"
+      },
+      "versions": [
+        { "name": "<真本/残篇/伪本/改良本>", "differences": "<差异>", "risk": "<风险或用途>" }
+      ],
+      "hooks": ["<可用于剧情回收的钩子>"],
+      "stats": {
+        "power_curve": [1, 2, 4, 7, 12],
+        "cost_curve": [1, 2, 3, 5, 8],
+        "balance_note": "<战力与代价守恒说明>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "template": "bloodline_power",
+  "schema": "novel-style-forge/capability-unit@2",
+  "required": ["title", "type", "payload"],
+  "fields": {
+    "id": "cu002",
+    "title": "血脉神通名",
+    "aliases": [],
+    "type": "bloodline_power",
+    "primary_class": "bloodline_power",
+    "facets": {"carrier": "bloodline", "domain": "bloodline_power", "structure": "single|move_set", "growth": "fixed|staged|evolving"},
+    "confidence": 0.0,
+    "canon_status": "原文线索|人工确认",
+    "evidence": [{"chapter": 0, "quote": "不超过30字", "field": "naming"}],
+    "payload": {
+      "source": {"kind": "妖兽精血|血脉|血脉觉醒|原文未提及", "target": "原文未提及", "drops_required": "原文未提及"},
+      "awakening": "觉醒/炼化条件（原文未提及则写原文未提及）",
+      "effect": "效果",
+      "duration": "持续时限（原文未提及）",
+      "cooldown_or_weakness": "冷却/虚弱（原文未提及）",
+      "evolution": "进化路径（原文未提及）",
+      "cap": "上限（原文未提及）",
+      "exclusive_to": "专属角色/体质（原文未提及）",
+      "cost": "代价/限制（原文未提及）"
+    }
+  }
+}

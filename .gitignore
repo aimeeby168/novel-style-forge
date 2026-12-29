@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local run outputs (generated)
+book-map/
+deep-dive/
+chapters/
+.forge/
+output/
+out/
+*.log
+
+# Local source novels / private manuscripts
+*.local.*
+private/
+inputs-private/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Local databases / archives / backups
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+*.tmp
+*.bak
+*.backup

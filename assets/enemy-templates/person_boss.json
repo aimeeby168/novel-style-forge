@@ -1,0 +1,65 @@
+{
+  "template": "person_boss",
+  "schema": "novel-style-forge/enemy-card@2",
+  "required": ["name", "type", "tier", "core_motive", "methods", "escalation_logic", "ending", "iq_audit", "evidence_quotes"],
+  "fields": {
+    "id": "en001",
+    "name": "角色名",
+    "aliases": [],
+    "type": "person",
+    "actor_type": "person",
+    "enemy_role": "arc_boss|final_boss|private_enemy",
+    "tier": "单元反派|卷BOSS|阶段BOSS|终极BOSS",
+    "parent_faction": "所属势力/族群（可空）",
+    "facets": {
+      "cause": "利益|仇恨|立场|权力|面子|规则|其他",
+      "threat": ["武力", "权势", "资源", "信息", "组织"],
+      "arc": {"first": 0, "active": [0, 0], "exit": 0, "payoff": 0},
+      "relation": "陌生人→死敌|敌→盟友|盟友→敌|中立",
+      "knowledge_state": {"enemy_knows": "待核", "enemy_misreads": "待核"},
+      "defeat_mode": "自身逻辑|主角成长|机械降神|降智|未败",
+      "narrative_function": "压迫源|成长标尺|理念对照|打脸对象",
+      "genre_function": "原文未提及"
+    },
+    "world_diagnosis": "他认为世界哪里错了",
+    "desired_order": "他想建立什么秩序/得到什么",
+    "valid_grievance": "诉求中成立的部分（没有写“无”）",
+    "core_motive": "核心动机",
+    "wound": "伤口/经历",
+    "fear": "最怕什么",
+    "resources": [],
+    "methods": [],
+    "competence": "为什么构成持续威胁",
+    "code": [],
+    "humanity_window": "对谁保留真实情感",
+    "protagonist_mirror": "与主角共享什么、在哪分叉",
+    "irreconcilable_point": "最终不可兼容之处",
+    "escalation_logic": "失败后如何升级/学习/付代价",
+    "victory_world": "如果他赢，世界怎样",
+    "ending": "被打倒|被规则反噬|众叛亲离|醒悟|洗白|留白|逃脱|工具化|其他",
+    "function_in_plot": "给主角制造什么压力",
+    "decision_episodes": [
+      {
+        "id": "de001", "chapter": 0,
+        "situation": "当时局面（一句话）",
+        "info_available": ["他当时知道的信息（只列原文给出）"],
+        "goal": "他想达成什么",
+        "options": ["合理选项至少 2 个"],
+        "chosen": "他选了什么",
+        "outcome": "结果",
+        "cost": "代价",
+        "counterfactual": "更优解及为什么没选（编辑分析，标推测）",
+        "evidence": [{"chapter": 0, "quote": "不超过30字原文短证"}],
+        "confidence": "原文线索|推测|人工确认"
+      }
+    ],
+    "iq_audit": {
+      "scores": {"info_use": 3, "planning": 3, "risk_control": 3, "learning": 3, "reading_opponent": 3, "emotional_control": 3, "resource_management": 3, "exit_discipline": 3},
+      "dumb_moments": [],
+      "counter_evidence": [],
+      "evidence_insufficient": false,
+      "review": {"first_pass": "", "second_pass": ""}
+    },
+    "evidence_quotes": [{"chapter_no": 0, "quote": "不超过30字", "why": "证明了什么"}]
+  }
+}

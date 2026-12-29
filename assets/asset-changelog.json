@@ -1,0 +1,68 @@
+[
+  {
+    "asset": "world-taxonomy.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29",
+    "reason": "P0 外置世界地图/势力词表，移除单书白名单"
+  },
+  {
+    "asset": "character-taxonomy.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29",
+    "reason": "P0 外置角色识别/声线词表，移除单书专名"
+  },
+  {
+    "asset": "craft-taxonomy.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29",
+    "reason": "P0 外置工艺词表，移除单书名物"
+  },
+  {
+    "asset": "identity-taxonomy.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29",
+    "reason": "P0 外置种族/阶层/服化道词表"
+  },
+  {
+    "asset": "theme-taxonomy.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29",
+    "reason": "P0 外置专题主题池并区分 general/genre_pack"
+  },
+  {
+    "asset": "enemy-taxonomy.json",
+    "version": "3.0",
+    "changed_at": "2026-12-29",
+    "reason": "P0 合并敌方发现/审计词表并清理单书噪声"
+  },
+  {
+    "asset": "manual-taxonomy.json",
+    "version": "3.0",
+    "changed_at": "2026-12-29",
+    "reason": "P0 合并能力单元词表到 capability 段"
+  },
+  {
+    "asset": "module-registry.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29",
+    "reason": "P0 模块注册表：health/index/project_space 统一读取"
+  },
+  {
+    "asset": "policy-defaults.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29",
+    "reason": "P1 跨模块默认策略外置"
+  },
+  {
+    "asset": "platform-profiles/tomato/2026-12.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29",
+    "reason": "P1 番茄平台快照日期化"
+  },
+  {
+    "asset": "timeline-taxonomy.json",
+    "version": "1.0",
+    "changed_at": "2026-12-29T17:20:00+08:00",
+    "reason": "新增全局时间线通用规则词表：时间线索/18类节点/阶段关系/时代带/噪声过滤；配合 timeline_atlas.py v1.0"
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "",
+  "rules": {
+    "address_policy": "叙述默认使用常用称呼；大名只在正式登记、仪式、父母叫大名、敌人喊全名等白名单语境出现。",
+    "ooc_levels": {
+      "L1": "轻微偏差：语气或反应略不像，但动机成立，建议复核",
+      "L2": "中度偏差：行为与既有信念/防御方式冲突，需要改稿",
+      "L3": "严重冲突：角色做出其绝不会做的事，或关键知识状态错误，必须阻断重写"
+    }
+  },
+  "roles": [
+    {
+      "id": "hero",
+      "name": "角色姓名（占位）",
+      "address": {
+        "common": "常用称呼",
+        "full_name": "角色大名",
+        "full_name_allowed_contexts": [
+          "正式登记",
+          "仪式",
+          "父母叫大名",
+          "敌人喊全名"
+        ]
+      },
+      "identity": "身份、职业、阶层、年龄段",
+      "core_beliefs": [
+        "他相信什么；越具体越好，例如“欠人情必须还，否则睡不着”"
+      ],
+      "fears": [
+        "最害怕发生什么；写具体处境，不写“害怕失败”"
+      ],
+      "wounds": [
+        "过去受过的伤；写事件与由此形成的反应，不只写“童年不幸”"
+      ],
+      "defenses": [
+        "受伤或害怕时的防御方式：沉默、开玩笑、攻击、讨好、消失、讲道理……"
+      ],
+      "obsessions": [
+        "未完成的执念 / 放不下的东西 / 一定要证明的事"
+      ],
+      "private_anchors": [
+        "只有这个人会有的习惯、物件、口头禅、身体反应、私人记忆"
+      ],
+      "contradictions": [
+        "嘴上说不在乎，行为上却……",
+        "自己看不见的盲区是……"
+      ],
+      "voice": {
+        "sentence_length": "short / medium / long / varies",
+        "formality": "colloquial / plain / formal / mixed",
+        "tics": [
+          "口头禅或句式习惯"
+        ],
+        "avoids": [
+          "这个角色绝不会说的词或腔调"
+        ],
+        "sample_lines": [
+          "自己写 2–3 句代表台词，不要抄对标作品"
+        ]
+      },
+      "relationships": {
+        "other_role_id": {
+          "surface": "表面关系",
+          "truth": "真实感受/隐藏张力",
+          "trust": 0.5,
+          "unresolved": "未说出口的事"
+        }
+      },
+      "state": {
+        "location": "当前所在地点",
+        "knows": [
+          "已经确认知道的事实 id 或简述"
+        ],
+        "suspects": [
+          "怀疑但未证实的事"
+        ],
+        "misbelieves": [
+          "误信的事"
+        ],
+        "emotional_debt": [
+          "欠谁、恨谁、还放不下谁"
+        ],
+        "physical": "伤势、体力、物品等当前状态",
+        "emotion": "当前主要情绪与强度（如：压抑的愤怒，7/10）"
+      },
+      "emotional_arc": [
+        {
+          "chapter": 0,
+          "emotion": "情绪状态",
+          "intensity": 5,
+          "cause": "触发事件",
+          "note": "作者/读者看到的反应"
+        }
+      ],
+      "ooc_guardrails": [
+        "绝不会做的事（至少 2 条）",
+        "绝不会说的话（至少 2 条）"
+      ],
+      "change_log": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "novel-style-forge/policy-defaults@1",
+  "version": "1.0",
+  "description": "跨模块可调默认策略（不含任何单书专名）。优先级：assets 全局 < 题材覆盖 < 平台快照 < 单书 book-profile < 单书 book-lexicon。",
+  "coach": {
+    "sample_chars": 300,
+    "pass_score": 75,
+    "revise_score": 55,
+    "max_rounds": 3,
+    "min_chars": 300,
+    "avoid_entity_limit": 150
+  },
+  "health": {
+    "stale_hours": 6,
+    "orphan_is_warning_only": false
+  },
+  "discovery": {
+    "protagonist_top_n": 500,
+    "chapter_min_chars": 200
+  },
+  "evolution": {
+    "auto_promote": false,
+    "require_human_confirm": true,
+    "gold_eval_min_pass_rate": 0.95,
+    "feedback_file": "deep-dive/_forge/feedback.jsonl"
+  },
+  "platform": {
+    "stale_days": 90,
+    "reminder_after_days": 60
+  },
+  "paths": {
+    "forge_dir": "deep-dive/_forge",
+    "book_profile": "book-profile.json",
+    "book_lexicon": "book-lexicon.json"
+  }
+}

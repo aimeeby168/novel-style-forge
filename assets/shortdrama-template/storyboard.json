@@ -1,0 +1,18 @@
+{
+  "schema_version": "2.0",
+  "shots": [
+    {
+      "shot_id": "E01-S01-01",
+      "ep": 1,
+      "scene_no": 1,
+      "duration_sec": 3,
+      "shot_size": "特写",
+      "camera": "缓慢推近",
+      "visual": "画面内容",
+      "action": "动作",
+      "dialogue": "",
+      "sfx": "",
+      "seedance_prompt": ""
+    }
+  ]
+}

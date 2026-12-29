@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0",
+  "world": "故事世界一句话",
+  "main_conflict": "主线冲突",
+  "episodes": [
+    {
+      "ep": 1,
+      "title": "第一集标题",
+      "hook": "开场 3 秒钩子",
+      "synopsis": "本集梗概（50 字内）",
+      "beats": ["节拍 1", "节拍 2", "节拍 3"],
+      "payoff": "本集给观众的爽点/情绪兑现",
+      "next_hook": "结尾钩子"
+    }
+  ]
+}

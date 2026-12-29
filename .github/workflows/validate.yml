@@ -1,0 +1,65 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Preflight check
+        run: python -X utf8 scripts/preflight_check.py
+      - name: Core CLI help smoke test
+        run: |
+          python -X utf8 scripts/book_scan.py --help
+          python -X utf8 scripts/style_forge.py --help
+          python -X utf8 scripts/writing_dna.py --help
+          python -X utf8 scripts/deep_dive.py --help
+          python -X utf8 scripts/gate_audit.py --help
+          python -X utf8 scripts/originality.py --help
+          python -X utf8 scripts/chapter_commit.py --help
+          python -X utf8 scripts/search_index.py --help
+          python -X utf8 scripts/shortdrama.py --help
+          python -X utf8 scripts/human_texture.py --help
+          python -X utf8 scripts/human_texture_full.py --help
+      - name: deep_dive subcommand help smoke test
+        run: |
+          python -X utf8 scripts/deep_dive.py project --help
+          python -X utf8 scripts/deep_dive.py health --help
+          python -X utf8 scripts/deep_dive.py index --help
+          python -X utf8 scripts/deep_dive.py policy --help
+          python -X utf8 scripts/deep_dive.py enemies --help
+          python -X utf8 scripts/deep_dive.py manual --help
+          python -X utf8 scripts/deep_dive.py spec --help
+          python -X utf8 scripts/deep_dive.py coach --help
+          python -X utf8 scripts/deep_dive.py opening --help
+          python -X utf8 scripts/deep_dive.py characters --help
+          python -X utf8 scripts/deep_dive.py performance --help
+          python -X utf8 scripts/deep_dive.py plot --help
+          python -X utf8 scripts/deep_dive.py craft --help
+          python -X utf8 scripts/deep_dive.py world --help
+          python -X utf8 scripts/deep_dive.py systems --help
+          python -X utf8 scripts/deep_dive.py martial --help
+          python -X utf8 scripts/deep_dive.py arts --help
+          python -X utf8 scripts/deep_dive.py tags --help
+          python -X utf8 scripts/deep_dive.py knowledge --help

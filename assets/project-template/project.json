@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0",
+  "project_id": "",
+  "title": "",
+  "genre": "",
+  "platform": "",
+  "language": "zh-CN",
+  "imitation_purity": "神似",
+  "pov": "第三人称限知",
+  "style": {
+    "profile_path": "style/style-profile.json",
+    "auto_analysis_path": "style/style-auto-analysis.md",
+    "writing_dna_auto_path": "style/writing-dna.auto.md",
+    "writing_dna_path": "style/writing-dna.md",
+    "language_dna_path": "style/language-dna.md",
+    "structure_dna_path": "style/structure-dna.md",
+    "perspective_dna_path": "style/perspective-dna.md",
+    "visual_dna_path": "style/visual-dna.md",
+    "guide_path": "style/style-guide.md",
+    "soul_path": "style/style-soul.md",
+    "samples_positive_path": "style/samples-positive.md",
+    "samples_negative_path": "style/samples-negative.md",
+    "source_sha256": "",
+    "source_word_count": 0,
+    "calibrated_at": ""
+  },
+  "rules": {
+    "banned_words": [],
+    "banned_patterns": [],
+    "whitelist": [],
+    "prefer_terms": {},
+    "name_rules": [],
+    "sentence_length_target": null,
+    "dialogue_ratio_target": null,
+    "allow_internal_thought": true,
+    "max_simile_per_1000": 2.5,
+    "max_emotion_label_per_1000": 1.0
+  },
+  "output": {
+    "chapters_dir": "chapters",
+    "chapter_folder_pattern": "第{number}章-{title}",
+    "shortdrama_dir": "adapters/shortdrama"
+  }
+}

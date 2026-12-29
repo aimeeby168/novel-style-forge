@@ -1,0 +1,38 @@
+{
+  "template": "institution_rule",
+  "schema": "novel-style-forge/enemy-card@2",
+  "required": ["name", "type", "tier", "core_motive", "methods", "escalation_logic", "ending", "iq_audit", "evidence_quotes"],
+  "fields": {
+    "id": "er001",
+    "name": "制度/规则/抽象压力名",
+    "aliases": [],
+    "type": "rule",
+    "actor_type": "institution|rule|abstract_pressure",
+    "enemy_role": "institution_oppressor",
+    "tier": "规则型压迫|背景压力",
+    "facets": {
+      "cause": "规则|立场|生存|权力",
+      "threat": ["规则", "组织", "舆论", "情感绑架"],
+      "arc": {"first": 0, "active": [0, 0], "exit": 0, "payoff": 0},
+      "relation": "主角受其约束|主角利用/绕开",
+      "defeat_mode": "规则反噬|主角绕开|被打破|未解",
+      "narrative_function": "世界观展示|压迫源|理念对照",
+      "genre_function": "原文未提及"
+    },
+    "mechanism": "规则/制度如何运作",
+    "executors": ["执行者"],
+    "loopholes": ["漏洞/绕开方式"],
+    "cost": "遵守或打破的代价",
+    "protagonist_way_out": "主角如何绕开/利用/打破",
+    "can_be_bought_or_broken": "是否可被收买/打破",
+    "function_in_plot": "叙事功能",
+    "decision_episodes": [],
+    "iq_audit": {
+      "scores": {"info_use": 3, "planning": 3, "risk_control": 3, "learning": 3, "reading_opponent": 3, "emotional_control": 3, "resource_management": 3, "exit_discipline": 3},
+      "dumb_moments": [],
+      "counter_evidence": [],
+      "evidence_insufficient": true
+    },
+    "evidence_quotes": [{"chapter_no": 0, "quote": "不超过30字", "why": "证明了什么"}]
+  }
+}

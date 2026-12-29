@@ -1,0 +1,39 @@
+{
+  "schema": "novel-style-forge/platform-profile@1",
+  "version": "1.0",
+  "platform": "tomato",
+  "name": "番茄小说",
+  "effective_date": "2026-12-01",
+  "checked_at": "2026-12-29",
+  "source_url": "https://fanqienovel.com/",
+  "source_note": "字段顺序以番茄作家后台开书表单为准；标签取值参考 assets/tomato-tags.json 与 assets/tomato-tag-lexicon.json。平台规则若变更，新增 YYYY-MM.json 快照，不覆盖旧快照。",
+  "form_order": [
+    "频道",
+    "作品类型（主分类）",
+    "主题",
+    "角色",
+    "阅读情节",
+    "内容标签",
+    "书名",
+    "简介"
+  ],
+  "form_limits": {
+    "book_name_min": 2,
+    "book_name_max": 30,
+    "synopsis_min": 50,
+    "synopsis_max": 300
+  },
+  "channels": [
+    "男频",
+    "女频"
+  ],
+  "tag_sources": [
+    "assets/tomato-tags.json",
+    "assets/tomato-tag-lexicon.json"
+  ],
+  "review_notes": [
+    "频道与主分类分开询问，按频道取对应清单",
+    "标签仅作结果校验，不替代创作决策",
+    "平台快照超过 90 天在健康报告中提醒更新"
+  ]
+}
