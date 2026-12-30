@@ -1,7 +1,1790 @@
 {
   "schema": "novel-style-forge/human-texture-ledger@1",
   "version": 1,
-  "updated_at": "2026-12-29T19:14:59+08:00",
-  "books": {},
-  "candidates": {}
+  "updated_at": "2026-12-30T10:09:42+08:00",
+  "books": {
+    "bk-96c0cff1a1": {
+      "label": "葬神刀",
+      "last_seen": "2026-12-30T10:09:42+08:00"
+    }
+  },
+  "candidates": {
+    "technique:新手法候选·别脸": {
+      "kind": "technique",
+      "name": "新手法候选·别脸",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 19,
+          "chapters": [
+            21,
+            221,
+            289,
+            331,
+            686,
+            916,
+            1325,
+            1531,
+            1550,
+            1605,
+            1993,
+            2017
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "technique:新手法候选·拍肩": {
+      "kind": "technique",
+      "name": "新手法候选·拍肩",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 93,
+          "chapters": [
+            31,
+            33,
+            52,
+            55,
+            89,
+            130,
+            135,
+            140,
+            142,
+            145,
+            146,
+            149
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "technique:新手法候选·搓手": {
+      "kind": "technique",
+      "name": "新手法候选·搓手",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 4,
+          "chapters": [
+            208,
+            597,
+            1052,
+            1137
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "technique:新手法候选·揉眼": {
+      "kind": "technique",
+      "name": "新手法候选·揉眼",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 7,
+          "chapters": [
+            227,
+            661,
+            974,
+            1462,
+            1658,
+            1953,
+            1998
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "technique:新手法候选·系带": {
+      "kind": "technique",
+      "name": "新手法候选·系带",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 7,
+          "chapters": [
+            349,
+            1798,
+            2148,
+            2187,
+            2216,
+            2284,
+            2610
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "technique:新手法候选·咬唇": {
+      "kind": "technique",
+      "name": "新手法候选·咬唇",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 12,
+          "chapters": [
+            658,
+            733,
+            792,
+            1289,
+            1425,
+            1481,
+            1924,
+            2481,
+            3153,
+            3157,
+            3286,
+            3318
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "technique:新手法候选·解扣": {
+      "kind": "technique",
+      "name": "新手法候选·解扣",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 3,
+          "chapters": [
+            1292,
+            2284,
+            3318
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "scene:新场景候选·院子": {
+      "kind": "scene",
+      "name": "新场景候选·院子",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 25,
+          "chapters": [
+            29,
+            31,
+            117,
+            336,
+            791,
+            850,
+            904,
+            1588,
+            2554,
+            2630,
+            3187
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "scene:新场景候选·房间": {
+      "kind": "scene",
+      "name": "新场景候选·房间",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 7,
+          "chapters": [
+            113,
+            153,
+            352,
+            797,
+            1215,
+            1250,
+            1530
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "scene:新场景候选·山上": {
+      "kind": "scene",
+      "name": "新场景候选·山上",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 6,
+          "chapters": [
+            392,
+            448,
+            746,
+            1767,
+            2413,
+            3036
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "scene:新场景候选·路上": {
+      "kind": "scene",
+      "name": "新场景候选·路上",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 14,
+          "chapters": [
+            680,
+            1870,
+            2195,
+            2372,
+            3077,
+            3129,
+            3161
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "scene:新场景候选·大殿": {
+      "kind": "scene",
+      "name": "新场景候选·大殿",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 14,
+          "chapters": [
+            1025,
+            1167,
+            1289,
+            1402,
+            1835,
+            1865,
+            2017,
+            2227,
+            2493,
+            2568,
+            2744,
+            3016
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "scene:新场景候选·宗门": {
+      "kind": "scene",
+      "name": "新场景候选·宗门",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 12,
+          "chapters": [
+            1466,
+            2362,
+            2363,
+            2425,
+            2903,
+            2905,
+            2922,
+            2958,
+            2959,
+            3033,
+            3350
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 169,
+          "chapters": [
+            3,
+            6,
+            9,
+            12,
+            16,
+            23,
+            24,
+            26,
+            36,
+            39,
+            42,
+            46
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一剑刺": {
+      "kind": "counterexample",
+      "name": "新反例候选·一剑刺",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 26,
+          "chapters": [
+            24,
+            32,
+            87,
+            130,
+            134,
+            135,
+            186,
+            230,
+            370,
+            393,
+            398,
+            399
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一拳轰": {
+      "kind": "counterexample",
+      "name": "新反例候选·一拳轰",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 51,
+          "chapters": [
+            40,
+            269,
+            304,
+            328,
+            408,
+            833,
+            834,
+            835,
+            1463,
+            1490,
+            1493,
+            1496
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀给劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀给劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 28,
+          "chapters": [
+            43,
+            191,
+            240,
+            392,
+            503,
+            659,
+            955,
+            957,
+            958,
+            1017,
+            1039,
+            1081
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀就劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀就劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 4,
+          "chapters": [
+            46,
+            102,
+            1038,
+            2833
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀狠狠劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀狠狠劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 8,
+          "chapters": [
+            73,
+            1717,
+            1719,
+            1720,
+            1862,
+            2045,
+            2695,
+            2990
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一剑劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一剑劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 10,
+          "chapters": [
+            91,
+            145,
+            238,
+            1429,
+            1667,
+            1673,
+            1692,
+            1904,
+            2011,
+            2984
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一掌拍": {
+      "kind": "counterexample",
+      "name": "新反例候选·一掌拍",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 73,
+          "chapters": [
+            137,
+            146,
+            162,
+            238,
+            252,
+            269,
+            271,
+            274,
+            321,
+            339,
+            341,
+            344
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀重重劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀重重劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 8,
+          "chapters": [
+            256,
+            290,
+            392,
+            536,
+            1210,
+            1699,
+            1719,
+            2887
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀没有劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀没有劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 3,
+          "chapters": [
+            290,
+            406,
+            1843
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一拳就能砸": {
+      "kind": "counterexample",
+      "name": "新反例候选·一拳就能砸",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 3,
+          "chapters": [
+            334,
+            725,
+            1550
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀又一刀劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀又一刀劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 5,
+          "chapters": [
+            380,
+            871,
+            1720,
+            1724,
+            1766
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一拳砸": {
+      "kind": "counterexample",
+      "name": "新反例候选·一拳砸",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 35,
+          "chapters": [
+            402,
+            519,
+            732,
+            1030,
+            1418,
+            1419,
+            1420,
+            1421,
+            1428,
+            1491,
+            1492,
+            1512
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一掌给拍": {
+      "kind": "counterexample",
+      "name": "新反例候选·一掌给拍",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 14,
+          "chapters": [
+            486,
+            1235,
+            1261,
+            1320,
+            1322,
+            1475,
+            1563,
+            1992,
+            2046,
+            2137,
+            2233,
+            2300
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀又一刀的劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀又一刀的劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 3,
+          "chapters": [
+            660,
+            1164,
+            1920
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一拳给砸": {
+      "kind": "counterexample",
+      "name": "新反例候选·一拳给砸",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 3,
+          "chapters": [
+            822,
+            2328,
+            3321
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一拳给轰": {
+      "kind": "counterexample",
+      "name": "新反例候选·一拳给轰",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 10,
+          "chapters": [
+            833,
+            834,
+            1480,
+            1491,
+            1512,
+            1519,
+            1608,
+            2112,
+            2328
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一刀被劈": {
+      "kind": "counterexample",
+      "name": "新反例候选·一刀被劈",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 3,
+          "chapters": [
+            984,
+            1015,
+            2695
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一拳就能轰": {
+      "kind": "counterexample",
+      "name": "新反例候选·一拳就能轰",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 4,
+          "chapters": [
+            1608,
+            3328,
+            3469,
+            3470
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·一拳狠狠砸": {
+      "kind": "counterexample",
+      "name": "新反例候选·一拳狠狠砸",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 6,
+          "chapters": [
+            2328,
+            2331,
+            2395,
+            2427,
+            2595,
+            3467
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·非常紧张": {
+      "kind": "counterexample",
+      "name": "新反例候选·非常紧张",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 16,
+          "chapters": [
+            57,
+            1567,
+            1715,
+            1716,
+            1753,
+            1902,
+            2102,
+            2375,
+            2604,
+            2623,
+            2692,
+            2823
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·非常高兴": {
+      "kind": "counterexample",
+      "name": "新反例候选·非常高兴",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 14,
+          "chapters": [
+            62,
+            325,
+            537,
+            645,
+            849,
+            858,
+            904,
+            1119,
+            1219,
+            1415,
+            1733,
+            1845
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·非常难过": {
+      "kind": "counterexample",
+      "name": "新反例候选·非常难过",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 3,
+          "chapters": [
+            138,
+            433,
+            2305
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·非常感动": {
+      "kind": "counterexample",
+      "name": "新反例候选·非常感动",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 4,
+          "chapters": [
+            196,
+            1095,
+            2558,
+            2907
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "counterexample:新反例候选·非常开心": {
+      "kind": "counterexample",
+      "name": "新反例候选·非常开心",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 4,
+          "chapters": [
+            1292,
+            1340,
+            2069,
+            2876
+          ],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:虞夫人": {
+      "kind": "address_term",
+      "name": "虞夫人",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 295,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:小姐": {
+      "kind": "address_term",
+      "name": "小姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 220,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:沧大人": {
+      "kind": "address_term",
+      "name": "沧大人",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 137,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:江公子": {
+      "kind": "address_term",
+      "name": "江公子",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 132,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:江大人": {
+      "kind": "address_term",
+      "name": "江大人",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 114,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:小公子": {
+      "kind": "address_term",
+      "name": "小公子",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 103,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:江兄": {
+      "kind": "address_term",
+      "name": "江兄",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 79,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:大哥哥": {
+      "kind": "address_term",
+      "name": "大哥哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 77,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:海王大人": {
+      "kind": "address_term",
+      "name": "海王大人",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 76,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:甄姨": {
+      "kind": "address_term",
+      "name": "甄姨",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 69,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:猺叔": {
+      "kind": "address_term",
+      "name": "猺叔",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 69,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:裴竹小姐": {
+      "kind": "address_term",
+      "name": "裴竹小姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 66,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:江寒哥": {
+      "kind": "address_term",
+      "name": "江寒哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 62,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:寒哥": {
+      "kind": "address_term",
+      "name": "寒哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 60,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:爷爷": {
+      "kind": "address_term",
+      "name": "爷爷",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 59,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:晚秋小姐": {
+      "kind": "address_term",
+      "name": "晚秋小姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 57,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:江哥哥": {
+      "kind": "address_term",
+      "name": "江哥哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 54,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:一群公子": {
+      "kind": "address_term",
+      "name": "一群公子",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 54,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:哥哥": {
+      "kind": "address_term",
+      "name": "哥哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 52,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:貂掌柜": {
+      "kind": "address_term",
+      "name": "貂掌柜",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 51,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:江道友": {
+      "kind": "address_term",
+      "name": "江道友",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 49,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:妖叔": {
+      "kind": "address_term",
+      "name": "妖叔",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 49,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:巫大哥": {
+      "kind": "address_term",
+      "name": "巫大哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 48,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:司漓小姐": {
+      "kind": "address_term",
+      "name": "司漓小姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 44,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:诸位大人": {
+      "kind": "address_term",
+      "name": "诸位大人",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 43,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:城主大人": {
+      "kind": "address_term",
+      "name": "城主大人",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 42,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:犽小姐": {
+      "kind": "address_term",
+      "name": "犽小姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 39,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:江哥": {
+      "kind": "address_term",
+      "name": "江哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 34,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:榆虞小姐": {
+      "kind": "address_term",
+      "name": "榆虞小姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 34,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:大师兄": {
+      "kind": "address_term",
+      "name": "大师兄",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 31,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:渊叔": {
+      "kind": "address_term",
+      "name": "渊叔",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 31,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:无咎大人": {
+      "kind": "address_term",
+      "name": "无咎大人",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 30,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:本小姐": {
+      "kind": "address_term",
+      "name": "本小姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 29,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:多谢大人": {
+      "kind": "address_term",
+      "name": "多谢大人",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 29,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:司漓姐": {
+      "kind": "address_term",
+      "name": "司漓姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 29,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:族子弟": {
+      "kind": "address_term",
+      "name": "族子弟",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 28,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:陆师姐": {
+      "kind": "address_term",
+      "name": "陆师姐",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 28,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:江大哥": {
+      "kind": "address_term",
+      "name": "江大哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 27,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:吴兄": {
+      "kind": "address_term",
+      "name": "吴兄",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 27,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "address_term:大哥": {
+      "kind": "address_term",
+      "name": "大哥",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 26,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:第二天": {
+      "kind": "time_word",
+      "name": "第二天",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 203,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:今天": {
+      "kind": "time_word",
+      "name": "今天",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 122,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:半夜": {
+      "kind": "time_word",
+      "name": "半夜",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 78,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:明天": {
+      "kind": "time_word",
+      "name": "明天",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 78,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:天亮": {
+      "kind": "time_word",
+      "name": "天亮",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 40,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:天光": {
+      "kind": "time_word",
+      "name": "天光",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 28,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:第二日": {
+      "kind": "time_word",
+      "name": "第二日",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 15,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:昨晚": {
+      "kind": "time_word",
+      "name": "昨晚",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 9,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:大半夜": {
+      "kind": "time_word",
+      "name": "大半夜",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 8,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:凌晨": {
+      "kind": "time_word",
+      "name": "凌晨",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 8,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:夜深": {
+      "kind": "time_word",
+      "name": "夜深",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 4,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    },
+    "time_word:不多时": {
+      "kind": "time_word",
+      "name": "不多时",
+      "books": {
+        "bk-96c0cff1a1": {
+          "count": 3,
+          "chapters": [],
+          "first_seen": "2026-12-30T10:09:42+08:00",
+          "last_seen": "2026-12-30T10:09:42+08:00"
+        }
+      },
+      "book_count": 1,
+      "last_seen": "2026-12-30T10:09:42+08:00",
+      "needs_review": true,
+      "source": "auto_l2"
+    }
+  }
 }

@@ -66,6 +66,9 @@ REQUIRED = [
     "scripts/timeline_atlas.py", "assets/timeline-taxonomy.json", "references/27-timeline-atlas.md",
     "scripts/human_texture.py", "scripts/human_texture_full.py", "assets/human-texture-taxonomy.json",
     "assets/human-texture-learned.json", "references/28-human-texture.md",
+    "scripts/economy_check.py", "references/30-economy.md",
+    "scripts/economy_atlas.py", "assets/economy-taxonomy.json", "references/32-economy-atlas.md",
+    "scripts/combat_atlas.py", "scripts/combat_report.py", "assets/combat-taxonomy.json", "assets/combat-learned.json", "references/33-combat-atlas.md",
     "assets/world-taxonomy.json", "assets/character-taxonomy.json", "assets/craft-taxonomy.json",
     "assets/identity-taxonomy.json", "assets/theme-taxonomy.json", "assets/module-registry.json",
     "assets/policy-defaults.json", "assets/asset-changelog.json",
@@ -84,7 +87,7 @@ REQUIRED = [
     "assets/costume-card.template.json",
     "assets/identity-card.template.json",
 ]
-CORE_CLIS = ["style_forge.py", "deep_dive.py", "gate_audit.py", "book_scan.py", "book_profile.py", "evolve.py", "timeline_atlas.py", "human_texture.py", "human_texture_full.py"]
+CORE_CLIS = ["style_forge.py", "deep_dive.py", "gate_audit.py", "book_scan.py", "book_profile.py", "evolve.py", "timeline_atlas.py", "human_texture.py", "human_texture_full.py", "economy_check.py", "economy_atlas.py", "combat_atlas.py", "combat_report.py"]
 
 
 def check() -> Tuple[List[str], List[str]]:

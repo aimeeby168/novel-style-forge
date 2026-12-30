@@ -1,0 +1,268 @@
+{
+  "schema": "novel-style-forge/combat-ledger@1",
+  "version": 1,
+  "books": {
+    "乡村神医": {
+      "label": "乡村神医",
+      "updated_at": "2026-12-30T17:33:28+08:00",
+      "local_actions": [
+        "横斩",
+        "直刺",
+        "重撞"
+      ],
+      "onomatopoeia": [
+        "砰的"
+      ],
+      "scene_types": 0
+    },
+    "葬神刀-文风拆解": {
+      "label": "葬神刀-文风拆解",
+      "updated_at": "2026-12-30T17:33:34+08:00",
+      "local_actions": [
+        "一击",
+        "一刺",
+        "一扫",
+        "一抓",
+        "横扫",
+        "狠刺",
+        "狠劈",
+        "狠咬",
+        "狠砸",
+        "直刺",
+        "重劈",
+        "重撞",
+        "重砸"
+      ],
+      "onomatopoeia": [
+        "咔咔咔",
+        "咻咻咻",
+        "咻咻咻咻",
+        "嗤嗤",
+        "砰砰砰",
+        "砰砰砰砰",
+        "轰轰轰",
+        "轰轰轰轰"
+      ],
+      "scene_types": 0
+    },
+    "医术好就是可以为所欲为": {
+      "label": "医术好就是可以为所欲为",
+      "updated_at": "2026-12-30T17:34:21+08:00",
+      "local_actions": [],
+      "onomatopoeia": [],
+      "scene_types": 0
+    }
+  },
+  "terms": {
+    "local_action:横斩": {
+      "kind": "local_action",
+      "term": "横斩",
+      "books": [
+        "乡村神医"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:直刺": {
+      "kind": "local_action",
+      "term": "直刺",
+      "books": [
+        "乡村神医",
+        "葬神刀-文风拆解"
+      ],
+      "count": 2,
+      "book_count": 2
+    },
+    "local_action:重撞": {
+      "kind": "local_action",
+      "term": "重撞",
+      "books": [
+        "乡村神医",
+        "葬神刀-文风拆解"
+      ],
+      "count": 2,
+      "book_count": 2
+    },
+    "onomatopoeia:砰的": {
+      "kind": "onomatopoeia",
+      "term": "砰的",
+      "books": [
+        "乡村神医"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:一击": {
+      "kind": "local_action",
+      "term": "一击",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:一刺": {
+      "kind": "local_action",
+      "term": "一刺",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:一扫": {
+      "kind": "local_action",
+      "term": "一扫",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:一抓": {
+      "kind": "local_action",
+      "term": "一抓",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:横扫": {
+      "kind": "local_action",
+      "term": "横扫",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:狠刺": {
+      "kind": "local_action",
+      "term": "狠刺",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:狠劈": {
+      "kind": "local_action",
+      "term": "狠劈",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:狠咬": {
+      "kind": "local_action",
+      "term": "狠咬",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:狠砸": {
+      "kind": "local_action",
+      "term": "狠砸",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:重劈": {
+      "kind": "local_action",
+      "term": "重劈",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "local_action:重砸": {
+      "kind": "local_action",
+      "term": "重砸",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "onomatopoeia:咔咔咔": {
+      "kind": "onomatopoeia",
+      "term": "咔咔咔",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "onomatopoeia:咻咻咻": {
+      "kind": "onomatopoeia",
+      "term": "咻咻咻",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "onomatopoeia:咻咻咻咻": {
+      "kind": "onomatopoeia",
+      "term": "咻咻咻咻",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "onomatopoeia:嗤嗤": {
+      "kind": "onomatopoeia",
+      "term": "嗤嗤",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "onomatopoeia:砰砰砰": {
+      "kind": "onomatopoeia",
+      "term": "砰砰砰",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "onomatopoeia:砰砰砰砰": {
+      "kind": "onomatopoeia",
+      "term": "砰砰砰砰",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "onomatopoeia:轰轰轰": {
+      "kind": "onomatopoeia",
+      "term": "轰轰轰",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    },
+    "onomatopoeia:轰轰轰轰": {
+      "kind": "onomatopoeia",
+      "term": "轰轰轰轰",
+      "books": [
+        "葬神刀-文风拆解"
+      ],
+      "count": 1,
+      "book_count": 1
+    }
+  },
+  "updated_at": "2026-12-30T17:34:21+08:00"
+}

@@ -23,8 +23,24 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import style_forge as sf
 
+try:
+    import ledger as ledger_mod
+except Exception:  # pragma: no cover
+    ledger_mod = None
+
+try:
+    import economy_check as economy_mod
+except Exception:  # pragma: no cover
+    economy_mod = None
+
 COMMIT_ROOT = ".forge/commits"
 BACKUP_ROOT = ".forge/backups"
+SNAPSHOT_FILES = (
+    "roles/roles.json", "world/continuity.json", "world/terminology.json", "world/ledger.json",
+    "world/retention-ledger.json", "world/retention-profile.json",
+    "world/prices.json", "world/economy-journal.jsonl", "world/economy-balances.json",
+    "world/foreshadowing-matrix.md", "world/emotional-arcs.md", "status.md",
+)
 
 
 def _load(path: Path, default: Any) -> Any:
@@ -209,7 +225,7 @@ def snapshot_project(project: Path, chapter: int) -> Path:
     sid = _snapshot_id(chapter)
     snap = project / COMMIT_ROOT / sid
     snap.mkdir(parents=True, exist_ok=True)
-    for rel in ("roles/roles.json", "world/continuity.json", "world/terminology.json", "world/foreshadowing-matrix.md", "world/emotional-arcs.md", "status.md"):
+    for rel in SNAPSHOT_FILES:
         src = project / rel
         if src.exists():
             dst = snap / rel
@@ -403,6 +419,37 @@ def cmd_commit(args: argparse.Namespace) -> int:
             sf.safe_console("错误：patch 顶层必须是 JSON 对象")
             return 1
 
+    # 经济层预检（world/prices.json + economy-journal.jsonl；存在才启用）
+    econ_enabled = bool(economy_mod is not None and economy_mod.economy_enabled(project))
+    econ_txns = []
+    for i, t in enumerate(patch.get("economy_transactions") or [], 1):
+        if not isinstance(t, dict):
+            continue
+        obj = dict(t)
+        obj.setdefault("chapter", chapter)
+        obj.setdefault("id", f"tx_ch{chapter}_{i:03d}")
+        econ_txns.append(obj)
+    econ_eval = None
+    if econ_enabled:
+        proj_ledger_vars = None
+        lpath = project / "world" / "ledger.json"
+        if ledger_mod is not None and lpath.exists() and ledger_mod.has_ledger_patch(patch):
+            try:
+                pcopy = ledger_mod.normalize(sf.load_json(lpath) or {})
+                ledger_mod.apply_ledger_patch(pcopy, patch, chapter)
+                proj_ledger_vars = {str(v.get("id")): v.get("value")
+                                    for v in pcopy.get("variables") or [] if isinstance(v, dict) and v.get("id")}
+            except Exception:
+                proj_ledger_vars = None
+        econ_eval = economy_mod.validate(project, chapter=chapter, extra_transactions=econ_txns,
+                                         scan_text=False, ledger_override_vars=proj_ledger_vars)
+        if econ_eval.get("errors") and not args.force:
+            sf.safe_console("错误：经济层检查未通过（world/prices.json / economy-journal.jsonl）：")
+            for x in econ_eval["errors"][:10]:
+                sf.safe_console(f"  - {x}")
+            sf.safe_console("修正后重提；确需强制提交用 --force（会记录 economy.forced=true）。")
+            return 1
+
     roles_path = project / "roles" / "roles.json"
     cont_path = project / "world" / "continuity.json"
     roles_data = _load(roles_path, {"schema_version": "1.0", "roles": []})
@@ -416,12 +463,57 @@ def cmd_commit(args: argparse.Namespace) -> int:
         sf.safe_console(f"错误：{e}")
         return 1
 
+    # 账本 patch（world/ledger.json；存在才应用）
+    ledger_path = project / "world" / "ledger.json"
+    ledger_stats = None
+    if ledger_mod is not None and ledger_path.exists() and ledger_mod.has_ledger_patch(patch):
+        ledger_data = ledger_mod.normalize(sf.load_json(ledger_path) or {})
+        try:
+            ledger_stats = ledger_mod.apply_ledger_patch(ledger_data, patch, chapter)
+        except ValueError as e:
+            shutil.rmtree(snap, ignore_errors=True)
+            sf.safe_console(f"错误：{e}")
+            return 1
+        sf.write_json(ledger_path, ledger_data)
+        patch_stats["ledger_updates"] = sum(ledger_stats.values())
+
+    # 经济层：追加本章流水并重算余额（校验已在提交前完成）
+    econ_added = 0
+    if econ_enabled:
+        try:
+            if econ_txns and economy_mod is not None:
+                econ_added = economy_mod.append_transactions(project, chapter, econ_txns)
+            elif economy_mod is not None:
+                economy_mod.write_balances(project)
+        except Exception as e:
+            # 恢复快照内已写的文件，避免半提交
+            for rel in SNAPSHOT_FILES:
+                src = snap / rel
+                if src.exists():
+                    dst = project / rel
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dst)
+            shutil.rmtree(snap, ignore_errors=True)
+            sf.safe_console(f"错误：经济层写入失败，已回滚：{type(e).__name__}: {e}")
+            return 1
+
     roles_data["updated_at"] = sf.now_bj()
     cont["updated_at"] = sf.now_bj()
     sf.write_json(roles_path, roles_data)
     sf.write_json(cont_path, cont)
 
     body_text = sf.read_text(body_path)
+    retention_summary = {}
+    ret_p = ch_dir / "retention.json"
+    if ret_p.exists():
+        ret = _load(ret_p, {})
+        if isinstance(ret, dict):
+            retention_summary = {
+                "index": ret.get("index"), "level": ret.get("level"), "source": ret.get("source"),
+                "has_p0": ret.get("has_p0"), "compensation_due": ret.get("compensation_due"),
+                "flags": [f.get("code") for f in (ret.get("flags") or []) if isinstance(f, dict)],
+                "author_verdict": ret.get("author_verdict"),
+            }
     record = {
         "schema_version": "1.0",
         "chapter": chapter,
@@ -434,9 +526,18 @@ def cmd_commit(args: argparse.Namespace) -> int:
         "gate_overall": overall,
         "consistency_status": ((gate.get("consistency") or {}).get("status") if gate else None),
         "forced": bool(args.force and blocked),
+        "retention": retention_summary,
         "snapshot_id": snap.name,
         "snapshot_dir": str(snap),
         "patch_stats": patch_stats,
+        "economy": {
+            "enabled": econ_enabled,
+            "transactions_added": econ_added,
+            "errors": (econ_eval or {}).get("errors", []),
+            "warnings": (econ_eval or {}).get("warnings", []),
+            "forced": bool(args.force and econ_eval and econ_eval.get("errors")),
+            "balances": (econ_eval or {}).get("balances", {}),
+        },
         "stats": compute_stats(project, roles_data, cont),
     }
     (ch_dir / "commit.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -445,6 +546,8 @@ def cmd_commit(args: argparse.Namespace) -> int:
     sf.safe_console(f"[OK] 第 {chapter} 章已提交: {ch_dir.name}")
     sf.safe_console(f"门禁 {overall} | 一致性 {record['consistency_status']} | 字数 {record['body_chars']} | patch {patch_stats}")
     sf.safe_console(f"快照: {snap}")
+    if econ_enabled and econ_eval is not None:
+        sf.safe_console(f"经济层: 新增流水 {econ_added} 条｜ERROR {len(econ_eval.get('errors') or [])}｜WARN {len(econ_eval.get('warnings') or [])}｜余额 " + "，".join(f"{k}={v:g}" for k, v in (econ_eval.get("balances") or {}).items()))
     sf.safe_console(f"当前进度: 第 {stats['current_chapter']} 章 | 未回收伏笔 {stats['foreshadowing_open']} | 超期 {len(stats['foreshadowing_overdue'])}")
     return 0
 
@@ -466,7 +569,7 @@ def cmd_rollback(args: argparse.Namespace) -> int:
         sf.safe_console(f"错误：第 {chapter} 章没有可回滚的快照")
         return 1
     restored = []
-    for rel in ("roles/roles.json", "world/continuity.json", "world/terminology.json", "status.md"):
+    for rel in SNAPSHOT_FILES:
         src = snap / rel
         if src.exists():
             dst = project / rel
@@ -535,7 +638,7 @@ def build_parser() -> argparse.ArgumentParser:
     pc = sub.add_parser("commit", help="提交一章")
     pc.add_argument("project")
     pc.add_argument("--chapter", type=int, required=True)
-    pc.add_argument("--patch", default="", help="状态变更 JSON（role_updates/facts_add/foreshadowing_updates/chapter_summary...）")
+    pc.add_argument("--patch", default="", help="状态变更 JSON（role_updates/facts_add/foreshadowing_updates/chapter_summary/ledger_*...）")
     pc.add_argument("--force", action="store_true", help="门禁 FAIL/PENDING/MISSING 时仍强制提交（记录 forced=true）")
     pc.set_defaults(func=cmd_commit)
 

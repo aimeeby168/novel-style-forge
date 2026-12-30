@@ -229,6 +229,8 @@ def _load_context(deep: Path) -> Dict[str, Any]:
         "enemy": _read_json_rel(deep, "enemies/candidates.json"),
         "world": _read_json_rel(deep, "world/world-map.json"),
         "systems": _read_json_rel(deep, "systems/system-map.json"),
+        "economy": _read_json_rel(deep, "economy/economy-map.json"),
+        "combat": _read_json_rel(deep, "combat/combat-map.json"),
         "gate": _latest_gate(deep),
     }
 
@@ -357,6 +359,57 @@ def build_write_brief(deep_dir: str, coach: Optional[Dict[str, Any]] = None) -> 
         for key in ("weapons", "accessories", "currencies"):
             systems_brief[key] = [str(x.get("name")) for x in _iter_named(ctx["systems"].get(key), 8)]
 
+    econ_brief: Dict[str, Any] = {"available": bool(ctx.get("economy")), "prices": [], "incomes": [], "purchasing_power": [], "debts": []}
+    if ctx.get("economy"):
+        ec = ctx["economy"] or {}
+        for p in [x for x in (ec.get("prices") or []) if isinstance(x, dict)][:12]:
+            econ_brief["prices"].append({
+                "name": p.get("name"), "category": p.get("category"), "value": p.get("value"),
+                "min": p.get("min"), "max": p.get("max"), "unit": p.get("unit"), "count": p.get("count"),
+                "confidence": p.get("confidence"),
+            })
+        for p in [x for x in (ec.get("incomes") or []) if isinstance(x, dict)][:6]:
+            econ_brief["incomes"].append({
+                "name": p.get("name"), "value": p.get("value"), "min": p.get("min"), "max": p.get("max"),
+                "unit": p.get("unit"), "count": p.get("count"),
+            })
+        econ_brief["purchasing_power"] = [str(x.get("text") or "") for x in (ec.get("purchasing_power") or []) if isinstance(x, dict) and x.get("text")][:4]
+        for d in [x for x in (ec.get("debts") or []) if isinstance(x, dict)][:6]:
+            econ_brief["debts"].append({
+                "chapter": d.get("chapter"), "direction": d.get("direction"), "value": d.get("value"),
+                "unit": d.get("unit"), "sentence": _short_text(d.get("sentence"), 50),
+            })
+
+    combat_brief: Dict[str, Any] = {"available": bool(ctx.get("combat")), "patterns": [], "metrics": {},
+                                     "examples": [], "anti_patterns": [], "note": ""}
+    if ctx.get("combat"):
+        cb = ctx["combat"] or {}
+        for p in [x for x in (cb.get("patterns") or []) if isinstance(x, dict)][:6]:
+            seqs = [str(x.get("label") or "") for x in (p.get("common_beat_sequences") or [])[:2]]
+            combat_brief["patterns"].append({
+                "type": p.get("type"), "name": p.get("name"), "scene_count": p.get("scene_count"),
+                "avg_chars": p.get("avg_chars"), "avg_score": p.get("avg_score"),
+                "beats": seqs, "actions": list((p.get("top_action_types") or {}).keys())[:4],
+                "outcomes": list((p.get("outcomes") or {}).keys())[:3],
+                "flags": dict(list((p.get("flag_counts") or {}).items())[:3]),
+            })
+        cmet = cb.get("metrics") or {}
+        for k in ("scene_chars", "sentence_len_mean", "short_sentence_ratio", "dialogue_ratio",
+                  "action_density", "impact_density", "space_density", "cost_density", "beat_coverage"):
+            q = cmet.get(k) or {}
+            combat_brief["metrics"][k] = {"p50": q.get("p50"), "p25": q.get("p25"), "p75": q.get("p75")}
+        for sc in sorted([x for x in (cb.get("scenes") or []) if isinstance(x, dict)],
+                         key=lambda x: (-float(x.get("score") or 0), -int(x.get("chars") or 0)))[:4]:
+            combat_brief["examples"].append({
+                "id": sc.get("id"), "chapter": sc.get("chapter"), "type_name": sc.get("type_name"),
+                "outcome": (sc.get("outcome") or {}).get("label") or "",
+                "beats": [x.get("label") for x in (sc.get("beats") or [])][:5],
+                "flags": [f.get("id") for f in (sc.get("flags") or []) if isinstance(f, dict)],
+                "quote": _short_text((sc.get("key_sentences") or [{}])[0].get("text"), 40) if sc.get("key_sentences") else "",
+            })
+        combat_brief["anti_patterns"] = [{"id": k, "count": v} for k, v in (cb.get("summary", {}).get("flag_counts") or {}).items()]
+        combat_brief["note"] = "打斗场景自动拆解为写前参考；自动反例与拍点需人工复核，禁止照搬原书专名与原文句子。"
+
     timeline_brief: Dict[str, Any] = {"available": bool(ctx["timeline"]), "phases": [], "world_history": []}
     if ctx["timeline"]:
         for p in _iter_named(ctx["timeline"].get("phases"), 10):
@@ -409,7 +462,7 @@ def build_write_brief(deep_dir: str, coach: Optional[Dict[str, Any]] = None) -> 
         "characters": characters,
         "plot": plot_brief, "timeline": timeline_brief, "human_texture": ht_brief,
         "world": world_brief, "identity": identity_brief,
-        "abilities": abilities, "systems": systems_brief, "enemy": enemy_brief, "gate": ctx.get("gate"),
+        "abilities": abilities, "systems": systems_brief, "economy": econ_brief, "combat": combat_brief, "enemy": enemy_brief, "gate": ctx.get("gate"),
         "modules": modules,
         "disclaimer": "本一页版是写前约束包：来自各拆解模块的原文线索与人工卡汇总；模块缺失时自动跳过，不阻塞陪练；所有自动项仍需人工复核。",
     }
@@ -516,6 +569,52 @@ def render_write_brief_md(brief: Dict[str, Any]) -> str:
                 L.append(f"- {lab}：" + "、".join(brief["systems"][key]))
     else:
         L.append("- 未找到 systems/system-map.json（跳过）")
+    L += ["", "## 7.5 物价与交易（economy，自动线索）", ""]
+    if (brief.get("economy") or {}).get("available"):
+        ec = brief["economy"]
+        for p in ec.get("prices") or []:
+            val = p.get("value")
+            lo, hi = p.get("min", val), p.get("max", val)
+            rng = f"{val}" if lo == hi else f"{lo}~{hi}（中位 {val}）"
+            L.append(f"- 价格：**{p.get('name')}**（{p.get('category') or 'other'}）约 {rng}{p.get('unit') or ''}（x{p.get('count', 0)}，{p.get('confidence') or '—'}）")
+        for p in ec.get("incomes") or []:
+            L.append(f"- 收入/工价：**{p.get('name')}** 约 {p.get('value')}{p.get('unit') or ''}（x{p.get('count', 0)}）")
+        for x in ec.get("purchasing_power") or []:
+            L.append(f"- 购买力估算：{x}")
+        for d in ec.get("debts") or []:
+            L.append(f"- 债务线索（第{d.get('chapter')}章，{d.get('direction')}）：{d.get('value')}{d.get('unit') or ''}｜{d.get('sentence')}")
+        L.append("- 写前口径：金额、欠账、工价必须与账本/流水对得上；自动价格是候选，成交前先核对原文与人工卡。")
+    else:
+        L.append("- 未找到 economy/economy-map.json（跳过）")
+    L += ["", "## 7.6 打斗场景（combat，自动线索）", ""]
+    if (brief.get("combat") or {}).get("available"):
+        cb = brief["combat"]
+        for p in cb.get("patterns") or []:
+            L.append(
+                f"- 类型模板：**{p.get('name')}**（{p.get('scene_count')} 场，均 {p.get('avg_chars')} 字）"
+                f"｜常见节拍：{' / '.join(p.get('beats') or []) or '未识别'}"
+                f"｜动作：{'、'.join(p.get('actions') or []) or '未分类'}"
+                f"｜结局：{'、'.join(p.get('outcomes') or []) or '未明'}"
+            )
+        m = cb.get("metrics") or {}
+        if m:
+            L.append(
+                "- 节奏基准（P50）："
+                f"场景字数 {m.get('scene_chars', {}).get('p50', 0)}｜句均长 {m.get('sentence_len_mean', {}).get('p50', 0)}"
+                f"｜短句占比 {m.get('short_sentence_ratio', {}).get('p50', 0)}｜对白占比 {m.get('dialogue_ratio', {}).get('p50', 0)}"
+                f"｜动作密度 {m.get('action_density', {}).get('p50', 0)}｜受击密度 {m.get('impact_density', {}).get('p50', 0)}"
+                f"｜空间密度 {m.get('space_density', {}).get('p50', 0)}"
+            )
+        if cb.get("anti_patterns"):
+            L.append("- 本书高频反例（写时避开）：" + "；".join(f"{x.get('id')}×{x.get('count')}" for x in cb["anti_patterns"][:6]))
+        for ex in cb.get("examples") or []:
+            L.append(
+                f"- 样例 {ex.get('id')}（第{ex.get('chapter')}章·{ex.get('type_name')}·{ex.get('outcome') or '未明'}）："
+                f"节拍 {'→'.join([x for x in (ex.get('beats') or []) if x]) or '未识别'}｜「{ex.get('quote') or ''}」"
+            )
+        L.append("- 写前口径：打斗要交代空间/距离、动作链有结果、爆发有代价、收束有余波；可学节奏骨架，禁止照搬原书专名和原句。自动反例需人工复核。")
+    else:
+        L.append("- 未找到 combat/combat-map.json（跳过）")
     L += ["", "## 8. 敌方/对手候选（enemy_audit v2，自动线索）", ""]
     if brief.get("enemy", {}).get("available") and brief["enemy"].get("candidates"):
         L.append("- " + "；".join(f"{c['name']}（{c.get('type') or '—'} / {c.get('confidence') or '—'}）" for c in brief["enemy"]["candidates"]))

@@ -65,6 +65,8 @@ import performance_atlas as pf
 import plot_atlas as plota
 import timeline_atlas as tla
 import human_texture as htx
+import economy_atlas as econ
+import combat_atlas as cba
 import style_spec as sspec
 import health_report as hr
 import coach as coachm
@@ -1021,6 +1023,12 @@ def build_parser() -> argparse.ArgumentParser:
     pht = sub.add_parser("human-texture", help="人情味拆解：L0通用手法+L1题材包+L2单书自动进化、25格采样与跨书晋升提议")
     htx.add_human_texture_subparser(pht)
     pht.set_defaults(func=lambda args: int(args.func(args) or 0))
+
+    peco = sub.add_parser("economy", help="物价与交易：scan 抽取货币/价格/收入/交易/债务，query 按章/关键词/单位查询")
+    econ.add_economy_subparser(peco)
+    peco.set_defaults(func=lambda args: int(args.func(args) or 0))
+
+    cba.add_combat_subparser(sub)
 
     pspec = sub.add_parser("spec", help="七参数规格卡：build 断言+证据+数据，verify 300 字逐行验货")
     sspec.add_spec_subparser(pspec)

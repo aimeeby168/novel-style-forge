@@ -102,6 +102,41 @@ def build_entity_index(out_dir: Path) -> Dict[str, Any]:
                     extra["variants"] = x.get("variants")
                 _add(entities, lookup, aliases, str(x.get("id") or ""), etype, str(x.get("name") or ""), names, extra)
 
+    # 物价与交易（economy）：价格/工钱条目并入统一索引
+    economy = _load(out_dir / "economy" / "economy-map.json")
+    if economy:
+        for x in economy.get("prices") or []:
+            if not isinstance(x, dict):
+                continue
+            _add(entities, lookup, aliases, str(x.get("id") or ""), "price_item", str(x.get("name") or ""),
+                 [str(a) for a in (x.get("aliases") or []) if a],
+                 {"category": x.get("category") or "", "mentions": x.get("count") or 0,
+                  "value": x.get("value"), "unit": x.get("unit") or "",
+                  "confidence": x.get("confidence") or "", "source": x.get("source") or ""})
+
+    # 打斗场景（combat）：每场作为一个 combat_scene 实体
+    combat = _load(out_dir / "combat" / "combat-map.json")
+    if combat:
+        for x in combat.get("scenes") or []:
+            if not isinstance(x, dict):
+                continue
+            sid = str(x.get("id") or "")
+            if not sid:
+                continue
+            tname = str(x.get("type_name") or x.get("type") or "")
+            label = f"第{x.get('chapter')}章·{tname}·{sid}"
+            _add(entities, lookup, aliases, sid, "combat_scene", label, [sid], {
+                "chapter": x.get("chapter"),
+                "combat_type": x.get("type") or "",
+                "type_name": tname,
+                "outcome": (x.get("outcome") or {}).get("label") or "",
+                "participants": x.get("participants") or [],
+                "score": x.get("score"),
+                "confidence": x.get("confidence") or "",
+                "flags": [f.get("id") for f in (x.get("flags") or []) if isinstance(f, dict)],
+                "paragraphs": f"{x.get('paragraph_start')}-{x.get('paragraph_end')}",
+            })
+
     martial = _load(out_dir / "martial" / "martial-map.json")
     if martial:
         for x in martial.get("arts") or []:

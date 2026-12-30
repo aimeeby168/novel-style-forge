@@ -2,11 +2,34 @@
 
 > 仓库：`novel-style-forge`  
 > 中文名：《短中长篇小说文风深度拆解》  
-> 版本：v3.16.0（Skill 内显示 v3.16）
+> 版本：v3.22.1（Skill 内显示 v3.22.1）
 
 本文档说明仓库中每个目录、每个文件的职责与读取顺序，便于维护、贡献和二次开发。
 
 ---
+
+## v3.22 新增文件（打斗场景描写拆解 combat）
+
+- `scripts/combat_atlas.py`：打斗场景自动识别与拆解（`deep_dive.py combat scan/query/promote`）
+- `scripts/combat_report.py`：combat 的 Markdown / Brief / 自包含 HTML 渲染
+- `assets/combat-taxonomy.json`：通用打斗词表 v1.1（零专名；动作/受击/兵器/空间/身体/速度/拟声/结果/场景类型（含 `subdue` 短冲突）/拍点/反例/非打斗语境过滤/冲突线索/非动作线索/短冲突强结果词/拟声字集）
+- `assets/combat-learned.json`：经人工 `--confirm` 晋升的跨书词表（带 version，初始为空）
+- `references/33-combat-atlas.md`：命令、字段、自识别与自动进化、人工卡、反例规则与边界
+- `state/combat-ledger.json`（首次扫描后生成）：跨书记录的本地词账本，用于 ≥3 本书晋升提议
+- 项目输出（均在 `<deep-dive>/combat/` 下）：`combat-map.json`、`combat-map.md`、`combat.html`、`combat-brief.md`、`scenes.jsonl`、`combat-local.json`、`proposals.json`、`cards/combat-card.template.json`
+
+## v3.21 新增文件（拆解侧物价与交易 P1）
+
+- `scripts/economy_atlas.py`：物价与交易拆解扫描/查询（`deep_dive.py economy scan/query`）
+- `assets/economy-taxonomy.json`：通用经济层词表（零专名；货币、类别、交易/债务线索、数量与名词后缀、歧义排除）
+- `references/32-economy-atlas.md`：P1 命令、字段、自识别、人工卡与模块接入说明
+- 项目输出（均在 `<deep-dive>/economy/` 下）：`economy-map.json`、`economy-map.md`、`economy.html`、`economy-brief.md`、`prices.json`、`transactions.jsonl`、`cards/economy-card.template.json`、`taxonomy-local.json`
+
+## v3.20 新增文件
+
+- `scripts/economy_check.py`：写作侧物价与记账 P0（`check / brief / balances`）
+- `references/30-economy.md`：经济层三文件、流水 schema、校验规则与写作流集成说明
+- 写作项目产物：`world/prices.json`（schema v2）、`world/economy-journal.jsonl`、`world/economy-balances.json`
 
 ## v3.16 新增文件
 

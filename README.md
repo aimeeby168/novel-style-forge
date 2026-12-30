@@ -2,23 +2,31 @@
 
 > 📌 **目前对仙侠类小说友好，其它类型后续增加。**
 
-> **novel-style-forge · v3.16.1**  
+> **novel-style-forge · v3.22.1**  
 > 一套面向中文网络小说的本地化 AI Agent Skill：把“拆文风、学写法、建档案、受控仿写”变成可复核、可回溯、可复用的工程化流水线。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-3.16.1-orange.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.22.1-orange.svg)](VERSION)
 [![No Dependencies](https://img.shields.io/badge/dependencies-stdlib--only-brightgreen.svg)](#环境要求)
 
 ---
 
 > **v3.12 敌方与能力单元**：新增公共发现层、敌方/对抗单元 v2、能力单元 v2（秘籍只是典籍功法子类），`enemies scan/prepare/aggregate/query/check` 与 `manual scan/build --from-scan/query/check` 全链路可跑；跨模块接入 entity_index / health_report / coach / report_policy / preflight。
 
+> **v3.20 物价与记账 P0（写作侧经济层）**：新增 `economy_check.py`；`world/prices.json` 升到 schema v2，新增 `world/economy-journal.jsonl`（append-only 交易流水）与 `world/economy-balances.json`（派生余额/负债）；`chapter_commit` 提交前预检、patch 可带 `economy_transactions` 追加流水并重算余额（快照/回滚包含经济层三文件）；`forge_assist brief` 输出「1.6 物价与账本」、`qa` 输出「3.5 物价与记账」。规则：余额守恒、qty×unit_price=amount、待定价格阻断成交、与 `ledger.json` 变量对账。
+>
+> **v3.21 物价与交易拆解 P1（拆解侧经济层）**：新增 `economy_atlas.py`（`deep_dive.py economy scan/query`），从对标小说自动抽取货币单位、价格/工价、收入、交易候选、债务赊账与购买力，输出 `economy/economy-map.json`、`economy-map.md`、`economy.html`、`economy-brief.md`、`economy/prices.json`、`economy/transactions.jsonl`；通用词表零专名，未知单位自识别写入本书 `taxonomy-local.json`，人工卡可覆盖；接入模块注册表、实体索引、健康总览、报告政策与仿写陪练写前约束包。
+>
+> **v3.22 打斗场景描写拆解（Combat Atlas）**：新增 `combat_atlas.py` + `combat_report.py`（`deep_dive.py combat scan/query/promote`），自动识别打斗场景，拆解类型、节奏拍点、动作链、胜负代价、文笔节奏与反例（报菜名/流水账/空间缺失/无代价/无余波/对白转述）；通用词表 `assets/combat-taxonomy.json` 零专名，单书新动作词/拟声词自动写 `combat/combat-local.json`，跨 ≥3 本书复现才生成 `proposals.json`，人工 `--confirm` 才晋升 `assets/combat-learned.json`；人工卡可覆盖/强制/排除，反馈走 `evolve.py record --module combat`；接入模块注册表、实体索引（`combat_scene`）、健康总览、报告政策与 `write-brief` 7.6。
+>
 > **v3.16 人情味拆解（自识别 + 自动进化）**：新增 `human_texture.py` / `human_texture_full.py`，L0 通用5手法/4场景/3反例/25格schema + L1题材包 + L2单书自动添加；新手法/新场景/新反例/新称谓/新时间词自动进 L2，反馈调权，跨书复现生成 L1/L0 提议（显式确认才晋升）；接入健康总览、总入口、报告政策与仿写陪练。
 >
 > **v3.15 全局时间线与世界历史**：新增 `timeline` 模块（`timeline_atlas.py`）拆主线阶段、关键节点、演进关系与按故事时间排序的世界历史年表（单列首次揭示章与揭示顺序），接入健康总览、索引、报告政策与仿写陪练写前约束包；通用词表在 `assets/timeline-taxonomy.json`，单书覆盖与反馈走 `book-lexicon.json` + `learn record --module timeline`。
 >
 > **v3.14 去硬编码 · 自动识别 · 可进化**：P0 把书专属白名单/词表移出通用脚本（统一沉淀为 `assets/*-taxonomy.json`，单书词放项目 `_forge/book-lexicon.json`）；新增统一章节解析 `text_structure.py`（中文数字/回/节/卷/篇/Chapter N）与模块注册表 `module-registry.json`；P1 新增 `config_loader.py`、`book_profile.py`（`deep_dive.py profile`）与日期化平台快照；P2 新增反馈闭环 `evolve.py`（`deep_dive.py learn`：record/stats/rank/propose/promote/rollback/eval）与 `tests/gold/` 金标回归。
+>
+> **v3.22.1 短冲突与专业语境**：`combat-taxonomy` 升至 v1.1，加入 `combat_context_cues` / `non_action_cues` 与 `subdue` 短冲突/一击制敌类型，新增银针/金针/手术刀等通用兵器、脸/手臂等身体落点、室内空间与结果词；医疗/针灸语境须无冲突线索才排除，解决医题材“针灸治疗误报、银针制敌/巴掌漏报”的问题。
 
 ## 目录
 

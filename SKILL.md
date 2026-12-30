@@ -1,14 +1,14 @@
 ---
 name: novel-style-forge
 description: >-
-  文风锻造 v3.16.1：拆解对标小说文风并受控仿写（新增敌方/能力单元 v2 发现—归类—路由—取证—复核框架）。按小说名创建统一拆解项目文件夹（book-map/deep-dive 全放其下，自动导航、无失效链接）。支持全书测绘（L0）、分层抽样深拆与前N章开篇、全书角色图谱、角色场景表现矩阵（情绪×对象×情境的语气/表情/行为/OOC，写前查询/写后检查）、剧情结构与伏笔账本、全局时间线与世界历史历程（主线阶段/关键节点/演进关系/世界历史年表+揭示顺序，自识别+反馈进化）、写作工艺与题材阈值、世界地图/势力/方位交互图、角色与世界观系统（武器/饰品/货币/阶段配置）、武学体系、百艺体系（四艺+20类总纲、接口与自洽审计）、人体经脉医武双轨3D交互图谱（20经/362经穴口径/要穴/脏腑/场景回放/口径切换/写作导出）、种族·阶层·人生阶段·服化道图谱（四维种族/组织阶梯/12节点人物阶段/三色信物与阶段服装/一致性审计）、武功秘籍内容框架（境界—杀伤力—代价、招式—破解—消耗、门禁/传承/版本/钩子校验）、统一实体索引与项目总入口、全书专题取证（L2）、敌方系统与行为智商审计、番茄标签画像、知识领域拆解；新增七参数文风规格卡、300字逐行验货、全报告固定“学与不学+版权红线”、仿写陪练三阶段（同题仿写→异题移植→参数自查，不过打回重写）。用多文档写作DNA蒸馏底色，管理长篇角色状态、伏笔、情感弧线与章节提交/回滚，做七道去AI味门禁、六项一致性门禁和原创性审计，支持短剧流水线；v3.14 去硬编码、统一章节解析与模块注册表，新增单书画像 `profile`、分层配置、日期化平台快照与反馈进化 `learn`（record/rank/propose/promote/rollback/eval）；v3.15 新增 `timeline` 全局时间线（阶段/节点/演进关系/世界历史年表，接入健康总览、索引、报告政策与仿写陪练写前约束包）；v3.16 新增 `human_texture` 人情味拆解（L0通用5手法/4场景/3反例/25格schema+L1题材包+L2单书自动添加，支持新手法/新场景/新反例/新称谓/新时间词自动发现、确认率调权、跨书L1/L0晋升提议与版本回滚）。
+  文风锻造 v3.22.1：拆解对标小说文风并受控仿写（新增敌方/能力单元 v2 发现—归类—路由—取证—复核框架）。按小说名创建统一拆解项目文件夹（book-map/deep-dive 全放其下，自动导航、无失效链接）。支持全书测绘（L0）、分层抽样深拆与前N章开篇、全书角色图谱、角色场景表现矩阵（情绪×对象×情境的语气/表情/行为/OOC，写前查询/写后检查）、剧情结构与伏笔账本、全局时间线与世界历史历程（主线阶段/关键节点/演进关系/世界历史年表+揭示顺序，自识别+反馈进化）、写作工艺与题材阈值、世界地图/势力/方位交互图、角色与世界观系统（武器/饰品/货币/阶段配置）、武学体系、百艺体系（四艺+20类总纲、接口与自洽审计）、人体经脉医武双轨3D交互图谱（20经/362经穴口径/要穴/脏腑/场景回放/口径切换/写作导出）、种族·阶层·人生阶段·服化道图谱（四维种族/组织阶梯/12节点人物阶段/三色信物与阶段服装/一致性审计）、武功秘籍内容框架（境界—杀伤力—代价、招式—破解—消耗、门禁/传承/版本/钩子校验）、统一实体索引与项目总入口、全书专题取证（L2）、敌方系统与行为智商审计、番茄标签画像、知识领域拆解；新增七参数文风规格卡、300字逐行验货、全报告固定“学与不学+版权红线”、仿写陪练三阶段（同题仿写→异题移植→参数自查，不过打回重写）。用多文档写作DNA蒸馏底色，管理长篇角色状态、伏笔、情感弧线与章节提交/回滚，做七道去AI味门禁、六项一致性门禁和原创性审计，支持短剧流水线；v3.14 去硬编码、统一章节解析与模块注册表，新增单书画像 `profile`、分层配置、日期化平台快照与反馈进化 `learn`（record/rank/propose/promote/rollback/eval）；v3.15 新增 `timeline` 全局时间线（阶段/节点/演进关系/世界历史年表，接入健康总览、索引、报告政策与仿写陪练写前约束包）；v3.16 新增 `human_texture` 人情味拆解（L0通用5手法/4场景/3反例/25格schema+L1题材包+L2单书自动添加，支持新手法/新场景/新反例/新称谓/新时间词自动发现、确认率调权、跨书L1/L0晋升提议与版本回滚）；v3.20 新增写作侧物价与记账 P0（`economy_check.py`：`world/prices.json` v2 + `world/economy-journal.jsonl` 流水 + `world/economy-balances.json` 余额，`chapter_commit` 预检/追加流水/快照回滚，`forge_assist brief/qa` 接入）；v3.20.1 新增章后数字/时间核对 `number_audit.py`（禁用旧错/算式/干支年差/序数守卫 + 五问人工清单，已接入 `qa` 第 3.6 节，项目硬口径写 `world/numeric-facts.json`），并修复 `economy_check.py balances` 汇总把派生负债账户重复计入的问题；v3.21 新增拆解侧物价与交易 `economy`（`economy_atlas.py`：货币单位/价格工价/收入/交易候选/债务赊账/购买力抽取，输出 `economy-map.json` 与 `economy.html`，通用词表零专名，支持未知单位自识别与人工卡覆盖，接入模块注册表/实体索引/健康总览/报告政策/仿写陪练写前约束包）；v3.22 新增打斗场景描写拆解 `combat`（`combat_atlas.py`：场景自动识别/类型/节奏拍点/动作链/胜负代价/文笔节奏/反例检测与可迁移模板，输出 `combat/combat.html` 等，通用词表零专名，支持本地词自识别、人工卡覆盖、反馈统计与跨≥3本书晋升提议，按 `promote --confirm` 人工确认写入 `combat-learned.json`，接入模块注册表/实体索引/健康总览/报告政策/仿写陪练写前约束包）；v3.22.1 优化 combat：区分医疗/针灸等专业语境与真实冲突，新增否定/悔恨等非实际动作过滤与短冲突（巴掌/针具制敌/一击制敌）识别（`subdue` 场景类型 + `micro_strong_cues`），补充银针/金针/手术刀等通用兵器与职业/室内空间/身体落点词，修复医疗章节误报与短打斗漏报。
   当用户要求“拆文风/学某个作者的文风/仿写小说/续写/文风迁移/避免AI腔/角色不OOC/伏笔不丢/长篇一致性/把小说改成短剧剧本/识别小说番茄标签或生成开书标签/拆解知识领域/分析前10章为什么吸引人/拆解全书角色与声线/拆写作工艺与爽点金手指/拆角色不同情绪与对象下的语气表情行为/梳理剧情弧与伏笔账本/梳理全局时间线与世界历史年表（阶段、节点、演进关系、按故事时间排序+揭示顺序）/整理世界地图与势力/整理武器库饰品货币与角色阶段装备/判断某系统是否尚未设计/拆解武学体系与秘籍传承/拆解百艺体系（丹道/阵法/医术/符文/炼器/机关/傀儡/御兽/毒术/蛊术/卜算/堪舆/文道等）/梳理人物种族·宗门弟子阶梯·人生阶段·服化道服装阶段（含三色信物与防穿帮）/梳理人体经脉与穴位或做医武双轨3D图谱/设计武功秘籍内容框架与境界杀伤力/生成七参数文风规格卡并按300字逐行验货/做仿写陪练并按参数打回重写”或提供对标文本要求写出“像原作但情节原创”的章节时使用。
   用户强调“每次拆解必须全量完成/不许抽样只挑几条/候选取齐”时也必须使用：按“全量交付铁律”先扫全书候选、逐条定性进判定表，跑 `scripts/coverage_audit.py` 到判定率 100% 再交付。
   用户询问“这个 skill 有没有新版本 / 是不是旧版 / 怎么更新 / 怎么自检”时，也使用：先跑 `python -X utf8 scripts/check_update.py --json` 比对本地 VERSION 与 GitHub 最新 Release，再给更新命令（离线环境退回本地 `preflight_check.py`）。
   不适用于：论文、公文、营销文案等非虚构写作；不适用于直接复制、洗稿或冒充原作者。
 ---
 
-# 文风锻造（novel-style-forge v3.16.1）
+# 文风锻造（novel-style-forge v3.22.1）
 
 ## 定位
 
@@ -111,6 +111,9 @@ novel-style-forge/
 │   ├── gate_audit.py           # 七道门禁 A–G + 六项一致性 + HTML/MD/JSON 报告 + 备份
 │   ├── originality.py          # 原创性审计：字符 n-gram 连续重合（短 8 / 长 12）
 │   ├── chapter_commit.py       # 章节提交/回滚/status/伏笔矩阵/情感弧线/备份恢复
+│   ├── ledger.py               # v3.17 长篇账本：时间/数值/倒计时/限额/物品持有者 + extract 草稿（v3.18）
+│   ├── forge_assist.py         # v3.18 写作助手：brief 写前包 / qa 章后QA / drift 漂移看板 / prefill 一致性预填 / branch 分支推演 / inject 跨书规则注入
+│   ├── number_audit.py         # v3.20.1 章后数字/时间核对：禁用旧错/算式/干支年差/序数守卫 + 五问人工清单
 │   ├── search_index.py         # SQLite 本地检索（正文/角色/事实/伏笔/摘要/DNA）
 │   └── shortdrama.py           # 短剧五类 JSON 流水线：init/check/render/export
 ├── assets/
@@ -156,10 +159,15 @@ novel-style-forge/
     ├── 22-martial-manual-framework.md  # v3.8 武功秘籍内容框架：18项核心要素、境界—杀伤力示例、缺口清单、校验与写作清单
     ├── 23-arts-atlas.md                # v3.10 百艺体系拆解：24类总纲、四层五域、五要素、接口、自洽六问、人工卡与验收
     ├── 24-costume-identity-lifecycle.md # v3.10 种族·阶层·人生阶段·服化道连续性：四维种族、组织阶梯、12节点人生阶段、三色信物、场合适配与审计
-└── 25-coach-integration-and-health.md # v3.11 陪练跨模块闭环、模板字段汇聚、孤儿页检测、健康总览与双版本口径
+    ├── 25-coach-integration-and-health.md # v3.11 陪练跨模块闭环、模板字段汇聚、孤儿页检测、健康总览与双版本口径
+    ├── 29-retention.md               # v3.19 追读体检与自我进化：八项体检/红黄灯/补偿债/三画像/权重校准/跨书晋升
+    ├── 30-economy.md                 # v3.20 物价与记账 P0：价格表/流水/余额/校验/写入流
+    ├── 31-number-audit.md            # v3.20.1 数字与时间核对：五问核对法/numeric-facts 规则/首轮审计与踩坑
+    ├── 32-economy-atlas.md           # v3.21 拆解侧物价与交易：货币单位/价格工价/交易/债务/购买力抽取与模块接入
+└── 33-combat-atlas.md            # v3.22 打斗场景描写拆解：场景识别/动作链/节奏拍点/胜负代价/反例/人工卡与自学习
 ```
 
-按需读取：拆文/DNA 读 `02`（长篇小说三层漏斗看第 10 节）；建角色读 `03`；长篇/伏笔/提交读 `04`；审计/改稿读 `05`；提示词读 `06`；题材画像读 `07`；拆敌方/对手与 IQ 审计读 `08`；番茄标签自动识别/表单收敛读 `09`；知识领域/学科拆解与补课清单读 `10`；被问“前10章为什么吸引人/怎么仿开篇”读 `11`；拆全书所有角色/角色年龄/时间线/技能/智商/关系/声线/风险读 `12`；拆写作工艺（爽点循环/金手指/仇恨供应链/货币轮转/施工蓝图）读 `13`；整理世界地图/势力资料/地域边界/驻地秘境读 `14`；整理武器库/饰品系统/货币系统/角色年龄成长阶段装备配置/判断某系统是否尚未设计读 `15`；拆武学体系/门派武功/秘籍/传承/克制/修炼代价读 `16`；拆百艺体系/24类总纲/丹道阵法医术符文/接口与自洽审计读 `23`；拆角色在不同情绪/对话对象/情境下的语气、表情、行为差异与写前查询/写后检查读 `17`；拆全书剧情弧/关键转折/章节事件/伏笔埋设与回收账本、做写前剧情检查读 `18`；七参数规格卡/300 字验货/报告政策/仿写陪练/题材阈值读 `19`；按书名建统一项目文件夹/根入口/导航保护与自检读 `20`；拆人体经脉/穴位/医武双轨 3D 图谱/场景回放/口径切换/数据来源与准确性边界读 `21`；拆武功秘籍内容框架/境界—杀伤力—代价/招式破解/门禁版本读 `22`；拆种族/组织弟子阶梯/人生阶段/服化道与角色服装阶段/一致性审计读 `24`；被问“和 GitHub 项目什么关系”读 `01`。
+按需读取：拆文/DNA 读 `02`（长篇小说三层漏斗看第 10 节）；建角色读 `03`；长篇/伏笔/提交读 `04`；审计/改稿读 `05`；提示词读 `06`；题材画像读 `07`；拆敌方/对手与 IQ 审计读 `08`；番茄标签自动识别/表单收敛读 `09`；知识领域/学科拆解与补课清单读 `10`；被问“前10章为什么吸引人/怎么仿开篇”读 `11`；拆全书所有角色/角色年龄/时间线/技能/智商/关系/声线/风险读 `12`；拆写作工艺（爽点循环/金手指/仇恨供应链/货币轮转/施工蓝图）读 `13`；整理世界地图/势力资料/地域边界/驻地秘境读 `14`；整理武器库/饰品系统/货币系统/角色年龄成长阶段装备配置/判断某系统是否尚未设计读 `15`；拆武学体系/门派武功/秘籍/传承/克制/修炼代价读 `16`；拆百艺体系/24类总纲/丹道阵法医术符文/接口与自洽审计读 `23`；拆角色在不同情绪/对话对象/情境下的语气、表情、行为差异与写前查询/写后检查读 `17`；拆全书剧情弧/关键转折/章节事件/伏笔埋设与回收账本、做写前剧情检查读 `18`；七参数规格卡/300 字验货/报告政策/仿写陪练/题材阈值读 `19`；按书名建统一项目文件夹/根入口/导航保护与自检读 `20`；拆人体经脉/穴位/医武双轨 3D 图谱/场景回放/口径切换/数据来源与准确性边界读 `21`；拆武功秘籍内容框架/境界—杀伤力—代价/招式破解/门禁版本读 `22`；拆种族/组织弟子阶梯/人生阶段/服化道与角色服装阶段/一致性审计读 `24`；追读体检/爽点密度/补偿债读 `29`；写作侧物价与记账/流水/余额读 `30`；章后数字/时间核对/干支/序数/相对日读 `31`；被问“和 GitHub 项目什么关系”读 `01`。
 
 ## 命令行约定
 
@@ -781,6 +789,85 @@ python -X utf8 "$S\chapter_commit.py" restore "<项目目录>" --id "<backup_id>
 
 提交后重跑 `search_index.py index` 与 `style_forge.py check-state`；有错误必须修，有警告说明取舍。
 
+### 第 7.5 步：账本（ledger.py，v3.17 起）——时间 / 数值 / 倒计时
+
+长篇写到后面必错的三类事，交给 `world/ledger.json` 当**唯一事实源**（纯 JSON，不需要数据库；检索仍用 `.forge/index.sqlite` 即可）。有账本时 `check-state` 会自动带上账本校验。
+
+```powershell
+$S = "<novel-style-forge>\scripts"
+python -X utf8 "$S\ledger.py" init   "<项目>"                 # 建 world/ledger.json 模板
+python -X utf8 "$S\ledger.py" check  "<项目>"                 # 自动算账：加减守恒 / 日期不倒流 / 倒计时 / 限额
+python -X utf8 "$S\ledger.py" brief  "<项目>" --chapter 3     # 写前状态条（贴到 brief.md 顶部）
+python -X utf8 "$S\ledger.py" reconcile "<项目>" "<正文.md>" --chapter 4 --strict   # 正文数字对账
+python -X utf8 "$S\ledger.py" extract  "<项目>" "<正文.md>" --chapter 4 --out "<章目录>\ledger-patch.draft.json"  # 从正文抽数字/日期/相对时间 → patch 草稿（v3.18）
+```
+
+- **五类账**：`calendar/days` 时间账（世界历 + 故事第几天 + 今天）｜`variables` 数值账（钱/药/换息累计，每条 `history` 记 `before/change/after/why`，支持 `derived_from` 合计、`patterns` 正文对账正则）｜`clocks` 倒计时（`start_day + span_days = due_day`，过期未结报警）｜`limits` 限额（如“换息一日不过三”，跨日未归零报警）｜`holders` 物品持有者（必须是角色 id）。
+- **写进账本要过 `chapter_commit` patch**：`ledger_day` / `ledger_days_add` / `ledger_var_deltas`（`{id, change, why}`）/ `ledger_var_set` / `ledger_vars_add` / `ledger_clocks_add` / `ledger_clocks_updates` / `ledger_limits_add` / `ledger_limits_updates` / `ledger_holders_set`。commit 会快照并在 rollback 时一并恢复 `ledger.json`。
+- **口径**：账本 > 正文/摘要。对不上改正文；真要改账走 commit 留痕。没变化的也要显式写（`change: 0` 可省，但“跨日重置限额”必须写）。
+- **每章固定动作**：`ledger.py brief` 贴 brief 顶部 → 按状态条写正文 → `ledger.py extract` 出 patch 草稿 → `ledger.py reconcile` → 写 ledger_* patch → `chapter_commit` → `forge_assist.py qa`（一键串起 gate/originality/对账/经济层/数字核对/check-state/追读）→ 看 `qa.md`；**数字核对不过不得交付**。
+- **v3.18 起**：`extract` 的草稿只做“候选”，`ledger_day / var_deltas / clocks / limits` 里的值必须人对一遍（它不知道“卖木牌换钱”这种隐含变动），确认后再写进 `chapter_commit` 的 `ledger_*` 字段。
+
+### 第 7.6 步：写作助手（forge_assist.py，v3.18 起）——写前 / 写后 / 推演 / 注入
+
+把“靠人记”的环节收成六条命令（纯读本地文件；`qa` 会写章目录 `gate.* / originality.* / qa.md`）：
+
+```powershell
+python -X utf8 "$S\forge_assist.py" brief   "<项目>" --chapter 4 --title "西厢" [--recall 关键词] [--out <brief.md>]
+python -X utf8 "$S\forge_assist.py" qa      "<项目>" 4
+python -X utf8 "$S\forge_assist.py" drift   "<项目>" [--last 3] [--spec <style-spec.json>] [--strict]
+python -X utf8 "$S\forge_assist.py" prefill "<项目>" 4 [--force]
+python -X utf8 "$S\forge_assist.py" branch  "<项目>" 4 [--out <outline/branch-candidates-第4章.md>]
+python -X utf8 "$S\forge_assist.py" inject  "<项目>" [--kb <novel-direction-knowledge>]
+```
+
+- **brief（写前包）**：把账本状态条、文风卡（指标/校准/红线）、未回收伏笔（按埋设章）、最近三章摘要、角色 state、禁用词/句式和章长、跨书规则 `evolve_rules`、可选检索召回，一口气写进章目录 `brief.md`（替换 `<!-- AUTO-BRIEF:START/END -->` 之间的旧块，不伤手写内容）。
+- **qa（章后 QA）**：串跑 `gate_audit`、`originality`（自动从 `style-learn.json → source_dir → style-profile.json → source.files` 找对标原文）、`ledger reconcile`、`economy_check`、`number_audit`（v3.20.1，第 3.6 节）、`check-state`、追读体检，写 `qa.md` 并输出“改哪几处（按优先级）”。
+- **drift（文风漂移看板）**：逐章算 `style_spec.compute_metrics`，对 `style-spec.json` 每项 `metric_checks.target` 打 ✓ / ✗；`△公差外` = 超出目标容差但仍在 `genre_range` 题材合理区间（提示级），`✗` = 连题材区间都出了（必修）。写 `world/style-drift.md`；`--strict` 有 ✗ 返回 1。
+- **prefill（六项一致性半自动预填）**：自动摘出场角色（按 roles.json 名字/称呼匹配）、数字量词 Top10、章末两段、账本条，填进 `consistency.json` 里仍 pending 的六项 note，**status 保持 pending 不代判**；人改 pass/warn/fail 后再跑 gate。
+- **branch（下一章三选一推演）**：从账本倒计时、未回收伏笔、卷表生成 A 按约赴面 / B 反将一军 / C 换视角 三条互斥分支与取舍表，写 `outline/branch-candidates-第N章.md`（只是骨架，选定后抄进 `outline/branch-simulation.md`）。
+- **inject（跨书规则注入）**：读 `novel-direction-knowledge/rules.json` 的 `promoted` → 写 `project.json.rules.evolve_rules` + `evolve_version/updated_at`；没有晋升规则就写明“候选在攒证据”，不假装有。
+- **口径**：`brief` 的 `截至第 N 章` 用账本当前状态（写第 N 章时为第 N-1 章末）；`qa` 的原创性源文件来自 `style-learn.json.source_dir`；`drift` 的 spec 也走同一条链。
+- **自动建立（v3.17.1）**：`style_forge.py init` 建项目时自动生成空账本 `world/ledger.json`；`new-chapter` 生成 brief 时自动把【写前状态条】贴到 brief 标题下（已有则不重复贴）；立项交接建项目后，第 1 章写前只需把第 1 天日历、起始数值、金手指限额填进账本。
+
+### 第 7.6.1 步：数字与时间核对（number_audit.py，v3.20.1）——每章必跑
+
+**门禁 PASS + 账本 0 不一致 ≠ 数字没算错**。跨章硬伤（“昨天”其实是七天前、出工十天却写二十天、干支差九年写“十一年”、正册第十一行点丁念到第九个、原写三个字写成两个字）由本层专门抓。详见 `references/31-number-audit.md`。
+
+```powershell
+python -X utf8 "$S\number_audit.py" "<项目>" --chapter 5 --write     # 单章：自动规则 + 人工清单 number-audit.md
+python -X utf8 "$S\number_audit.py" "<项目>" --write                 # 全书逐章
+```
+
+- **项目硬口径**：`world/numeric-facts.json` —— `equations`（月钱/欠款链/门槛/余款等可计算算式）、`forbidden`（已翻过的车禁用写法）、`guards`（防回归的正确写法必须命中）；另自动识别“X年…今年Y…整整N年”用 60 干支表验年差。没有该文件也能出人工清单，但不编规则。
+- **五问核对法**：①钱从哪来、到哪去、余额=流水；②实际出工天数/已领+未领=总额；③第X行/第X个/第X名/第X字；④干支年差/年龄/十年之期；⑤今天/昨天/明天对 `ledger.day_index`。
+- **写前防呆**：`forge_assist.py brief` 自动带「1.7 数字口径卡」——日历锚点、写前账本值（cash/debt/med/xi/限额）、硬算式、禁用写法、本章必须命中的正确写法；写前先照这张卡设定本章数字，写后 `qa 3.6` 再对一遍。
+- **接入**：`forge_assist.py qa` 第 3.6 节自动跑并写 `chapters/第N章-*/number-audit.md`；数字错误计入“改哪几处”。每章交付前必须看过一次清单，不把自动 PASS 当免检。
+- **边界**：自动规则只防回归与已知算式；相对日/事件归属（谁在哪天说过什么）仍需对 `ledger.days` 与 `continuity.timeline`。
+
+### 第 7.7 步：追读体检与自我进化（retention.py，v3.19 起）——目标：让读者续费、熬夜追读
+
+门禁/文风漂移/账本全绿也不等于有人追：主角整章挨问、零兑现、连续憋屈、只埋不收，读者照样划走。追读体检单独成层，写前给目标、写后出体检卡、跨章记补偿债、用真实数据调权。详见 `references/29-retention.md`。
+
+```powershell
+python -X utf8 "$S\retention.py" auto      "<项目>" 4                 # 自动信号（只作线索）
+python -X utf8 "$S\retention.py" doctor    "<项目>" 4                 # 写 retention-prompt.md；有评估则出体检卡
+# 按提示词填 chapters/第N章-*/retention.assessment.json（八项 0–5 + ≤30字证据 + flags + 三画像 + edits）
+python -X utf8 "$S\retention.py" score     "<项目>" 4 [--strict]      # 合并 → retention.json/md + 更新 world/retention-ledger.json
+python -X utf8 "$S\retention.py" feedback  "<项目>" 4 --verdict keep|rewrite [--item payoff] [--note "..."]
+python -X utf8 "$S\retention.py" feedback  "<项目>" 4 --misreport --item payoff --note "误报原因"
+python -X utf8 "$S\retention.py" import    "<项目>" "<番茄后台导出.csv>"   # 章节读完率/追读率/时长/收益
+python -X utf8 "$S\retention.py" calibrate "<项目>" [--apply] [--rollback <备份>]  # ≥8章有评估+真实数据才调权
+python -X utf8 "$S\retention.py" evolve    "<书1>" "<书2>" "<书3>" [--kb <知识库>] [--apply] [--confirm]  # ≥3本晋升/可回滚
+```
+
+- **八项体检**（每项 0–5，默认权重可进化）：开篇留存 0.12｜主角主动性 0.16｜本章小兑现 0.18｜爽点结算质量 0.12｜压力/憋屈节奏 0.10｜旧疑回收 0.10｜章末钩子 0.14｜读懂成本 0.08。默认值：`assets/retention-defaults.json`。追读指数 = 加权百分制：**≥80 稳追｜65–79 可追｜50–64 危险｜<50 重写**。
+- **写前/写后接入**：`forge_assist.py brief` 自动加「6.5 本章追读目标」（细纲章型/事件/钩子 + 上章追读分/红黄灯 + 补偿债 + KB 已晋升规则）；`qa` 自动加「5. 追读体检」并把 P0 计入“改哪几处”；`drift` 末尾附追读漂移表（不参与文风判定）；`chapter_commit` 把追读摘要写进 `commit.json`，快照/回滚含追读账本与权重档；`retention.py score` 自动刷新项目根部 `读者体验台账.md`（只放总览走势表，单章详情不进总览）与每章 `chapters/第N章-*/读者体验.md`（独立分章读者体验：八项原文证据/三画像冷读/修改/判定/补偿债）。
+- **硬信号**（自动/派生）：`ZERO_PAYOFF_PASSIVE`（P0，整章被动且零兑现）、`NO_END_HOOK`（P0）、`OPENING_FLAT`（P1）、`PAYOFF_CLAMPED`（P1，爽点无补偿掐灭）、`COMPENSATION_MISSED`（P1，上章欠债本章仍≤2）、`NO_RECOVERY_STREAK`/`ZERO_PAYOFF_STREAK`/`LOW_PAYOFF_STREAK`（P1 连续信号；`LOW_PAYOFF_STREAK`=连续两章兑现≤2，爽点密度不足）/`SAME_HOOK_STREAK`、`READING_COST_HIGH`（P1）、`AUTO_LEDGER_MISMATCH`（P0，账本对不上）。语义型硬伤如 `RULE_CONTRADICTION` 由评估卡填（引≤30字原文证据），脚本不猜。
+- **补偿债**：本章 `payoff≤1` → 账本记 `compensation_due=true`；下章 `brief` 强制提醒补一次明确小兑现，未补则 `COMPENSATION_MISSED`。
+- **三画像冷读**：老书虫 / 番茄爽文党 / 养书党；各自给 0–10 续读分、弃读点、一句话（引原文）。**AI/脚本不能自提分**：无评估时只出 `自动草稿（未冷读）`；评估必须有原文证据。
+- **自我进化**：①单书调权 `calibrate` 需≥8章评估+真实数据（追读率/读完率优先），Spearman 相关调权、写 `world/retention-profile.json` 版本+备份，可回滚，样本不足不硬调；②跨书 `evolve` 规则写成条件→动作零专名，≥3本书（新检查项≥3章次）才 ready，`--apply` 只写候选，晋升必须 `--confirm`，版本+hash+证据+`history/`备份，`--rollback-version` 可回滚；③自定义 flag 在 `evolve` 聚成 `CUSTOM-*` 新检查项候选；④防跑偏三关：证据达标+人工确认+版本可回滚。
+
 ### 第 8 步：迭代校准
 
 - 每 1–3 章跑一次 `gate_audit.py`；漂移分高时只看拉高分数的指标，定向微调。
@@ -832,8 +919,11 @@ python -X utf8 "$S\shortdrama.py" export "<短剧目录>" --format all
 - [ ] 自动汇总只标“候选画像（待确认）”；未把隐含作者结论写成作者现实人格/私生活。
 - [ ] 正文没有复制/近义改写对标原文的独特句子、比喻、桥段；`originality.py` 为 LOW 或 MEDIUM 已逐条处理。
 - [ ] `gate_audit.py` 已运行，`gate.md/json/html` 已保存；七道门禁中 P0/P1 已处理或说明豁免。
+- [ ] `number_audit.py` / `qa` 第 3.6 节已跑：`chapters/第N章-*/number-audit.md` 自动校验 PASS，人工五问清单已看；钱、天数、序数、干支、今天/昨天无算错。
 - [ ] `consistency.json` 六项全部复核；无 pending，warn/fail ≤1 项且已说明。
 - [ ] `chapter_commit.py commit` 已成功；`status.md`、伏笔矩阵、情感弧线已刷新。
+- [ ] 如做过追读体检：`chapters/第N章-*/retention.md/json` 已出，评估卡 `retention.assessment.json` 有原文证据与三画像；P0（整章被动零兑现/无章末钩/规则矛盾）已处理或作者明确保留；`retention-ledger.json` 已记补偿债；未把自动草稿当冷读结论，未让 AI 自提分。
+- [ ] 如做过权重校准/跨书晋升：`calibrate` 有≥8章真实数据且留备份；`evolve` 晋升有≥3本证据 + `--confirm` + 版本/hash + 可回滚历史；无静默改全局。
 - [ ] 没有为了降分造成过度矫正；删除未超过上限（15%/25%/35%）。
 - [ ] 交付时说明：改了什么、分数前后、仍有哪些需要作者拍板。
 
@@ -894,3 +984,59 @@ python -X utf8 "$S\shortdrama.py" export "<短剧目录>" --format all
 - 口径：这是全仓库唯一的联网脚本，只请求 `GET /repos/<owner>/<repo>/releases/latest` 读公开版本号；不上传原文、拆解产物或任何本地文本。退出码 0 已最新 / 1 有新版本 / 2 检查失败（离线、限流、404）
 - 更新方式：git 安装 `git -C "<skill 目录>" pull`；zip 安装下载对应 Release 包覆盖本目录；更新后重跑 `preflight_check.py` 确认版本一致
 - 触发语：用户问“这个 skill 有没有新版本 / 是不是旧版 / 怎么更新”时，先跑 `check_update.py --json`，再按结果给更新命令
+
+## 实测踩坑（写作项目首跑 1–3 章，2026-12-30 补充）
+
+- `style_forge.py check-state` 报「known_by 引用了不存在的角色 id」：`world/continuity.json` 里 `facts[].known_by` **只能填 `roles/roles.json` 里的角色 id**（如 hero/brother/villain/mother），不能填称呼或大名。新角色（如贺监/三叔公/阿贵/钱伙计）出场先建角色卡再引用；报错信息已补修正提示。
+- 伏笔回收字段名是 `payoff_chapter`（不是 `paid_chapter`）；`status` 只能取 `open / paid_off / dropped / open_planned`。改完跑 `chapter_commit.py status <项目>` 重刷伏笔矩阵。
+- `world/terminology.json` 两个坑：`forbidden` 不能是某条 term 名的子串（如 `小江` 是 `彭小江` 的子串 → gate A 误报）；`variants` 非空会让 gate A 降成 WARN。称呼约定改写进 `notes`。
+- 正文指标别靠眼估：先 `import style_spec` 用 `compute_metrics` 算句长均值/短句/长句/对白/tag/问号，对齐 `style-spec.json` 的 tolerance 区间再跑 `gate_audit --strict`。
+- 每章流程固定：`forge_assist.py brief` → 正文 → `forge_assist.py qa`（内含 gate_audit + originality + ledger reconcile + economy_check + number_audit + check-state + 追读）→ 人工改完剩项（含看 `number-audit.md` 五问清单）→ `forge_assist.py prefill` 预填六项一致性 note → 判 pass/warn/fail → `chapter_commit` → `search_index.py index` → `forge_assist.py drift`（每 1–3 章看一次）→ `chapter_commit.py status`。
+- `forge_assist.py qa` 的原创性源文件不读 `project.json`，而是 `direction_source → 立项/style-learn.json → source_dir → style/style-profile.json → source.files`；`drift` 的 spec 走同一条链。找不到 `style-learn.json/source_dir` 时用 `--spec` 指定。
+- `forge_assist.py drift` 超 `target` 但还在 `genre_range` 里只标 `△公差外`（提示级，不算真漂移）；`✗` 才是连题材合理区间都出了。别把 △ 当硬伤乱改。
+- `forge_assist.py prefill` 只填 `consistency.json` 里仍 pending 的 note 并保留 pending 状态（不代判）；已在 pass 的项不会被覆盖（除非 `--force`）。
+- `forge_assist.py branch` 生成的卷表是全五卷对照，不自动猜“当前第几卷”（volumes.json 没章节区间）；用 `continuity.json.chapter_summaries` 对一下再选。
+- 写作侧设定包（总纲/地图/势力/体系/敌方/细纲/开篇/表现矩阵/身份/时间线）是拆解侧 24 模块的镜像，唯一清单在 `novel-direction-forge/assets/writing-bible-manifest.json`，校验脚本 `novel-direction-forge/scripts/settings_check.py <写作项目> --stage P0|P1|all`。**规划写作侧设定前先跑它做差集，不凭记忆列**；触发点只有 4 个（立项后/开新卷前/拆解模块升级/卷末体检），不是每章固定动作；每章由 `forge_assist brief` 把本章 beat/场景/对手/表现提示带进写前包。
+- `roles[].address` 写清称呼/大名与允许用大名的场合，与 `project.json.rules.name_rules` 对齐。
+- **追读体检（v3.19 首跑《我不是杂役》1–4章）**：`retention.py auto` 的自动草稿分只作线索（关键词会误命中“没/只/还”），结论必须填 `retention.assessment.json`；`score` 要按章顺序跑，连续信号（补偿债/连续只埋不收/同型钩子）依赖 `world/retention-ledger.json` 里前一章记录；`qa` 在 `retention.md` 未填评估时会提示先跑 `doctor`，此时只有自动草稿、不要当结论；`RULE_CONTRADICTION` 这种语义冲突脚本测不出，要由评估人引原文证据填 `flags`；`evolve` 单书只产候选（书数<3 不会晋升），`--apply` 写候选但晋升必须 `--confirm`，`--rollback-version 0` 回滚；`calibrate` 不足8章只提示不调权。
+
+## v3.20 新增（物价与记账 P0）
+
+- 写作侧经济层三文件：`world/prices.json`（schema v2，价格基准）+ `world/economy-journal.jsonl`（append-only 流水）+ `world/economy-balances.json`（由流水自动重算余额/负债）。
+- 校验：`python -X utf8 scripts/economy_check.py check <项目> [--chapter N] [--strict]`；`brief <项目> --chapter N`；`balances <项目> --write`。
+- 规则：余额守恒、`qty × unit_price = amount`、成交不得用 `status=待定` 的价格、单价不得偏离已定价格表/超出区间、与 `world/ledger.json` 变量（cash/debt_last_month/debt_this_month/debt_total）对账；正文金额与现金口径不一致报 WARN。
+- 写入流程：`forge_assist.py brief` 自动带「1.6 物价与账本」；`chapter_commit.py commit` 提交前预检经济层（有 ERROR 且未 `--force` 中止），patch 可带 `"economy_transactions": [...]` 追加流水并重算余额；快照/回滚包含 prices/journal/balances；`forge_assist.py qa` 输出「3.5 物价与记账」。
+- 首跑《我不是杂役》1–4章：流水 3 条（工钱+100 / 还旧账-100 / 本月添药钱+20），余额 cash=0、debt_last_month=20、debt_this_month=20、debt_total=40；检出 1 条 WARN：第2章正文「手里就二十」≈20文与流水现金 0 文不一致（待作者定是改文还是补流水）。
+- 价格表补登记「回春堂抓药定钱 80 文」；`status=待定` 的供奉/香火/丁银在写正文前必须先补价，否则成交流水会被阻断。
+
+## v3.20.1 新增（数字与时间核对 + 经济汇总修复）
+
+- 新增 `scripts/number_audit.py`：每章写完必跑；`world/numeric-facts.json` 管 `equations`（月钱/欠款链/门槛/余款算式）、`forbidden`（已知翻车写法）、`guards`（正确写法防回归）；自动抓“X年…今年Y…整整N年”干支年差；产出 `chapters/第N章-*/number-audit.md`（自动校验 + 五问核对法 + 本章数字/时间/序数清单）。
+- `forge_assist.py qa` 新增「3.6 数字与时间核对」，数字错误进“改哪几处”；SKILL 每章固定流程/验收清单同步加入。
+- 修复 `economy_check.py balances` 的 `summary` 把派生负债 `debt_total` 重复计入：汇总改为只算基础账户（《我不是杂役》负债 40→20、净资产 -40→-20）。
+- 首轮前5章审计回修：《我不是杂役》第1章“两个字→三个字”、`上个月今日该结→今天该结`；第2章 `四月初七→五月初七到初十`、补明二十文来源；第3章 `念到第九个→第十一个`、`整整十一年→整整十年，正好满期`；辛卯→庚寅全书同步（2010→2020 整十年）；第5章 `昨天还一百→初十还了一百`，出工口径改为“头十天已领100 + 剩下二十天200被扣”，木牌只认初一到初十十道痕。
+- 文档：`references/31-number-audit.md`；`references/30-economy.md` 同步汇总口径。
+
+## v3.21 新增（拆解侧物价与交易 P1）
+
+- 新增 `scripts/economy_atlas.py`：`deep_dive.py economy scan <源> --out <deep-dive>` 自动抽取货币单位、价格/工价、收入、交易候选、债务赊账与购买力；输出 `economy/economy-map.json`、`economy-map.md`、`economy.html`、`economy-brief.md`、`economy/prices.json`、`economy/transactions.jsonl` 与人工卡模板；`query` 按章/关键词/单位查询。
+- 词表 `assets/economy-taxonomy.json` 零专名；未知货币单位（数字+币/晶/石，跨≥2章≥3次且有交易语境）自动写入本书 `economy/taxonomy-local.json`；人工卡 `economy/cards/*.json` 同名同单位覆盖自动条目。
+- 歧义过滤：块/两/钱/文按后文与语境判断；面/房/车/丹/散等做短语排除；未抽出具名事项的金额只进 `misc_amounts`，不污染价格表。
+- 接入：`module-registry.json` 注册 `economy`（优先级10，总入口/健康自动跟踪）；`report_policy.py` 加入“物价与交易”学与不学/版权红线；`entity_index.py` 以 `price_item` 并入统一索引；`coach.py` write-brief 增加「7.5 物价与交易（economy）」；`preflight_check.py` 必检/核心 CLI 加入 `economy_atlas.py`。
+- 文档：`references/32-economy-atlas.md`；自动抽取为候选，成交/欠账状态需人工卡或回原文核对。
+
+## v3.22 新增（打斗场景描写拆解 combat）
+
+- 新增 `scripts/combat_atlas.py` + `scripts/combat_report.py`：`deep_dive.py combat scan <源> --out <deep-dive>` 自动识别打斗场景并拆解类型、节奏拍点、动作链、胜负代价、文笔节奏与反例；输出 `combat/combat-map.json`、`combat-map.md`、`combat.html`、`combat-brief.md`、`scenes.jsonl`、`combat-local.json`、`proposals.json` 与 `cards/combat-card.template.json`；`query` 按章/类型/反例/关键词查询；`promote --confirm` 人工晋升跨书提议。
+- 通用词表 `assets/combat-taxonomy.json` 零专名（动作/受击/兵器/空间/身体/速度/拟声/结果/场景类型/拍点/反例/非打斗语境过滤）；单书新动作词/拟声词自动写入本书 `combat-local.json`；跨 ≥3 本书复现才在 `proposals.json` 生成提议，人工确认后才写入 `assets/combat-learned.json`（带 version）。
+- 人工卡 `combat/cards/*.json` 支持覆盖类型/参战人/地点/结果、`force` 强制新增、`exclude` 排除误报；反馈用 `evolve.py record --module combat`，扫描时统计 confirm_rate 并标记 `needs_review` / `trusted`。
+- 接入：`module-registry.json` 注册 `combat`（优先级 17，dashboard/health 自动跟踪）；`entity_index.py` 新增 `combat_scene`；`report_policy.py` 加“打斗场景描写”学与不学/版权红线；`coach.py` write-brief 新增「7.6 打斗场景（combat）」；`preflight_check.py` 必检/核心 CLI 加入 combat 脚本与词表。
+- 文档：`references/33-combat-atlas.md`；自动识别与反例提示需人工复核，误报用人工卡或反馈处理。
+
+## v3.22.1 优化（combat 医疗/专业语境与短冲突识别）
+
+- 词表 `assets/combat-taxonomy.json` 升至 `1.1`：新增 `combat_context_cues`（真实冲突线索）与 `non_action_cues`（否定/悔恨/假设等非实际动作线索）；`non_fight_context` 不再只看是否出现“银针/针灸”，而是与冲突线索对账：**专业/医疗语境 + 无冲突线索 ⇒ 排除**，有真实冲突线索（保镖/偷袭/缩了回来/失去战斗力等）仍识别为打斗。
+- 补充通用兵器/动作/身体/空间/结果词：银针、金针、毫针、针灸针、飞针、手术刀；甩出/射出/扎在/扇在等；脸上/脸颊/手臂等；诊室/包间/走廊等室内空间；打懵/眼冒金星/倒吸一口凉气/失去战斗力等结果。新增场景类型 `subdue`「短冲突/一击制敌」。
+- 场景切分新增“短冲突”规则：单段候选自身同时具备 ≥2 动作词 + ≥1 受击/结果词 + 身体落点或强结果词（`micro_strong_cues`），即可成短场景（用于巴掌、针具制敌、一击放倒）；要求证据落在候选段自身而非仅靠吸收的前后文，避免“骨折说明+拍后脑勺”这类误报。
+- 新增 `micro_strong_cues`；`_extract_actions` 跳过否定/悔恨等非实际动作分句；局部拟声字集加入“嘶”。
+- 验收：医术/都市样本《医术好就是可以为所欲为》685 章由基线 3 个医疗误报 → 9 个真实短冲突（银针制敌 4、巴掌 5）；回归《乡村神医》91 场、《葬神刀》568 场；`preflight_check.py` 通过。

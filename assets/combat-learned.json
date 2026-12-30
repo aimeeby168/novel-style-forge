@@ -1,0 +1,7 @@
+{
+  "schema": "novel-style-forge/combat-learned@1",
+  "version": 0,
+  "updated_at": "",
+  "note": "跨 ≥3 本书复现且人工 --confirm 晋升的打斗本地词（动作/拟声/场景类型）。未确认提案只写单书 combat/proposals.json。",
+  "entries": []
+}

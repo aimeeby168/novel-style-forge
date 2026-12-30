@@ -187,3 +187,11 @@ python -X utf8 "$S\search_index.py" search "<项目>" "阿青 雨夜 地契" --t
 - 中文按二元组切分，英文/数字按词切分；SQLite 存储 `docs` 与 `postings`，简化 TF-IDF/BM25 打分，原文精确短语有加权。
 - 检索范围：章节正文（约 600 字分块）、角色卡、事实、伏笔、物品、章节摘要、文风 DNA、作者底色、伏笔矩阵、情感弧线。
 - 索引文件在 `.forge/index.sqlite`；正文大改或提交后重建。不要在索引里手改内容。
+
+### 7.7 账本（`ledger.py`，v3.17 起）
+
+- 文件：`world/ledger.json`（`schema=novel-style-forge/ledger@1`），唯一事实源；不需要数据库。
+- 结构：`calendar`（era/day_index/label/time/chapter）、`days`（每天对应哪章）、`variables`（数值 + `history` before/change/after/why + `derived_from` + `patterns`）、`clocks`（start_day/span_days/due_day/due_time/status）、`limits`（limit/used/day_index）、`holders`（item/holder/since_chapter）。
+- `ledger.py check`：变量链式算术守恒、value==最后一条 after、derived_from 合计、倒计时 due=start+span、过期未结 WARN、limit 超限 ERROR、跨日未归零 WARN、owner/holder 必须是 roles.json 角色 id。
+- `chapter_commit` 的 patch 新增 `ledger_day / ledger_days_add / ledger_var_deltas / ledger_var_set / ledger_vars_add / ledger_clocks_add / ledger_clocks_updates / ledger_limits_add / ledger_limits_updates / ledger_holders_set`；快照与 rollback 都含 `ledger.json`。
+- `reconcile` 只对挂了 `patterns` 的变量做数值比对（正则取第 1 组，支持中文数字），其余数字列清单人工过目——不要把所有“一百文”都当成本人现钱。

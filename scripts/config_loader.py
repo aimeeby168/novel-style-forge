@@ -170,7 +170,10 @@ def platform_stale_days(profile: Dict[str, Any]) -> Optional[int]:
 # ---------------------------------------------------------------------------
 # 反馈记录（单书，JSONL）
 # ---------------------------------------------------------------------------
-FEEDBACK_KINDS = ("accept", "reject", "rename", "merge", "type_correct", "theme_correct", "note")
+FEEDBACK_KINDS = (
+    "accept", "reject", "rename", "merge", "type_correct", "theme_correct", "note",
+    "retention_keep", "retention_rewrite", "retention_misreport", "retention_note",
+)
 
 
 def feedback_path(target: Path | str) -> Path:

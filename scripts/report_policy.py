@@ -65,6 +65,16 @@ POLICIES: Dict[str, Dict[str, Any]] = {
         "learn": ["武器/饰品/货币/角色阶段如何服务成长与冲突", "系统的升级流程、获取门槛与消耗场景怎么设计"],
         "avoid": ["复制原书专有系统名词与数值表", "只列清单不写获取/消耗/限制", "系统无代价膨胀"],
     },
+    "economy": {
+        "title": "物价与交易", "icon": "💰",
+        "learn": ["货币单位、价格区间、工钱/收入与购买力的相对关系", "交易、赊账、欠账与债务如何制造人物压力、动机和冲突", "物价如何随地域/身份/剧情阶段变化，支撑世界可信度"],
+        "avoid": ["照搬原书货币名、店名与具体数值表", "把自动抽取的候选价格/交易当原文定论", "只列价格不写获取门槛、欠账代价与流通限制"],
+    },
+    "combat": {
+        "title": "打斗场景描写", "icon": "🥊",
+        "learn": ["打斗场景的节奏拍点、动作链、空间调度与胜负代价如何配合", "短句/动作词/受击词/对白密度如何形成本书打斗文风", "可迁移的以弱胜强、藏拙反杀、救援突围等套路骨架"],
+        "avoid": ["照搬原书专有招式名、人物名、地名与原文句子", "打斗报菜名（堆招式名无结果）、战斗流水账（无空间/代价/余波）", "越级开挂无消耗、无伤势、无后续麻烦", "把自动反例提示当最终结论，需人工复核后再仿写"],
+    },
     "martial": {
         "title": "武学体系", "icon": "🥋",
         "learn": ["武功的功能定位、修炼条件、等级/克制/代价/反噬怎么咬合", "传承、门禁保密、获取途径与剧情钩子"],
@@ -150,6 +160,8 @@ _PATH_RULES = [
     ("craft-map", "craft"), ("craft-brief", "craft"),
     ("world-compass", "world"), ("world-map", "world"), ("world-brief", "world"),
     ("system-map", "systems"), ("system-brief", "systems"),
+    ("economy-map", "economy"), ("economy.html", "economy"), ("economy-brief", "economy"),
+    ("combat-map", "combat"), ("combat.html", "combat"), ("combat-brief", "combat"),
     ("martial-map", "martial"), ("martial-brief", "martial"),
     ("arts-map", "arts"), ("arts-brief", "arts"), ("arts-taxonomy", "arts"),
     ("identity-map", "identity"), ("identity-brief", "identity"), ("identity-prompts", "identity"),

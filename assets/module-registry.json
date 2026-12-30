@@ -182,6 +182,23 @@
       "priority": 10
     },
     {
+      "id": "economy",
+      "name": "物价与交易",
+      "html": "economy/economy.html",
+      "json": "economy/economy-map.json",
+      "deps": [
+        "book_map",
+        "systems"
+      ],
+      "hint": "deep_dive.py economy scan <源> --out <deep-dive>",
+      "icon": "💰",
+      "desc": "货币单位、价格/工价、收入、交易候选、债务赊账与购买力；自动抽取+人工卡覆盖",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 10
+    },
+    {
       "id": "martial",
       "name": "武学与战力",
       "html": "martial/martial-map.html",
@@ -292,6 +309,24 @@
       "hint": "deep_dive.py craft scan <源> --out <deep-dive>",
       "icon": "🛠️",
       "desc": "爽点循环、金手指、仇恨供应链与施工蓝图",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "nav_footer": false,
+      "priority": 17
+    },
+    {
+      "id": "combat",
+      "name": "打斗场景拆解",
+      "html": "combat/combat.html",
+      "json": "combat/combat-map.json",
+      "deps": [
+        "book_map",
+        "characters",
+        "martial"
+      ],
+      "hint": "deep_dive.py combat scan <源> --out <deep-dive>",
+      "icon": "🥊",
+      "desc": "打斗场景自动识别、动作链、节奏拍点、胜负代价、文笔节奏、反例检测；支持人工卡与跨书提议进化",
       "dashboard_card": true,
       "health_tracked": true,
       "nav_footer": false,
@@ -473,7 +508,9 @@
     "costume_stage": "服化道阶段",
     "enemy_actor": "敌方/对手",
     "adversarial_relation": "对抗关系",
-    "capability_unit": "能力单元"
+    "capability_unit": "能力单元",
+    "price_item": "物价条目",
+    "combat_scene": "打斗场景"
   },
   "sub_links": {
     "enemies/iq-report.html": [

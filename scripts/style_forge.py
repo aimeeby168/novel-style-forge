@@ -896,6 +896,19 @@ def cmd_init(args: argparse.Namespace) -> int:
     })
     write_json(pj_path, pj)
 
+    # 账本模板：立项交接建项目时就建好 world/ledger.json（空账，写前填）
+    led_path = project_dir / "world" / "ledger.json"
+    if not led_path.exists() or args.force:
+        try:
+            import ledger as ledger_mod
+            ld = ledger_mod.empty_ledger()
+            ld["updated_at"] = ledger_mod.now_bj()
+            ld["calendar"]["era"] = ""
+            write_json(led_path, ld)
+            safe_console("  - world/ledger.json（账本模板：时间/数值/倒计时/限额/持有者）")
+        except Exception as e:
+            safe_console(f"  （账本模板未建：{e}）")
+
     safe_console(f"[OK] 项目已初始化: {project_dir}")
     if copied:
         safe_console("新建/覆盖文件:")
@@ -904,7 +917,7 @@ def cmd_init(args: argparse.Namespace) -> int:
     safe_console("下一步:")
     safe_console("  1. 运行 writing_dna.py distill <对标文件或目录> --project <项目> --label <作品-作者>")
     safe_console("  2. 人工填写五份 DNA、style-soul.md、style-guide.md、samples-*.md")
-    safe_console("  3. 填写 roles/roles.json、world/continuity.json、world/terminology.json 并 check-state")
+    safe_console("  3. 填写 roles/roles.json、world/continuity.json、world/terminology.json，以及 world/ledger.json（第1天日历/起始数值/限额），并 check-state")
     safe_console("  4. search_index.py index → 分支推演 → new-chapter → 写正文")
     safe_console("  5. gate_audit.py → consistency.json → originality.py → chapter_commit.py commit")
     return 0
@@ -935,6 +948,25 @@ def cmd_new_chapter(args: argparse.Namespace) -> int:
     brief = folder / "brief.md"
     if not brief.exists():
         brief.write_text(render_chapter_brief(args.number, title), encoding="utf-8")
+    # 有账本就把「写前状态条」贴到 brief 标题下（已贴过的不重复贴）
+    led_file = project_dir / "world" / "ledger.json"
+    if led_file.exists():
+        try:
+            import ledger as ledger_mod
+            _b = brief.read_text(encoding="utf-8")
+            if "【写前状态条】" not in _b:
+                _ld = ledger_mod.normalize(load_json(led_file) or {})
+                _bar = ledger_mod.render_brief(_ld, chapter=args.number - 1 if args.number > 1 else None)
+                _lines = _b.splitlines()
+                if _lines and _lines[0].startswith("#"):
+                    _head, _rest = _lines[0], _lines[1:]
+                    _new = _head + "\n\n> " + _bar.replace("\n", "\n> ") + "\n" + "\n".join(_rest)
+                else:
+                    _new = "> " + _bar.replace("\n", "\n> ") + "\n\n" + _b
+                brief.write_text(_new, encoding="utf-8")
+                safe_console("  - brief.md 已贴入【写前状态条】（来自 world/ledger.json）")
+        except Exception as e:
+            safe_console(f"  （写前状态条未贴：{e}）")
     body = folder / "正文.md"
     if not body.exists():
         body.write_text(f"# 第{args.number}章 {title}\n\n", encoding="utf-8")
@@ -1056,7 +1088,7 @@ def cmd_check_state(args: argparse.Namespace) -> int:
             fid = fact.get("id", "?")
             for rid in fact.get("known_by", []) or []:
                 if rid not in role_ids:
-                    errors.append(f"事实 {fid} 的 known_by 引用了不存在的角色 id: {rid}")
+                    errors.append(f"事实 {fid} 的 known_by 引用了不存在的角色 id: {rid}（known_by 只能填 roles.json 里的角色 id，如 hero；称呼/大名请先换成对应 id，新角色先建卡）")
             if "reader_knows" not in fact:
                 warnings.append(f"事实 {fid} 缺少 reader_knows，无法区分作者真相与读者已知")
 
@@ -1083,6 +1115,18 @@ def cmd_check_state(args: argparse.Namespace) -> int:
             holder = item.get("holder")
             if holder and holder not in role_ids and holder not in ("none", "unknown", "lost", "scene"):
                 warnings.append(f"物品 {item.get('id', '?')} 的 holder 不是已登记角色 id: {holder}")
+
+    # 账本（world/ledger.json，存在才检查）
+    ledger_file = project_dir / "world" / "ledger.json"
+    if ledger_file.exists():
+        try:
+            import ledger as ledger_mod
+            _ld = ledger_mod.normalize(load_json(ledger_file) or {})
+            _le, _lw, _li = ledger_mod.check_ledger(_ld, set(role_ids.keys()))
+            errors.extend(f"[账本] {e}" for e in _le)
+            warnings.extend(f"[账本] {w}" for w in _lw)
+        except Exception as _e:
+            warnings.append(f"[账本] world/ledger.json 检查异常: {_e}")
 
     level = "通过" if not errors else "失败"
     safe_console(f"状态检查: {level} | 错误 {len(errors)} | 警告 {len(warnings)}")
