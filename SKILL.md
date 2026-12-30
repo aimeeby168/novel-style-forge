@@ -859,7 +859,10 @@ python -X utf8 "$S\retention.py" feedback  "<项目>" 4 --misreport --item payof
 python -X utf8 "$S\retention.py" import    "<项目>" "<番茄后台导出.csv>"   # 章节读完率/追读率/时长/收益
 python -X utf8 "$S\retention.py" calibrate "<项目>" [--apply] [--rollback <备份>]  # ≥8章有评估+真实数据才调权
 python -X utf8 "$S\retention.py" evolve    "<书1>" "<书2>" "<书3>" [--kb <知识库>] [--apply] [--confirm]  # ≥3本晋升/可回滚
+python -X utf8 "$S\retention.py" report    "<项目>" [--out "<输出目录>"]   # 汇总总览页 retention-map.html/json/md（v1.1 起）
 ```
+
+- **总览页（v3.22.2 起，retention.py v1.1）**：`report` 把逐章体检汇总成一张可点总览页，默认写 `<项目>/retention/`；接入 deep-dive 时用 `--out "<项目>/deep-dive/retention"`，使路径与 `assets/module-registry.json` 的 `retention` 条目（html `retention/retention-map.html`）一致，总入口与健康报告即可看到「读者体验·追读体检」卡片。页内含六格统计（体检章数/已冷读/平均指数/P0/补偿债/真实数据）、全章追读指数走势条（≥65 绿 / 50–64 黄 / <50 红）、逐章表（章/标题/指数/等级/来源/钩子/红黄灯/补偿债/一句话诊断）与「怎么把它变成结论」四步。**只跑 `auto` 不填 `retention.assessment.json` 时，`已冷读` 会是 0、全章 `source=auto_draft`，页面会标注「自动草稿只作线索，不可当选稿结论」——此时不要把分数当作品质判定。**
 
 - **八项体检**（每项 0–5，默认权重可进化）：开篇留存 0.12｜主角主动性 0.16｜本章小兑现 0.18｜爽点结算质量 0.12｜压力/憋屈节奏 0.10｜旧疑回收 0.10｜章末钩子 0.14｜读懂成本 0.08。默认值：`assets/retention-defaults.json`。追读指数 = 加权百分制：**≥80 稳追｜65–79 可追｜50–64 危险｜<50 重写**。
 - **写前/写后接入**：`forge_assist.py brief` 自动加「6.5 本章追读目标」（细纲章型/事件/钩子 + 上章追读分/红黄灯 + 补偿债 + KB 已晋升规则）；`qa` 自动加「5. 追读体检」并把 P0 计入“改哪几处”；`drift` 末尾附追读漂移表（不参与文风判定）；`chapter_commit` 把追读摘要写进 `commit.json`，快照/回滚含追读账本与权重档；`retention.py score` 自动刷新项目根部 `读者体验台账.md`（只放总览走势表，单章详情不进总览）与每章 `chapters/第N章-*/读者体验.md`（独立分章读者体验：八项原文证据/三画像冷读/修改/判定/补偿债）。

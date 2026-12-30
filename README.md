@@ -14,7 +14,7 @@
 
 **版本亮点（按 SemVer 严格降序，最新版本置顶；发版时新条目插入顶部，禁止追加到底部）**
 
-> **v3.22.2 README 版本亮点降序规范**：新增 `preflight_check.py` 自动校验 README 顶部版本亮点区：按 SemVer 严格降序、最新版本与 `VERSION` 一致、同一版本不得重复；同步更新 `docs/GITHUB_STANDARD.md` 与 `docs/RELEASE_CHECKLIST.md` 的发版规则。
+> **v3.22.2 README 版本亮点降序规范 + 读者体验进总览**：新增 `preflight_check.py` 自动校验 README 顶部版本亮点区：按 SemVer 严格降序、最新版本与 `VERSION` 一致、同一版本不得重复；同步更新 `docs/GITHUB_STANDARD.md` 与 `docs/RELEASE_CHECKLIST.md` 的发版规则。同版本内增补：`retention.py` 升 v1.1 新增 `report` 子命令（`python scripts/retention.py report <项目> [--out <dir>]`），把逐章体检汇总成 `retention-map.html` 总览页（六格统计 + 全章追读指数走势条 + 逐章表），并在模块注册表新增 `retention`「读者体验·追读体检」卡片，至此读者体验不再是「只出 md、总览里看不见」的隐形模块。
 >
 > **v3.22.1 短冲突与专业语境**：`combat-taxonomy` 升至 v1.1，加入 `combat_context_cues` / `non_action_cues` 与 `subdue` 短冲突/一击制敌类型，新增银针/金针/手术刀等通用兵器、脸/手臂等身体落点、室内空间与结果词；医疗/针灸语境须无冲突线索才排除，解决医题材“针灸治疗误报、银针制敌/巴掌漏报”的问题。
 >
@@ -79,11 +79,11 @@
 下面每一张截图，都是一本真实长篇的拆解产物，由本 skill 的自动层直接跑出来，未做美化或二次加工：
 
 > **《强龙神医》**（番茄小说连载，作者小妖）｜3255 章 · 699 万字 · 单个 20.5 MB txt 
-> 拆解耗时：全书测绘约 7 分钟，其余模块并发约 20 分钟。**25/25 页都能打开**，没有死链；其中 1 页（300 字验货）是写明补法的占位页，等一份人工试稿再出数。
+> 拆解耗时：全书测绘约 7 分钟，其余模块并发约 20 分钟。**28/28 页都能打开**，没有死链、没有孤儿页；其中 27 页已生成，1 页（300 字验货）是写明补法的占位页，等一份人工试稿再出数。
 
 ![拆解项目总览：模块入口与占位状态](docs/preview/qlsn/overview.png)
 
-*总览页模块入口：25 个模块、22 张主卡 + 子报告直达链接，实体索引共 2126 个实体 / 850 个别名 / 37 个同名组。每张卡都是可点页面：「武功秘籍内容框架」用 30 部真实秘籍出档案页，「敌方与行为智商」「作者画像聚合」以带补卡指引的 0 卡页存在，「300 字验货样例」挂在「七参数规格卡」卡下并标注**（占位）**，点进去是补法说明页——占位页仍可点，所以点任何卡片都不会 404*
+*总览页模块入口：28 个模块、24 张主卡 + 子报告直达链接，实体索引共 2725 个实体 / 1371 个别名 / 50 个同名组。每张卡都是可点页面：「武功秘籍内容框架」用 30 部真实秘籍出档案页，「物价与交易」「打斗场景拆解」「读者体验·追读体检」是 v3.21–v3.22 新增、已并入总览的三张卡，「敌方与行为智商」「作者画像聚合」以带补卡指引的 0 卡页存在，「300 字验货样例」挂在「七参数规格卡」卡下并标注**（占位）**，点进去是补法说明页——占位页仍可点，所以点任何卡片都不会 404*
 
 ![武功秘籍档案卡：境界—杀伤力—代价三联表](docs/preview/qlsn/martial-manual.png)
 
@@ -133,6 +133,9 @@ python -X utf8 scripts/coverage_audit.py manual \
 | 方位交互地图 | 东南西北分布，点地点看所在地全部角色 | [world-compass](docs/preview/qlsn/world-compass.png) |
 | 种族·阶层·服化道 | 四维种族 22、组织阶梯 9、人生/服装阶段 5 段（吴北 3 + 唐紫怡 2，逐条原文取证）与一致性审计 | [identity](docs/preview/qlsn/identity.png) |
 | 装备与系统 | 30 件武器、28 件饰品、11 类货币/载体、角色阶段配置 | [systems](docs/preview/qlsn/systems.png) |
+| 物价与交易 | 20 种货币单位（元/仙币/两/灵币…）、78 条价格工价、5 条收入、300 条交易候选、6 条债务线索 | [economy](docs/preview/qlsn/economy.png) |
+| 打斗场景拆解 | 521 场打斗（遭遇战 272 / 一对一 98 / 短冲突一击制敌 68…）、148 场高置信、253 处反例、文笔节奏分位数基准 | [combat](docs/preview/qlsn/combat.png) |
+| 读者体验·追读体检 | 八项体检加权百分制、红黄灯、补偿债与三画像冷读；示例书的 20 章体检走势（当前为自动草稿，0/20 冷读） | [retention](docs/preview/qlsn/retention.png) |
 | 武学体系 | 武学 56（含 16 部秘籍卡并入）、门派/势力 24、秘籍载体 37、传承 117、关系 65 与剧情钩子 | [martial](docs/preview/qlsn/martial.png) |
 | 能力单元框架 v2 | 能力候选归类、路由与一张图一证据 | [capability-units](docs/preview/qlsn/capability-units.png) |
 | 武功秘籍档案卡 | 30 部原文功法、99 境界、64 招式、63 条风险，含来源/限制/代价/克制/门禁/版本钩子 | [martial-manual](docs/preview/qlsn/martial-manual.png) |
@@ -146,7 +149,7 @@ python -X utf8 scripts/coverage_audit.py manual \
 | 敌方与行为智商 | 8 个敌方候选已取证，单卡待写；行为智商/决策质量审计框架已就位（0 卡状态） | [enemies](docs/preview/qlsn/enemies.png) |
 | 敌方系统卡 | 阵营/战法/阶梯的系统卡页，含降智点、关系图与决策事件账本（0 卡状态） | [enemy-system](docs/preview/qlsn/enemy-system.png) |
 | 作者画像聚合 | 主观抽卡聚合页：抽样 0 章、有效卡 0 张时的占位形态与补卡指引 | [author-profile](docs/preview/qlsn/author-profile.png) |
-| 项目健康总览 | 24/25 已生成 + 1 占位待补、依赖顺序、孤儿页与失效链接 | [health](docs/preview/qlsn/health.png) |
+| 项目健康总览 | 27/28 已生成 + 1 占位待补、依赖顺序、孤儿页与失效链接（孤儿页 0 / 失效链接 0） | [health](docs/preview/qlsn/health.png) |
 | 写作工艺拆解 | 爽点六步活塞、金手指三层、仇恨供应链、关键词首现锚点 | [craft](docs/preview/qlsn/craft.png) |
 
 </details>

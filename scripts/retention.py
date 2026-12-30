@@ -46,6 +46,7 @@ import ledger as ledger_mod  # noqa: E402
 import style_spec  # noqa: E402
 
 BJ = timezone(timedelta(hours=8))
+VERSION = "1.1"
 DEFAULTS = cfg.load_asset("retention-defaults.json", {}) or {}
 ITEM_IDS = [it["id"] for it in DEFAULTS.get("items", []) if isinstance(it, dict) and it.get("id")]
 ITEM_BY_ID = {it["id"]: it for it in DEFAULTS.get("items", []) if isinstance(it, dict) and it.get("id")}
@@ -1320,6 +1321,170 @@ def cmd_evolve(args: argparse.Namespace) -> int:
 # CLI
 # ---------------------------------------------------------------------------
 
+def build_report(project: Path) -> Dict[str, Any]:
+    """把账本汇总成一页总览（只汇总，不改分数、不重算结论）。"""
+    project = Path(project).expanduser().resolve()
+    ledger = load_ledger(project)
+    chapters = ledger.get("chapters") or {}
+    keys = sorted((k for k in chapters if str(k).isdigit()), key=int)
+    rows: List[Dict[str, Any]] = []
+    for k in keys:
+        c = chapters[k]
+        rows.append({
+            "chapter": int(k), "title": c.get("title") or "", "index": c.get("index"),
+            "level": c.get("level") or "", "source": c.get("source") or "",
+            "assessor": c.get("assessor") or "", "hook_type": c.get("hook_type") or "",
+            "summary": c.get("summary") or "",
+            "flags": [{"code": f.get("code"), "severity": f.get("severity"), "note": f.get("note")}
+                      for f in (c.get("flags") or []) if isinstance(f, dict)],
+            "compensation_due": bool(c.get("compensation_due")),
+            "has_p0": bool(c.get("has_p0")),
+            "author_verdict": c.get("author_verdict") or "",
+            "actual": c.get("actual") or {},
+        })
+    idxs = [float(r["index"]) for r in rows if r.get("index") is not None]
+    levels: Dict[str, int] = {}
+    for r in rows:
+        levels[r["level"]] = levels.get(r["level"], 0) + 1
+    flag_codes: Counter = Counter()
+    for r in rows:
+        for f in r["flags"]:
+            flag_codes[f.get("code") or "NOTE"] += 1
+    assessed = sum(1 for r in rows if r.get("source") not in ("auto_draft", "", None))
+    summary = {
+        "chapters": len(rows),
+        "assessed": assessed,
+        "drafts": len(rows) - assessed,
+        "avg_index": round(sum(idxs) / len(idxs), 1) if idxs else None,
+        "min_index": min(idxs) if idxs else None,
+        "max_index": max(idxs) if idxs else None,
+        "levels": levels,
+        "compensation_due": sum(1 for r in rows if r["compensation_due"]),
+        "p0": sum(1 for r in rows if r["has_p0"]),
+        "flag_codes": dict(flag_codes.most_common()),
+        "with_real_data": sum(1 for r in rows if r.get("actual")),
+    }
+    return {
+        "schema": "novel-style-forge/retention-report@1", "version": VERSION,
+        "generated_at": now_bj(), "project": project.name,
+        "profile_version": (load_profile(project) or {}).get("version"),
+        "summary": summary, "chapters": rows,
+        "note": "分数口径：自动草稿（source=auto_draft）只作线索、不可当选稿结论；结论以填了 retention.assessment.json 的冷读评估为准。",
+    }
+
+
+def render_report_md(rep: Dict[str, Any]) -> str:
+    s = rep["summary"]
+    L = [f"# 读者体验 · 追读体检总览 · {rep['project']}", "",
+         f"> retention.py v{rep['version']} · {rep['generated_at']} · 权重档 v{rep.get('profile_version')}", "",
+         f"- 体检章数 {s['chapters']}：已冷读 {s['assessed']} ｜ 仅自动草稿 {s['drafts']}",
+         f"- 追读指数 均 {s['avg_index']}（{s['min_index']}–{s['max_index']}）｜ 等级分布 {s['levels']}",
+         f"- 补偿债 {s['compensation_due']} 章 ｜ P0 {s['p0']} 章 ｜ 有真实读者数据 {s['with_real_data']} 章", "",
+         "| 章 | 标题 | 指数 | 等级 | 来源 | 红黄灯 | 补偿债 |", "|---|---|---|---|---|---|---|"]
+    for r in rep["chapters"]:
+        fl = "；".join(f"{f.get('severity')} {f.get('code')}" for f in r["flags"]) or "—"
+        src = "自动草稿" if r["source"] == "auto_draft" else "已冷读"
+        L.append(f"| {r['chapter']} | {r['title']} | {r['index']} | {r['level']} | {src} | {fl} | {'是' if r['compensation_due'] else '—'} |")
+    L += ["", f"> {rep['note']}", ""]
+    return "\n".join(L)
+
+
+def render_report_html(rep: Dict[str, Any]) -> str:
+    s = rep["summary"]
+    cls = {"稳追": "ok", "可追": "ok", "危险": "warn", "重写": "bad"}
+    trend = []
+    for r in rep["chapters"]:
+        v = float(r.get("index") or 0)
+        width = max(2.0, min(100.0, v))
+        trend.append(
+            f"<div class='bar-row'><span class='bar-l'>第{r['chapter']}章</span>"
+            f"<span class='bar-t'><i class='fill {cls.get(r['level'], 'warn')}' style='width:{width}%'></i></span>"
+            f"<span class='bar-v'>{r['index']}</span></div>"
+        )
+    rows = []
+    for r in rep["chapters"]:
+        fl = "".join(f"<span class='tag {('p0' if f.get('severity') == 'P0' else '')}'>{f.get('severity')} {f.get('code')}</span>"
+                     for f in r["flags"]) or "<span class='muted'>—</span>"
+        src = "自动草稿" if r["source"] == "auto_draft" else "已冷读"
+        rows.append(
+            f"<tr><td>{r['chapter']}</td><td>{r['title']}</td>"
+            f"<td class='{cls.get(r['level'], 'warn')}'><b>{r['index']}</b></td><td>{r['level']}</td>"
+            f"<td>{src}</td><td>{r['hook_type'] or '—'}</td><td>{fl}</td>"
+            f"<td>{'是' if r['compensation_due'] else '—'}</td><td class='txt'>{r['summary']}</td></tr>"
+        )
+    body = f"""
+<header><h1>📖 读者体验 · 追读体检总览</h1>
+<p>{rep['project']} ｜ 生成 {rep['generated_at']} ｜ 权重档 v{rep.get('profile_version')}</p>
+<p>口径：评分是体温计，不是文学裁判；自动草稿只作线索，结论以冷读评估为准。</p></header>
+<div class="stats">
+<div class="stat"><b>{s['chapters']}</b><span>体检章数</span></div>
+<div class="stat"><b>{s['assessed']}/{s['chapters']}</b><span>已冷读</span></div>
+<div class="stat"><b>{s['avg_index']}</b><span>平均追读指数</span></div>
+<div class="stat"><b>{s['p0']}</b><span>P0 章</span></div>
+<div class="stat"><b>{s['compensation_due']}</b><span>补偿债章</span></div>
+<div class="stat"><b>{s['with_real_data']}</b><span>有真实数据</span></div>
+</div>
+<section><h2>📉 追读指数走势</h2>{''.join(trend)}
+<p class="muted">绿=稳追/可追（≥65）｜黄=危险（50–64）｜红=重写（&lt;50）。柱长按指数百分比，仅示意相对高低。</p></section>
+<section><h2>🧾 逐章体检</h2><div class="scroll"><table><thead><tr><th>章</th><th>标题</th><th>指数</th><th>等级</th><th>来源</th><th>钩子</th><th>红黄灯</th><th>补偿债</th><th>一句话诊断</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div></section>
+<section><h2>🛠️ 怎么把它变成结论</h2><ol>
+<li>每章先跑 <code>retention.py doctor &lt;项目&gt; &lt;章&gt;</code> 生成冷读提示词。</li>
+<li>按提示词填 <code>chapters/第N章-*/retention.assessment.json</code>（八项 0–5 + ≤30 字原文证据 + 三画像 + 最小改法）。</li>
+<li>跑 <code>retention.py score &lt;项目&gt; &lt;章&gt;</code>，本页重跑 <code>report</code> 即更新；来源从「自动草稿」变「已冷读」。</li>
+<li>有番茄后台数据时跑 <code>retention.py import</code>，≥8 章 + 真实数据才允许 <code>calibrate</code> 调权。</li>
+</ol>
+<p class="muted">{rep['note']}</p></section>
+"""
+    return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>读者体验 · 追读体检总览 · {rep['project']}</title><style>
+:root{{--ink:#1f2933;--muted:#6b7280;--line:#d9d2c3;--paper:#fbf8f1;--card:#fffdf8;--accent:#7c4a2d;--gold:#a87932;--ok:#1f7a4d;--warn:#b45309;--bad:#b91c1c}}
+body{{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}}
+.wrap{{max-width:1140px;margin:0 auto;padding:22px 16px 56px}}
+header{{background:linear-gradient(135deg,#241f19,#5b3a26 55%,#8a5a33);color:#fff8ea;border-radius:16px;padding:22px 24px}}
+header h1{{margin:0 0 8px;font-size:26px}}header p{{margin:4px 0;color:#f3e6d3;font-size:13px}}
+.stats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}}
+.stat{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}}
+.stat b{{display:block;font-size:22px;color:var(--accent)}}.stat span{{font-size:12px;color:var(--muted)}}
+section{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:14px 0}}
+h2{{font-size:18px;color:#4b2f1c;margin:6px 0 10px;border-left:5px solid var(--gold);padding-left:10px}}
+.bar-row{{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:12px}}
+.bar-l{{width:56px;color:var(--muted)}}.bar-t{{flex:1;background:#efe6d6;border-radius:999px;height:12px;overflow:hidden}}
+.fill{{display:block;height:12px;border-radius:999px}}.fill.ok{{background:#3f9d6b}}.fill.warn{{background:#d08a1e}}.fill.bad{{background:#c0392b}}
+.bar-v{{width:34px;text-align:right;color:#4b2f1c;font-weight:700}}
+.scroll{{overflow-x:auto}}table{{width:100%;border-collapse:collapse;font-size:12.5px}}
+th,td{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}}
+th{{background:#f5eddf;color:#5a4634}}td.ok{{color:var(--ok)}}td.warn{{color:var(--warn)}}td.bad{{color:var(--bad)}}
+td.txt{{font-size:12px;color:#4b3a2a}}.tag{{display:inline-block;padding:0 6px;border-radius:999px;background:#f1e6d3;color:#6d4528;font-size:11px;margin:0 2px 2px 0}}
+.tag.p0{{background:#fbe3e0;color:var(--bad)}}.muted{{color:var(--muted);font-size:12px}}
+ol,ul{{margin:6px 0;padding-left:20px}}code{{background:#f3eadb;padding:1px 5px;border-radius:5px;font-size:12px}}
+footer{{font-size:12px;color:var(--muted);margin-top:16px}}
+</style></head><body><div class="wrap">{body}
+<footer>novel-style-forge · retention v{VERSION} ｜ 自包含 HTML5，无外部依赖 ｜ <a href="../index.html">返回项目总入口</a></footer>
+</div></body></html>"""
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    project = Path(args.project_dir).expanduser().resolve()
+    rep = build_report(project)
+    out = Path(args.out).expanduser() if getattr(args, "out", "") else (project / "retention")
+    out.mkdir(parents=True, exist_ok=True)
+    stem = "retention-map"
+    write_json(out / f"{stem}.json", rep)
+    md_text = render_report_md(rep)
+    try:
+        import report_policy as _rp
+        md_text = _rp.inject_md(md_text, "retention")
+    except Exception:
+        pass
+    (out / f"{stem}.md").write_text(md_text, encoding="utf-8")
+    (out / f"{stem}.html").write_text(render_report_html(rep), encoding="utf-8")
+    s = rep["summary"]
+    print(f"追读体检总览：{s['chapters']} 章 ｜ 已冷读 {s['assessed']} ｜ 平均 {s['avg_index']} ｜ P0 {s['p0']} 章 ｜ 补偿债 {s['compensation_due']} 章")
+    print(f"输出：{out / stem}.{{json,md,html}}")
+    return 0
+
+
 def cmd_auto(args: argparse.Namespace) -> int:
     project = Path(args.project_dir).expanduser().resolve()
     sig = compute_auto(project, args.chapter)
@@ -1386,6 +1551,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("chapter", type=int)
     p.add_argument("--strict", action="store_true", help="有 P0 时返回 1")
     p.set_defaults(func=cmd_score)
+
+    p = sub.add_parser("report", help="汇总账本 → retention-map.{json,md,html} 总览页")
+    p.add_argument("project_dir")
+    p.add_argument("--out", default="", help="输出目录（默认 <项目>/retention；拆解项目可指向 <deep-dive>/retention）")
+    p.set_defaults(func=cmd_report)
 
     p = sub.add_parser("feedback", help="记录作者判定/误报")
     p.add_argument("project_dir")

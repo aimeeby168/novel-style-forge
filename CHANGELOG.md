@@ -8,6 +8,12 @@ Skill 内显示版本为 `v3.22.2`，仓库发布版本号为 `3.22.2`。
 ### Added
 - `scripts/preflight_check.py` 新增 `check_readme_version_highlights()`：校验 README 顶部「版本亮点」区必须按 SemVer 严格降序、最新版本与 `VERSION` 一致并置顶、同一版本不得重复；违规直接退出码 1。
 - `docs/GITHUB_STANDARD.md` 与 `docs/RELEASE_CHECKLIST.md` 补充发版规则：新版本条目一律插入 README 版本亮点区顶部，禁止追加到底部；Release 正文如列多版本也按降序排列。
+- `scripts/retention.py` 升 `v1.1`，新增 `report` 子命令与 `build_report()` / `render_report_md()` / `render_report_html()`：把逐章体检汇总为 `retention-map.{json,md,html}` 总览页（六格统计：体检章数/已冷读/平均指数/P0/补偿债/真实数据，全章追读指数走势条按 ≥65 绿、50–64 黄、<50 红分级，逐章表含来源、钩子、红黄灯、补偿债与一句话诊断，附「怎么把它变成结论」四步）；`--out` 可指定输出目录（默认项目根 `retention/`，接入 deep-dive 时用 `<deep-dive>/retention`）。
+- `assets/module-registry.json` 新增 `retention` 模块条目（id `retention`、名「读者体验·追读体检」、html `retention/retention-map.html`、deps `["book_map"]`、icon 📖、dashboard_card + health_tracked），注册表版本升 `1.3`。
+
+### Changed
+- `assets/module-registry.json` 中 `health` 模块 `priority` 由 26 调整为 27，让「读者体验」排在健康总览前一位。
+- `README.md` 效果预览新增「物价与交易」「打斗场景拆解」「读者体验·追读体检」三张真实截图与说明；总览页说明由 25 模块 / 2126 实体 / 850 别名更新为 28 模块 / 2725 实体 / 1371 别名 / 50 同名组，健康总览改为 27/28 已生成 + 1 占位。
 
 ### Changed
 - 重新整理 `README.md` 顶部「版本亮点」区：补齐 v3.14.0–v3.22.2 各版本说明，统一为完整三段版本号，按 SemVer 降序排列（v3.22.2 最新置顶），修复此前 v3.22.1 追加到底部、v3.12 置于顶部等乱序问题。
