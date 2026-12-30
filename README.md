@@ -2,31 +2,57 @@
 
 > 📌 **目前对仙侠类小说友好，其它类型后续增加。**
 
-> **novel-style-forge · v3.22.1**  
+> **novel-style-forge · v3.22.2**  
 > 一套面向中文网络小说的本地化 AI Agent Skill：把“拆文风、学写法、建档案、受控仿写”变成可复核、可回溯、可复用的工程化流水线。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-3.22.1-orange.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.22.2-orange.svg)](VERSION)
 [![No Dependencies](https://img.shields.io/badge/dependencies-stdlib--only-brightgreen.svg)](#环境要求)
 
 ---
 
-> **v3.12 敌方与能力单元**：新增公共发现层、敌方/对抗单元 v2、能力单元 v2（秘籍只是典籍功法子类），`enemies scan/prepare/aggregate/query/check` 与 `manual scan/build --from-scan/query/check` 全链路可跑；跨模块接入 entity_index / health_report / coach / report_policy / preflight。
+**版本亮点（按 SemVer 严格降序，最新版本置顶；发版时新条目插入顶部，禁止追加到底部）**
 
-> **v3.20 物价与记账 P0（写作侧经济层）**：新增 `economy_check.py`；`world/prices.json` 升到 schema v2，新增 `world/economy-journal.jsonl`（append-only 交易流水）与 `world/economy-balances.json`（派生余额/负债）；`chapter_commit` 提交前预检、patch 可带 `economy_transactions` 追加流水并重算余额（快照/回滚包含经济层三文件）；`forge_assist brief` 输出「1.6 物价与账本」、`qa` 输出「3.5 物价与记账」。规则：余额守恒、qty×unit_price=amount、待定价格阻断成交、与 `ledger.json` 变量对账。
->
-> **v3.21 物价与交易拆解 P1（拆解侧经济层）**：新增 `economy_atlas.py`（`deep_dive.py economy scan/query`），从对标小说自动抽取货币单位、价格/工价、收入、交易候选、债务赊账与购买力，输出 `economy/economy-map.json`、`economy-map.md`、`economy.html`、`economy-brief.md`、`economy/prices.json`、`economy/transactions.jsonl`；通用词表零专名，未知单位自识别写入本书 `taxonomy-local.json`，人工卡可覆盖；接入模块注册表、实体索引、健康总览、报告政策与仿写陪练写前约束包。
->
-> **v3.22 打斗场景描写拆解（Combat Atlas）**：新增 `combat_atlas.py` + `combat_report.py`（`deep_dive.py combat scan/query/promote`），自动识别打斗场景，拆解类型、节奏拍点、动作链、胜负代价、文笔节奏与反例（报菜名/流水账/空间缺失/无代价/无余波/对白转述）；通用词表 `assets/combat-taxonomy.json` 零专名，单书新动作词/拟声词自动写 `combat/combat-local.json`，跨 ≥3 本书复现才生成 `proposals.json`，人工 `--confirm` 才晋升 `assets/combat-learned.json`；人工卡可覆盖/强制/排除，反馈走 `evolve.py record --module combat`；接入模块注册表、实体索引（`combat_scene`）、健康总览、报告政策与 `write-brief` 7.6。
->
-> **v3.16 人情味拆解（自识别 + 自动进化）**：新增 `human_texture.py` / `human_texture_full.py`，L0 通用5手法/4场景/3反例/25格schema + L1题材包 + L2单书自动添加；新手法/新场景/新反例/新称谓/新时间词自动进 L2，反馈调权，跨书复现生成 L1/L0 提议（显式确认才晋升）；接入健康总览、总入口、报告政策与仿写陪练。
->
-> **v3.15 全局时间线与世界历史**：新增 `timeline` 模块（`timeline_atlas.py`）拆主线阶段、关键节点、演进关系与按故事时间排序的世界历史年表（单列首次揭示章与揭示顺序），接入健康总览、索引、报告政策与仿写陪练写前约束包；通用词表在 `assets/timeline-taxonomy.json`，单书覆盖与反馈走 `book-lexicon.json` + `learn record --module timeline`。
->
-> **v3.14 去硬编码 · 自动识别 · 可进化**：P0 把书专属白名单/词表移出通用脚本（统一沉淀为 `assets/*-taxonomy.json`，单书词放项目 `_forge/book-lexicon.json`）；新增统一章节解析 `text_structure.py`（中文数字/回/节/卷/篇/Chapter N）与模块注册表 `module-registry.json`；P1 新增 `config_loader.py`、`book_profile.py`（`deep_dive.py profile`）与日期化平台快照；P2 新增反馈闭环 `evolve.py`（`deep_dive.py learn`：record/stats/rank/propose/promote/rollback/eval）与 `tests/gold/` 金标回归。
+> **v3.22.2 README 版本亮点降序规范**：新增 `preflight_check.py` 自动校验 README 顶部版本亮点区：按 SemVer 严格降序、最新版本与 `VERSION` 一致、同一版本不得重复；同步更新 `docs/GITHUB_STANDARD.md` 与 `docs/RELEASE_CHECKLIST.md` 的发版规则。
 >
 > **v3.22.1 短冲突与专业语境**：`combat-taxonomy` 升至 v1.1，加入 `combat_context_cues` / `non_action_cues` 与 `subdue` 短冲突/一击制敌类型，新增银针/金针/手术刀等通用兵器、脸/手臂等身体落点、室内空间与结果词；医疗/针灸语境须无冲突线索才排除，解决医题材“针灸治疗误报、银针制敌/巴掌漏报”的问题。
+>
+> **v3.22.0 打斗场景描写拆解（Combat Atlas）**：新增 `combat_atlas.py` + `combat_report.py`（`deep_dive.py combat scan/query/promote`），自动识别打斗场景，拆解类型、节奏拍点、动作链、胜负代价、文笔节奏与反例（报菜名/流水账/空间缺失/无代价/无余波/对白转述）；通用词表 `assets/combat-taxonomy.json` 零专名，单书新动作词/拟声词自动写 `combat/combat-local.json`，跨 ≥3 本书复现才生成 `proposals.json`，人工 `--confirm` 才晋升 `assets/combat-learned.json`；人工卡可覆盖/强制/排除，反馈走 `evolve.py record --module combat`；接入模块注册表、实体索引（`combat_scene`）、健康总览、报告政策与 `write-brief` 7.6。
+>
+> **v3.21.0 物价与交易拆解 P1（拆解侧经济层）**：新增 `economy_atlas.py`（`deep_dive.py economy scan/query`），从对标小说自动抽取货币单位、价格/工价、收入、交易候选、债务赊账与购买力，输出 `economy/economy-map.json`、`economy-map.md`、`economy.html`、`economy-brief.md`、`economy/prices.json`、`economy/transactions.jsonl`；通用词表零专名，未知单位自识别写入本书 `taxonomy-local.json`，人工卡可覆盖；接入模块注册表、实体索引、健康总览、报告政策与仿写陪练写前约束包。
+>
+> **v3.20.4 零值校验修复**：修复 `number_audit.py` 的 `to_num()` 把数值 0 当空值导致 `expect: 0` 无法计算的问题，改为仅 `None` 视为空；`100 - 20 - 80 = 0` 已作为回归用例通过。
+>
+> **v3.20.3 读者体验台账拆分**：根部 `读者体验台账.md` 只保留总览表（追读指数/等级/三画像续读分与弃读点/作者判定/补偿债/分章链接）；每章独立 `chapters/第N章-*/读者体验.md`（一句话诊断、八项体检原文证据、三画像冷读、修改动作、作者判定、补偿债）；`retention.py score` 一次刷新总览与各章读者体验。
+>
+> **v3.20.2 读者体验总览**：`retention.py score` 自动刷新项目根目录 `读者体验台账.md`；与机器账本 `world/retention-ledger.json` 分工，前者供作者一眼看走势，后者供脚本与 `brief`/`evolve` 读取。
+>
+> **v3.20.1 章后数字/时间核对**：新增 `number_audit.py`，支持 `world/numeric-facts.json` 的算式、禁用写法、正确写法守卫与 60 干支年差校验，产出 `number-audit.md` 与五问核对清单；接入 `forge_assist qa/brief`（口径卡）；修复 `economy_check.py balances` 把派生负债重复计入的问题。
+>
+> **v3.20.0 物价与记账 P0（写作侧经济层）**：新增 `economy_check.py`；`world/prices.json` 升到 schema v2，新增 `world/economy-journal.jsonl`（append-only 交易流水）与 `world/economy-balances.json`（派生余额/负债）；`chapter_commit` 提交前预检、patch 可带 `economy_transactions` 追加流水并重算余额（快照/回滚包含经济层三文件）；`forge_assist brief` 输出「1.6 物价与账本」、`qa` 输出「3.5 物价与记账」。规则：余额守恒、qty×unit_price=amount、待定价格阻断成交、与 `ledger.json` 变量对账。
+>
+> **v3.19.1 爽点密度预警**：新增 `LOW_PAYOFF_STREAK`（连续两章 `payoff ≤ 2` 触发，提示下一章补明确小兑现/打脸/资源落袋）；`retention-defaults.json` 增加对应阈值与 `R-PAYOFF-DENSITY` 进化规则，并在跨书统计中识别该信号。
+>
+> **v3.19.0 追读体检与自我进化**：新增 `retention.py`（`auto/doctor/score/feedback/import/calibrate/evolve`），八项体检加权百分制、红黄灯、补偿债、三画像冷读、番茄后台数据导入与 Spearman 校准、跨书规则 ≥3 本确认晋升；接入 `forge_assist brief/qa/drift` 与 `chapter_commit`。
+>
+> **v3.18.0 写作助手（forge_assist）**：新增 `brief`（写前包一键组装）、`qa`（章后一键 QA 与改哪几处）、`drift`（文风漂移看板）、`prefill`（六项一致性半自动预填）、`branch`（下一章三选一推演）、`inject`（跨书晋升规则注入）；`ledger.py extract` 从正文抽日期/时间/数字草稿。
+>
+> **v3.17.1 账本自动接入**：`style_forge.py init` 建项目时自动生成空账本 `world/ledger.json`；`new-chapter` 生成 brief 时自动把 `ledger.render_brief()` 的【写前状态条】贴到标题下（已有则不重复贴）。
+>
+> **v3.17.0 长篇账本（ledger）**：新增 `scripts/ledger.py`，管理变量加减守恒、倒计时、限额、持有人，支持写前状态条与正文数字对账（含中文数字）；接入 `chapter_commit` 快照/回滚与 `style_forge.py check-state`。
+>
+> **v3.16.1 全量交付铁律与更新检查**：新增 `coverage_audit.py` 覆盖率硬门禁（未逐条定性返回 1）、`spec verify --placeholder` 占位说明页、`check_update.py` 版本检查（只读公开 Release，不上传本地文本）、`pyproject.toml`；补充服装阶段自动层与门派/武学归属修复；CI 矩阵调整为 Python 3.11/3.13。
+>
+> **v3.16.0 人情味拆解（自识别 + 自动进化）**：新增 `human_texture.py` / `human_texture_full.py`，L0 通用5手法/4场景/3反例/25格schema + L1题材包 + L2单书自动添加；新手法/新场景/新反例/新称谓/新时间词自动进 L2，反馈调权，跨书复现生成 L1/L0 提议（显式确认才晋升）；接入健康总览、总入口、报告政策与仿写陪练。
+>
+> **v3.15.1 能力单元单书进化**：能力单元扫描自动读取 `book-profile.json` 题材、`book-lexicon.json` 黑白名单与 `feedback.jsonl` 的 reject/accept/rename，重跑即生效；澄清能力单元与武功秘籍内容框架的区别，总览页占位说明更明确。
+>
+> **v3.15.0 全局时间线与世界历史**：新增 `timeline` 模块（`timeline_atlas.py`）拆主线阶段、关键节点、演进关系与按故事时间排序的世界历史年表（单列首次揭示章与揭示顺序），接入健康总览、索引、报告政策与仿写陪练写前约束包；通用词表在 `assets/timeline-taxonomy.json`，单书覆盖与反馈走 `book-lexicon.json` + `learn record --module timeline`。
+>
+> **v3.14.0 去硬编码 · 自动识别 · 可进化**：P0 把书专属白名单/词表移出通用脚本（统一沉淀为 `assets/*-taxonomy.json`，单书词放项目 `_forge/book-lexicon.json`）；新增统一章节解析 `text_structure.py`（中文数字/回/节/卷/篇/Chapter N）与模块注册表 `module-registry.json`；P1 新增 `config_loader.py`、`book_profile.py`（`deep_dive.py profile`）与日期化平台快照；P2 新增反馈闭环 `evolve.py`（`deep_dive.py learn`：record/stats/rank/propose/promote/rollback/eval）与 `tests/gold/` 金标回归。
+>
+> **v3.12.0 敌方与能力单元**：新增公共发现层、敌方/对抗单元 v2、能力单元 v2（秘籍只是典籍功法子类），`enemies scan/prepare/aggregate/query/check` 与 `manual scan/build --from-scan/query/check` 全链路可跑；跨模块接入 entity_index / health_report / coach / report_policy / preflight。
 
 ## 目录
 

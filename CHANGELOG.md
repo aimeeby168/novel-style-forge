@@ -1,7 +1,20 @@
 # Changelog
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格与语义化版本（SemVer）。
-Skill 内显示版本为 `v3.22.1`，仓库发布版本号为 `3.22.1`。
+Skill 内显示版本为 `v3.22.2`，仓库发布版本号为 `3.22.2`。
+
+## [3.22.2] - 2026-12-30
+
+### Added
+- `scripts/preflight_check.py` 新增 `check_readme_version_highlights()`：校验 README 顶部「版本亮点」区必须按 SemVer 严格降序、最新版本与 `VERSION` 一致并置顶、同一版本不得重复；违规直接退出码 1。
+- `docs/GITHUB_STANDARD.md` 与 `docs/RELEASE_CHECKLIST.md` 补充发版规则：新版本条目一律插入 README 版本亮点区顶部，禁止追加到底部；Release 正文如列多版本也按降序排列。
+
+### Changed
+- 重新整理 `README.md` 顶部「版本亮点」区：补齐 v3.14.0–v3.22.2 各版本说明，统一为完整三段版本号，按 SemVer 降序排列（v3.22.2 最新置顶），修复此前 v3.22.1 追加到底部、v3.12 置于顶部等乱序问题。
+- `VERSION`、`SKILL.md`、`README.md`、`docs/DIRECTORY_STRUCTURE.md` 同步到 `3.22.2` / `v3.22.2`。
+
+### Fixed
+- 修复 README 版本亮点随更新追加而失去顺序、旧版本（v3.12）长期占据顶部的问题；后续发版由 `preflight_check.py` 自动拦截乱序。
 
 ## [3.22.1] - 2026-12-30
 

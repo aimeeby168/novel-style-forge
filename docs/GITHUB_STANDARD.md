@@ -1,7 +1,7 @@
 # GitHub 仓库规范
 
 > 适用仓库：`novel-style-forge`（《短中长篇小说文风深度拆解》）  
-> 当前版本：`3.15.0`（Skill 内显示 `v3.15`）  
+> 当前版本：`3.22.2`（Skill 内显示 `v3.22.2`）  
 > 默认分支：`main` ｜ 许可证：MIT ｜ 运行依赖：仅 Python 标准库
 
 本文是仓库的统一协作规范，覆盖仓库信息、分支、提交、Issue、PR、版本发布、CI、安全与版权。所有维护者和贡献者按此执行；与旧文档冲突时以本文为准。
@@ -123,7 +123,7 @@ docs(github): 统一仓库协作与发布规范
 
 1. `VERSION`：写 `X.Y.Z`（不带 `v`）。
 2. `SKILL.md`：标题与 frontmatter/描述为 `vX.Y`（与 `VERSION` 对应）。
-3. `README.md`：顶部版本徽章、版本说明、底部当前版本。
+3. `README.md`：顶部版本徽章、版本说明、底部当前版本；**顶部「版本亮点」区必须按 SemVer 严格降序排列，最新版本置顶**（如 `v3.22.2` → `v3.22.1` → `v3.22.0` → …），新版本一律**插入顶部**，禁止追加到底部或按更新时间乱序；每个版本只保留一条，版本号统一写完整三段 `vX.Y.Z`（历史 `vX.Y` 视同 `vX.Y.0`）；由 `preflight_check.py` 强制校验，不通过不得发版。
 4. `CHANGELOG.md`：顶部新增 `## [X.Y.Z] - YYYY-MM-DD`，按 Added / Changed / Fixed / Docs 分类。
 5. `docs/DIRECTORY_STRUCTURE.md`：新增/改名文件与目录树同步。
 6. `docs/RELEASE_CHECKLIST.md`：逐项打勾；`preflight_check.py` 退出码 0。
@@ -132,7 +132,7 @@ Git 标签与 Release：
 
 - 标签统一 `vX.Y.Z`（如 `v3.15.0`），使用附注标签 `git tag -a vX.Y.Z -m "..."`，推送到远端后不改写。
 - 预发布用 `vX.Y.Z-rc.1`，GitHub Release 勾选 Pre-release。
-- GitHub Release 标题：`vX.Y.Z — <一句话主题>`；正文直接取 `CHANGELOG.md` 对应版本段落，并附升级/回滚说明。
+- GitHub Release 标题：`vX.Y.Z — <一句话主题>`；正文直接取 `CHANGELOG.md` 对应版本段落，并附升级/回滚说明；如列多个版本，同样按版本号降序（最新在前）。
 - 不把未通过 CI 的提交打成正式 Release；发布后复核 Release 附件与源码包可下载。
 
 发布命令示例：
