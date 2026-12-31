@@ -1,162 +1,1018 @@
 {
-  "schema_version": "1.0",
-  "note": "题材画像只提供默认起手式，最终以对标文本和人工底色为准；冲突时人工优先。",
+  "schema_version": "2.0",
+  "note": "题材档案 v2：新增 module_policy（required/optional/not_applicable）、style_weights（style_gap 五层权重）、style_axes（叙述者五风格轴目标倾向）与 extra_aliases（路由线索词，不含专名）。",
   "genres": [
     {
       "id": "xuanhuan",
       "name": "玄幻仙侠",
-      "aliases": ["玄幻", "仙侠", "修真", "修仙"],
+      "aliases": [
+        "玄幻",
+        "仙侠",
+        "修真",
+        "修仙"
+      ],
       "pace": "前 300 字给异常/目标，3–5 章一个小回报，大境界/大秘密按卷推进",
       "opening": "先给主角处境与金手指/异常，不做大段世界观说明",
       "dialogue": "可以半文半白，但必须短、有立场；避免人人说偈语",
       "payoff": "升级、打脸、机缘、破境、护短、因果回收",
       "chapter_end": "新麻烦、新机缘、身份/实力反转、强敌将至",
-      "deai_focus": ["境界说明堆砌", "古风辞藻滥用", "打斗像报菜名", "顿悟式升华"],
-      "forbidden": ["无代价越级", "反派降智送经验", "每章都突破"],
-      "sentence_hint": "短句推进动作，长句只用于压迫感或异象；对白占比中等"
+      "deai_focus": [
+        "境界说明堆砌",
+        "古风辞藻滥用",
+        "打斗像报菜名",
+        "顿悟式升华"
+      ],
+      "forbidden": [
+        "无代价越级",
+        "反派降智送经验",
+        "每章都突破"
+      ],
+      "sentence_hint": "短句推进动作，长句只用于压迫感或异象；对白占比中等",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "systems",
+          "capability_units"
+        ],
+        "optional": [
+          "economy",
+          "martial",
+          "arts",
+          "arts_taxonomy",
+          "identity",
+          "meridians",
+          "craft",
+          "combat",
+          "enemies"
+        ],
+        "not_applicable": []
+      },
+      "style_weights": {
+        "language": 1.05,
+        "narrative": 0.95,
+        "rhythm": 1.1,
+        "character_world": 1.2,
+        "commercial": 1.05
+      },
+      "style_axes": {
+        "register": "半文半白·仙侠叙述腔",
+        "narrative_complexity": "中·多势力/境界线",
+        "humor": "低-中·偶尔吐槽",
+        "lyric_density": "中-高·意境描写",
+        "reliability": "可靠限知为主"
+      },
+      "pack": "genre-packs/xuanhuan.json",
+      "extra_aliases": [
+        "修仙文",
+        "凡人流",
+        "仙侠文",
+        "宗门",
+        "练气",
+        "筑基",
+        "金丹",
+        "元婴",
+        "灵气",
+        "法宝",
+        "丹药",
+        "渡劫",
+        "飞升",
+        "灵石",
+        "功法"
+      ]
     },
     {
       "id": "urban_realism",
       "name": "都市现实",
-      "aliases": ["都市", "现实", "职场", "生活"],
+      "aliases": [
+        "都市",
+        "现实",
+        "职场",
+        "生活"
+      ],
       "pace": "日常细节切入，冲突从利益/关系/选择里长出来，少用巧合",
       "opening": "一个具体生活场景 + 一个不对劲的细节",
       "dialogue": "口语、有停顿、有试探；允许答非所问",
       "payoff": "选择、代价、关系变化、现实问题被解决或恶化",
       "chapter_end": "决定、坏消息、关系裂缝、未说出口的话",
-      "deai_focus": ["霸总式台词", "金句式总结", "人均情绪说明书", "咖啡馆式空场景"],
-      "forbidden": ["靠巧合解决现实问题", "穷人生活像样板间", "说教"],
-      "sentence_hint": "句长自然，段落偏短；对白和动作交替"
+      "deai_focus": [
+        "霸总式台词",
+        "金句式总结",
+        "人均情绪说明书",
+        "咖啡馆式空场景"
+      ],
+      "forbidden": [
+        "靠巧合解决现实问题",
+        "穷人生活像样板间",
+        "说教"
+      ],
+      "sentence_hint": "句长自然，段落偏短；对白和动作交替",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "economy"
+        ],
+        "optional": [
+          "systems",
+          "capability_units",
+          "martial",
+          "arts",
+          "arts_taxonomy",
+          "identity",
+          "craft",
+          "combat",
+          "enemies"
+        ],
+        "not_applicable": [
+          "meridians"
+        ]
+      },
+      "style_weights": {
+        "language": 1.05,
+        "narrative": 1.0,
+        "rhythm": 1.0,
+        "character_world": 1.1,
+        "commercial": 1.1
+      },
+      "style_axes": {
+        "register": "现代口语·都市白描",
+        "narrative_complexity": "低-中·单线为主",
+        "humor": "中·生活化调侃",
+        "lyric_density": "低",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/urban_realism.json",
+      "extra_aliases": [
+        "都市文",
+        "现实题材",
+        "职场文",
+        "商战",
+        "娱乐圈",
+        "神医",
+        "神豪都市"
+      ]
     },
     {
       "id": "warlord",
       "name": "战神赘婿",
-      "aliases": ["战神", "赘婿", "打脸", "神豪", "逆袭"],
+      "aliases": [
+        "战神",
+        "赘婿",
+        "打脸",
+        "神豪",
+        "逆袭"
+      ],
       "pace": "开头快速立委屈/身份反差，1–3 章一次打脸或身份揭开，章末留新压制",
       "opening": "当众受辱/被退婚/被看不起，3 段内给反击筹码",
       "dialogue": "短、狠、有落锤句；反派台词要具体，不要只会嘲讽",
       "payoff": "身份揭露、护妻、打脸、旧敌求饶、资源碾压",
       "chapter_end": "更强对手、更大身份、误会升级、旧账上门",
-      "deai_focus": ["全员震惊脸", "围观群众解说", "身份揭晓后集体倒吸凉气", "无脑嘲讽"],
-      "forbidden": ["反派排队送死", "每次打脸都靠旁白解释", "主角毫无代价"],
-      "sentence_hint": "短句为主，节拍快；对白占比高，避免长段背景说明"
+      "deai_focus": [
+        "全员震惊脸",
+        "围观群众解说",
+        "身份揭晓后集体倒吸凉气",
+        "无脑嘲讽"
+      ],
+      "forbidden": [
+        "反派排队送死",
+        "每次打脸都靠旁白解释",
+        "主角毫无代价"
+      ],
+      "sentence_hint": "短句为主，节拍快；对白占比高，避免长段背景说明",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "economy",
+          "martial",
+          "combat",
+          "enemies",
+          "identity"
+        ],
+        "optional": [
+          "systems",
+          "capability_units",
+          "arts",
+          "arts_taxonomy",
+          "craft"
+        ],
+        "not_applicable": [
+          "meridians"
+        ]
+      },
+      "style_weights": {
+        "language": 0.95,
+        "narrative": 0.95,
+        "rhythm": 1.2,
+        "character_world": 1.0,
+        "commercial": 1.25
+      },
+      "style_axes": {
+        "register": "直白口语·强情绪",
+        "narrative_complexity": "低·单线打脸",
+        "humor": "低",
+        "lyric_density": "低",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/warlord.json",
+      "extra_aliases": [
+        "龙王",
+        "兵王",
+        "赘婿逆袭",
+        "打脸爽文",
+        "神豪",
+        "总裁"
+      ]
     },
     {
       "id": "mystery",
       "name": "悬疑推理",
-      "aliases": ["悬疑", "推理", "刑侦", "探案"],
+      "aliases": [
+        "悬疑",
+        "推理",
+        "刑侦",
+        "探案"
+      ],
       "pace": "每场给一条新线索或新疑点；每 2–3 章一次认知反转",
       "opening": "异常结果/尸体/失踪/自相矛盾的证词，先抛问题",
       "dialogue": "问答之间留缝，证人会回避、撒谎、记错",
       "payoff": "线索闭环、嫌疑人排除、旧案关联、认知反转",
       "chapter_end": "新证据、证词矛盾、凶手视角的一句话、迫近的危险",
-      "deai_focus": ["侦探全知总结", "线索像说明书", "凶手自白式解释", "氛围词堆砌"],
-      "forbidden": ["靠巧合破案", "隐藏关键线索不告诉读者", "刑侦流程儿戏"],
-      "sentence_hint": "句长适中，细节描写服务于线索；对白偏多但不要解释过头"
+      "deai_focus": [
+        "侦探全知总结",
+        "线索像说明书",
+        "凶手自白式解释",
+        "氛围词堆砌"
+      ],
+      "forbidden": [
+        "靠巧合破案",
+        "隐藏关键线索不告诉读者",
+        "刑侦流程儿戏"
+      ],
+      "sentence_hint": "句长适中，细节描写服务于线索；对白偏多但不要解释过头",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "systems",
+          "enemies"
+        ],
+        "optional": [
+          "economy",
+          "martial",
+          "identity",
+          "craft",
+          "combat"
+        ],
+        "not_applicable": [
+          "meridians",
+          "arts",
+          "arts_taxonomy"
+        ]
+      },
+      "style_weights": {
+        "language": 0.95,
+        "narrative": 1.35,
+        "rhythm": 1.2,
+        "character_world": 1.0,
+        "commercial": 0.95
+      },
+      "style_axes": {
+        "register": "冷峻书面·信息克制",
+        "narrative_complexity": "高·多线伏笔/线索",
+        "humor": "低",
+        "lyric_density": "低",
+        "reliability": "可靠限知/不可靠叙述者皆可"
+      },
+      "pack": "genre-packs/mystery.json",
+      "extra_aliases": [
+        "悬疑",
+        "推理",
+        "刑侦",
+        "探案",
+        "凶手",
+        "案件",
+        "线索",
+        "嫌疑",
+        "尸检",
+        "不在场证明"
+      ]
     },
     {
       "id": "rule_horror",
       "name": "规则怪谈",
-      "aliases": ["规则怪谈", "规则", "怪谈", "克苏鲁"],
+      "aliases": [
+        "规则怪谈",
+        "规则",
+        "怪谈",
+        "克苏鲁"
+      ],
       "pace": "规则逐条出现，违反规则立即产生后果；每章至少一次规则误读或升级",
       "opening": "一张规则纸/一条禁止事项/一个已经发生的违规",
       "dialogue": "角色会质疑规则、试探规则、互相隐瞒；少解释，多做",
       "payoff": "规则漏洞、身份反转、违规代价、规则背后的目的",
       "chapter_end": "新规则、规则变更、某人已经违规、无法判断真假",
-      "deai_focus": ["规则说明像客服文档", "恐惧全靠“毛骨悚然”", "主角无脑作死", "无意义血腥"],
-      "forbidden": ["规则随意增加/作废", "没有代价", "用梦/幻觉收尾"],
-      "sentence_hint": "短句制造压迫；规则条文独立成段；对白简洁"
+      "deai_focus": [
+        "规则说明像客服文档",
+        "恐惧全靠“毛骨悚然”",
+        "主角无脑作死",
+        "无意义血腥"
+      ],
+      "forbidden": [
+        "规则随意增加/作废",
+        "没有代价",
+        "用梦/幻觉收尾"
+      ],
+      "sentence_hint": "短句制造压迫；规则条文独立成段；对白简洁",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "systems",
+          "enemies"
+        ],
+        "optional": [
+          "martial",
+          "identity",
+          "combat",
+          "craft"
+        ],
+        "not_applicable": [
+          "meridians",
+          "arts",
+          "arts_taxonomy",
+          "economy"
+        ]
+      },
+      "style_weights": {
+        "language": 1.0,
+        "narrative": 1.2,
+        "rhythm": 1.35,
+        "character_world": 0.9,
+        "commercial": 1.0
+      },
+      "style_axes": {
+        "register": "冷静白描·压迫感",
+        "narrative_complexity": "中·规则拼图",
+        "humor": "极低",
+        "lyric_density": "低",
+        "reliability": "受限视角·信息差"
+      },
+      "pack": "genre-packs/rule_horror.json",
+      "extra_aliases": [
+        "规则怪谈",
+        "怪谈",
+        "克苏鲁",
+        "收容",
+        "规则类",
+        "生存规则",
+        "诡异",
+        "禁忌",
+        "爸妈",
+        "纸条"
+      ]
     },
     {
       "id": "scifi_apocalypse",
       "name": "科幻末世",
-      "aliases": ["科幻", "末世", "废土", "赛博", "星际"],
+      "aliases": [
+        "科幻",
+        "末世",
+        "废土",
+        "赛博",
+        "星际"
+      ],
       "pace": "先给世界运行规则和生存压力，再给技术/异常；每章推进资源或认知",
       "opening": "一个反常的日常细节或生存倒计时",
       "dialogue": "术语要少而准，角色按职业/阶层说话",
       "payoff": "资源获取、技术破解、规则揭秘、群体选择",
       "chapter_end": "系统异常、资源告急、新区域、身份/世界真相",
-      "deai_focus": ["设定说明书", "伪科学名词堆砌", "全员工具人", "宏大空镜"],
-      "forbidden": ["设定前后矛盾", "技术万能", "无代价升级"],
-      "sentence_hint": "叙述偏冷、精确；关键动作短句；对白中等"
+      "deai_focus": [
+        "设定说明书",
+        "伪科学名词堆砌",
+        "全员工具人",
+        "宏大空镜"
+      ],
+      "forbidden": [
+        "设定前后矛盾",
+        "技术万能",
+        "无代价升级"
+      ],
+      "sentence_hint": "叙述偏冷、精确；关键动作短句；对白中等",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "systems",
+          "economy"
+        ],
+        "optional": [
+          "martial",
+          "capability_units",
+          "identity",
+          "craft",
+          "combat",
+          "enemies",
+          "arts"
+        ],
+        "not_applicable": [
+          "meridians"
+        ]
+      },
+      "style_weights": {
+        "language": 1.0,
+        "narrative": 1.05,
+        "rhythm": 1.1,
+        "character_world": 1.1,
+        "commercial": 1.0
+      },
+      "style_axes": {
+        "register": "冷硬书面·设定名词",
+        "narrative_complexity": "中-高·世界观展开",
+        "humor": "低",
+        "lyric_density": "低-中",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/scifi_apocalypse.json",
+      "extra_aliases": [
+        "科幻",
+        "末世",
+        "废土",
+        "赛博",
+        "星际",
+        "丧尸",
+        "晶核",
+        "基地",
+        "变异",
+        "基因",
+        "飞船"
+      ]
     },
     {
       "id": "history_spy",
       "name": "历史谍战",
-      "aliases": ["历史", "谍战", "权谋", "朝堂", "民国谍战"],
+      "aliases": [
+        "历史",
+        "谍战",
+        "权谋",
+        "朝堂",
+        "民国谍战"
+      ],
       "pace": "以局势/身份/信息差推进，每场都在试探与交换；少写无意义打斗",
       "opening": "一个不合时宜的人/物/消息，牵出局势",
       "dialogue": "话里有话、称谓准确、立场藏在客套里",
       "payoff": "情报到手、身份洗白/暴露、联盟变化、棋局翻转",
       "chapter_end": "新密电、身份疑云、被盯上、上级/盟友异动",
-      "deai_focus": ["现代网络梗", "称谓错乱", "全员解说局势", "古风台词腔"],
-      "forbidden": ["历史常识硬伤", "间谍行为像儿戏", "靠巧合传情报"],
-      "sentence_hint": "句长中等偏长，叙述克制；对白占比中等"
+      "deai_focus": [
+        "现代网络梗",
+        "称谓错乱",
+        "全员解说局势",
+        "古风台词腔"
+      ],
+      "forbidden": [
+        "历史常识硬伤",
+        "间谍行为像儿戏",
+        "靠巧合传情报"
+      ],
+      "sentence_hint": "句长中等偏长，叙述克制；对白占比中等",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "systems",
+          "identity"
+        ],
+        "optional": [
+          "economy",
+          "martial",
+          "craft",
+          "combat",
+          "enemies"
+        ],
+        "not_applicable": [
+          "meridians"
+        ]
+      },
+      "style_weights": {
+        "language": 1.05,
+        "narrative": 1.2,
+        "rhythm": 1.0,
+        "character_world": 1.15,
+        "commercial": 0.95
+      },
+      "style_axes": {
+        "register": "半文半白·史传腔",
+        "narrative_complexity": "高·多方势力",
+        "humor": "低",
+        "lyric_density": "中",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/history_spy.json",
+      "extra_aliases": [
+        "历史",
+        "争霸",
+        "权谋",
+        "朝堂",
+        "节度使",
+        "藩镇",
+        "谍战",
+        "军阀",
+        "皇帝",
+        "奏折",
+        "刺史",
+        "军营"
+      ]
     },
     {
       "id": "ancient_romance",
       "name": "古言宅斗",
-      "aliases": ["古言", "宅斗", "宫斗", "古风世情"],
+      "aliases": [
+        "古言",
+        "宅斗",
+        "宫斗",
+        "古风世情"
+      ],
       "pace": "内宅/宫宴/婚事前后的利益博弈，1–2 章一个小回合",
       "opening": "婚约、退婚、回门、赏赐、流言等具体事件",
       "dialogue": "客气话里带刀，称呼与礼数要准；少现代口语",
       "payoff": "打脸、夺权、婚约变化、旧案线索、站队",
       "chapter_end": "新流言、长辈发难、婚约生变、秘密被撞破",
-      "deai_focus": ["现代网络词", "全员恶女/全员恋爱脑", "嫡庶尊卑说教", "服饰描写堆砌"],
-      "forbidden": ["宅斗靠下毒/推水单一手段", "男主无理由偏爱", "称谓混乱"],
-      "sentence_hint": "句长中等，叙述带礼数；对白偏多，潜台词密度高"
+      "deai_focus": [
+        "现代网络词",
+        "全员恶女/全员恋爱脑",
+        "嫡庶尊卑说教",
+        "服饰描写堆砌"
+      ],
+      "forbidden": [
+        "宅斗靠下毒/推水单一手段",
+        "男主无理由偏爱",
+        "称谓混乱"
+      ],
+      "sentence_hint": "句长中等，叙述带礼数；对白偏多，潜台词密度高",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "systems",
+          "identity"
+        ],
+        "optional": [
+          "economy",
+          "craft",
+          "arts",
+          "enemies"
+        ],
+        "not_applicable": [
+          "meridians",
+          "martial",
+          "combat",
+          "arts_taxonomy"
+        ]
+      },
+      "style_weights": {
+        "language": 1.1,
+        "narrative": 0.95,
+        "rhythm": 1.0,
+        "character_world": 1.25,
+        "commercial": 1.0
+      },
+      "style_axes": {
+        "register": "古风书面·闺闱对白",
+        "narrative_complexity": "中·宅门群像",
+        "humor": "低",
+        "lyric_density": "中-高",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/ancient_romance.json",
+      "extra_aliases": [
+        "古言",
+        "宅斗",
+        "宫斗",
+        "古风",
+        "侯府",
+        "嫡女",
+        "庶女",
+        "王妃",
+        "世子",
+        "府中"
+      ]
     },
     {
       "id": "modern_romance",
       "name": "现言甜宠",
-      "aliases": ["现言", "甜宠", "言情", "合约恋爱"],
+      "aliases": [
+        "现言",
+        "甜宠",
+        "言情",
+        "合约恋爱"
+      ],
       "pace": "关系推进 + 小误会/小危机，2–3 章一次关系升温",
       "opening": "相遇/重逢/同居/契约等关系事件，直接给互动",
       "dialogue": "口语、有来有回、有暧昧试探；避免工业糖精",
       "payoff": "偏爱、吃醋、解围、告白、关系确认",
       "chapter_end": "误会、第三者、关系越界、秘密将破",
-      "deai_focus": ["霸总油台词", "全员恋爱脑", "工业糖精", "情绪全靠旁白"],
-      "forbidden": ["强迫式示爱", "无脑误会拖十章", "女性角色工具化"],
-      "sentence_hint": "句长自然偏短；对白占比高；心理描写克制"
+      "deai_focus": [
+        "霸总油台词",
+        "全员恋爱脑",
+        "工业糖精",
+        "情绪全靠旁白"
+      ],
+      "forbidden": [
+        "强迫式示爱",
+        "无脑误会拖十章",
+        "女性角色工具化"
+      ],
+      "sentence_hint": "句长自然偏短；对白占比高；心理描写克制",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm"
+        ],
+        "optional": [
+          "systems",
+          "economy",
+          "identity",
+          "craft",
+          "enemies"
+        ],
+        "not_applicable": [
+          "meridians",
+          "martial",
+          "combat",
+          "arts",
+          "arts_taxonomy"
+        ]
+      },
+      "style_weights": {
+        "language": 1.05,
+        "narrative": 1.0,
+        "rhythm": 1.1,
+        "character_world": 1.3,
+        "commercial": 1.05
+      },
+      "style_axes": {
+        "register": "现代口语·细腻心理",
+        "narrative_complexity": "低-中·感情线主导",
+        "humor": "中",
+        "lyric_density": "中",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/modern_romance.json",
+      "extra_aliases": [
+        "现言",
+        "甜宠",
+        "言情",
+        "恋爱",
+        "合约",
+        "心动",
+        "暗恋",
+        "告白",
+        "男主",
+        "女主"
+      ]
     },
     {
       "id": "period_farming",
       "name": "年代种田",
-      "aliases": ["年代", "种田", "穿越种田", "家长里短"],
+      "aliases": [
+        "年代",
+        "种田",
+        "穿越种田",
+        "家长里短"
+      ],
       "pace": "以生产、吃饭、盖房、分家、人情往来推进，小目标密集",
       "opening": "缺粮/分家/回城/婚约等生存事件",
       "dialogue": "方言、家常、算计藏在客气里",
       "payoff": "收成、赚钱、盖房、分家、打脸亲戚",
       "chapter_end": "新机会、亲戚上门、政策变化、意外花销",
-      "deai_focus": ["现代词穿帮", "物价失真", "全员极品亲戚", "流水账"],
-      "forbidden": ["金手指无代价", "年代常识错误", "把农村写成滤镜"],
-      "sentence_hint": "句长自然，生活细节多；对白占比中等偏高"
+      "deai_focus": [
+        "现代词穿帮",
+        "物价失真",
+        "全员极品亲戚",
+        "流水账"
+      ],
+      "forbidden": [
+        "金手指无代价",
+        "年代常识错误",
+        "把农村写成滤镜"
+      ],
+      "sentence_hint": "句长自然，生活细节多；对白占比中等偏高",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "economy",
+          "craft"
+        ],
+        "optional": [
+          "systems",
+          "identity",
+          "arts",
+          "enemies"
+        ],
+        "not_applicable": [
+          "meridians",
+          "martial",
+          "combat",
+          "arts_taxonomy"
+        ]
+      },
+      "style_weights": {
+        "language": 1.0,
+        "narrative": 1.0,
+        "rhythm": 1.0,
+        "character_world": 1.2,
+        "commercial": 1.1
+      },
+      "style_axes": {
+        "register": "朴实口语·年代白描",
+        "narrative_complexity": "低-中·家长里短",
+        "humor": "中·生活趣味",
+        "lyric_density": "低-中",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/period_farming.json",
+      "extra_aliases": [
+        "年代",
+        "种田",
+        "穿越种田",
+        "家长里短",
+        "公社",
+        "生产队",
+        "工分",
+        "下乡",
+        "知青",
+        "粮票",
+        "自留地"
+      ]
     },
     {
       "id": "infinite_flow",
       "name": "无限流 / 游戏",
-      "aliases": ["无限流", "游戏", "副本", "快穿"],
+      "aliases": [
+        "无限流",
+        "游戏",
+        "副本",
+        "快穿"
+      ],
       "pace": "副本规则 → 探索 → 危机 → 通关；每章给新规则或新牺牲",
       "opening": "进入副本/系统提示/死亡回档，快速立规则",
       "dialogue": "队友会藏信息、试探、谈判；少讲解副本",
       "payoff": "规则破解、道具获取、队友背刺/牺牲、评分提升",
       "chapter_end": "新规则、队友异常、副本升级、隐藏任务",
-      "deai_focus": ["系统面板说明过长", "队友无脑送死", "规则漏洞随意补", "通关像流水账"],
-      "forbidden": ["规则双标", "主角无代价开挂", "副本无逻辑"],
-      "sentence_hint": "短句推进；系统文本独立成段；对白简洁"
+      "deai_focus": [
+        "系统面板说明过长",
+        "队友无脑送死",
+        "规则漏洞随意补",
+        "通关像流水账"
+      ],
+      "forbidden": [
+        "规则双标",
+        "主角无代价开挂",
+        "副本无逻辑"
+      ],
+      "sentence_hint": "短句推进；系统文本独立成段；对白简洁",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "systems",
+          "combat",
+          "enemies"
+        ],
+        "optional": [
+          "economy",
+          "martial",
+          "capability_units",
+          "identity",
+          "craft",
+          "arts"
+        ],
+        "not_applicable": [
+          "meridians"
+        ]
+      },
+      "style_weights": {
+        "language": 0.95,
+        "narrative": 1.15,
+        "rhythm": 1.3,
+        "character_world": 1.0,
+        "commercial": 1.1
+      },
+      "style_axes": {
+        "register": "快节奏口语·规则说明",
+        "narrative_complexity": "中-高·副本单元",
+        "humor": "中",
+        "lyric_density": "低",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/infinite_flow.json",
+      "extra_aliases": [
+        "无限流",
+        "游戏",
+        "副本",
+        "快穿",
+        "系统流",
+        "主神",
+        "玩家",
+        "通关",
+        "积分",
+        "任务世界",
+        "求生"
+      ]
     },
     {
       "id": "republic_romance",
       "name": "民国言情",
-      "aliases": ["民国", "民国言情", "旧上海"],
+      "aliases": [
+        "民国",
+        "民国言情",
+        "旧上海"
+      ],
       "pace": "家族/时局/身份差推进感情，每章一个关系或局势变化",
       "opening": "码头、舞厅、公馆、婚约、归来等具体场景",
       "dialogue": "半文半白、称谓讲究；少现代网络词",
       "payoff": "护短、身份揭开、婚约变化、家国选择",
       "chapter_end": "时局突变、旧人归来、身份暴露、离别",
-      "deai_focus": ["现代台词", "民国背景只当滤镜", "旗袍/雪茄堆砌", "恋爱脑误国"],
-      "forbidden": ["历史虚无", "称谓混乱", "服饰道具错误"],
-      "sentence_hint": "句长中等偏长，气氛描写克制；对白偏多"
+      "deai_focus": [
+        "现代台词",
+        "民国背景只当滤镜",
+        "旗袍/雪茄堆砌",
+        "恋爱脑误国"
+      ],
+      "forbidden": [
+        "历史虚无",
+        "称谓混乱",
+        "服饰道具错误"
+      ],
+      "sentence_hint": "句长中等偏长，气氛描写克制；对白偏多",
+      "module_policy": {
+        "required": [
+          "book_map",
+          "spec",
+          "characters",
+          "performance",
+          "plot",
+          "timeline",
+          "human_texture",
+          "world",
+          "opening",
+          "tags",
+          "knowledge",
+          "auto_confirm",
+          "systems",
+          "identity"
+        ],
+        "optional": [
+          "economy",
+          "craft",
+          "enemies",
+          "arts"
+        ],
+        "not_applicable": [
+          "meridians",
+          "martial",
+          "combat",
+          "arts_taxonomy"
+        ]
+      },
+      "style_weights": {
+        "language": 1.1,
+        "narrative": 1.0,
+        "rhythm": 1.0,
+        "character_world": 1.25,
+        "commercial": 1.0
+      },
+      "style_axes": {
+        "register": "民国书面·旧白话",
+        "narrative_complexity": "中·家族情爱",
+        "humor": "低",
+        "lyric_density": "中-高",
+        "reliability": "可靠限知"
+      },
+      "pack": "genre-packs/republic_romance.json",
+      "extra_aliases": [
+        "民国",
+        "旧上海",
+        "旗袍",
+        "十里洋场",
+        "少帅",
+        "洋行",
+        "公馆",
+        "巡捕房",
+        "舞厅"
+      ]
     }
   ]
 }

@@ -22,6 +22,10 @@ deep_dive.py — 分层抽样深拆 + 全书专题取证 + 章节卡聚合（L1/
   project    按小说名创建统一拆解项目文件夹（book-map/deep-dive 全放其下）与导航自检
   meridians  人体经脉医武双轨 3D 交互图谱：20 经 / 362 经穴口径 / 要穴 / 脏腑 / 来源校验
 manual     武功秘籍内容框架：18 项核心字段 / 境界—杀伤力—代价 / 招式—破解—消耗校验
+style-gap  换风格诊断卡：目标风格 vs 旧作，五层 12 项量化对照、三分法、主攻 1–2 层与硬指标
+narrator-profile 叙述者态度 14 维规格卡：自动候选 + 人工勾选 + 组合禁忌 + 旧作对照
+deep-coding 四级粒度作业台：tier 3/10/30/full 抽样、6 章型、H1–H8 钩子、场景六问、L4 精算与反证门禁
+imitation 拆解→仿写桥接包：写前约束卡/章节施工模板/换风格动刀清单，写后按试稿验货
 
 用法：
   python -X utf8 deep_dive.py prepare "<对标文件或目录>" --book-map "<book-map.json>" --out "<deep-dive目录>" --count 40
@@ -84,6 +88,7 @@ import run_ledger as rl
 import text_structure as ts
 import book_profile as bprof
 import evolve as evm
+import auto_confirm as ac
 
 CARD_REQUIRED = (
     "chapter_no", "title", "scene_beats", "conflict_source", "emotion_handling",
@@ -1078,6 +1083,30 @@ def build_parser() -> argparse.ArgumentParser:
     prun = sub.add_parser("run", help="流水线入口（转发 pipeline.py：plan/run/resume/status）")
     prun.add_argument("pipeline_args", nargs=argparse.REMAINDER)
     prun.set_defaults(func=cmd_pipeline)
+
+    pauto = sub.add_parser("auto-confirm", help="门下省自动确认：自动确认卡 + 异常复核队列（转发 auto_confirm.py）")
+    pauto.add_argument("auto_args", nargs=argparse.REMAINDER)
+    pauto.set_defaults(func=lambda args: ac.main(args.auto_args))
+
+    psg = sub.add_parser("style-gap", help="换风格诊断卡：五层12项对照、三分法、主攻1–2层与硬指标（转发 style_gap.py）")
+    psg.add_argument("style_gap_args", nargs=argparse.REMAINDER)
+    psg.set_defaults(func=lambda args: __import__("style_gap").main(args.style_gap_args))
+
+    pnp = sub.add_parser("narrator-profile", help="叙述者态度 14 维规格卡：自动候选 + 人工勾选 + 组合禁忌（转发 narrator_profile.py）")
+    pnp.add_argument("narrator_args", nargs=argparse.REMAINDER)
+    pnp.set_defaults(func=lambda args: __import__("narrator_profile").main(args.narrator_args))
+
+    pdc = sub.add_parser("deep-coding", help="四级粒度作业台：抽样/章节编码/场景编码/L4/反证门禁（转发 deep_coding.py）")
+    pdc.add_argument("coding_args", nargs=argparse.REMAINDER)
+    pdc.set_defaults(func=lambda args: __import__("deep_coding").main(args.coding_args))
+
+    pib = sub.add_parser("imitation", help="拆解→仿写桥接包：写前约束卡/章节施工模板/动刀清单与写后验货（转发 imitation_bridge.py）")
+    pib.add_argument("imitation_args", nargs=argparse.REMAINDER)
+    pib.set_defaults(func=lambda args: __import__("imitation_bridge").main(args.imitation_args))
+
+    pgenre = sub.add_parser("genre", help="题材路由/词包进化：route/active/feedback/promote/rollback（转发 genre_router.py）")
+    pgenre.add_argument("genre_args", nargs=argparse.REMAINDER)
+    pgenre.set_defaults(func=lambda args: __import__("genre_router").main(args.genre_args))
     return p
 
 

@@ -2,11 +2,50 @@
 
 > 仓库：`novel-style-forge`  
 > 中文名：《短中长篇小说文风深度拆解》  
-> 版本：v3.23.0（Skill 内显示 v3.23.0）
+> 版本：v3.28.0（Skill 内显示 v3.28.0）
 
 本文档说明仓库中每个目录、每个文件的职责与读取顺序，便于维护、贡献和二次开发。
 
 ---
+
+## v3.28 新增文件（拆解 → 仿写桥接层）
+
+- `scripts/imitation_bridge.py`：拆解→仿写桥接包（`build` / `check`；`deep_dive.py imitation` 转发）。读取 narrator-profile / coding-report / style-gap，输出写前约束卡、章节施工模板、换风格动刀清单，并对试稿验货
+- `references/43-imitation-bridge.md`：桥接层手册（三层转译、命令、自动验货规则、写前用法、边界）
+- 项目输出：`deep-dive/imitation-pack/imitation-pack.{json,md,html}`
+- 相关改动：`coach.py` 写前约束包并入「1.5 仿写桥接包」、写后跨模块 warn 与 300 字验货接入；`style_spec.py` verify 嵌入「🧩 仿写桥接检查」；`module-registry.json` 升 v1.6 登记 optional 模块 `imitation_pack`；修复 coach-map.source 为字符串时 review 崩溃；`preflight_check.py` 增补
+
+## v3.27 新增文件（四级粒度作业台 + 叙述者态度 14 维规格卡）
+
+- `scripts/narrator_profile.py`：叙述者态度 14 维规格卡（`template` / `build`；`deep_dive.py narrator-profile` 转发）。自动给候选档位/置信度/短证，人工卡覆盖，4 条组合禁忌、煽情度 0–5 波动检查、目标×旧作对照
+- `assets/narrator-attitude.json`：14 维定义与 options、煽情度标尺、组合禁忌、通用词表（零专名）
+- `scripts/deep_coding.py`：四级粒度作业台（`plan` / `build` / `template`；`deep_dive.py deep-coding` 转发）。tier 3/10/30/full 抽样、6 章型、H1–H8、单章六要素、零增量、场景六问/T1–T6、L4 口径、反证门禁、`--previous` 双盲偏差
+- `assets/coding-taxonomy.json`：抽样纪律、章型/钩子/转场/场景词表、L4 口径与验证阈值（零专名）
+- `references/41-four-level-workbench.md`：四级粒度作业台手册
+- `references/42-narrator-attitude.md`：叙述者态度 14 维规格卡手册
+- 项目输出：`deep-dive/narrator-profile/`、`deep-dive/coding/`（JSON/MD/HTML + 人工卡模板）
+- 相关改动：`style_gap.py` 升 v1.1.0（`--sample-tier`、嵌入 14 维对照）；长句口径统一 ≥30 字；`module-registry.json` 升 v1.5 登记 optional 模块 `narrator_profile` / `deep_coding`；`deep_dive.py` 新增两条转发；`preflight_check.py` 增补
+
+## v3.26 新增文件（换风格诊断卡）
+
+- `scripts/style_gap.py`：换风格诊断卡（`template` / `build`；`deep_dive.py style-gap` 转发）。读取目标风格与旧作两个项目，输出五层 12 项差距、三分法标签、主攻 1–2 层、2–3 条硬指标与人工覆盖重算
+- `assets/style-gap-policy.json`：五层 12 项定义、指标口径/硬指标白名单、三分法、五感/态度/内心独白/事件/场景/代价词表、五步流程（通用规则层零专名，可编辑）
+- `references/40-switch-style-gap.md`：换风格诊断卡手册（命令、口径、人工覆盖、源文核验、验收）
+- 项目输出（`<目标项目>/deep-dive/style-gap/`）：`style-gap.json`、`style-gap.md`、`style-gap.html`、`style-gap-manual.template.json`；人工可放 `style-gap-manual.json` 自动覆盖
+- 相关改动：`assets/module-registry.json` 升 v1.4 登记 optional 模块 `style_gap` 并在七参数规格卡卡片挂子入口；`deep_dive.py` 新增 `style-gap` 转发；`preflight_check.py` 增补必需文件与核心 CLI
+
+## v3.24 新增文件（门下省自动确认 + 新样本确定性修复）
+
+- `scripts/auto_confirm.py`：自动确认引擎（自动确认/驳回/复核队列/auto-cards/HTML 看板；不冒充人工确认）
+- `assets/auto-policy.json`：自动确认阈值与分模块规则（默认 auto_confirm_min_confidence=0.85）
+- `references/35-auto-confirm.md`：自动确认引擎手册
+- `references/36-health-smart-heal.md`：健康缺失智能修复 Phase A 手册（三省六部分工、适用性、自动草稿、快照回滚）
+- `scripts/health_heal.py` + `assets/heal-policy.json`：健康智能修复（Phase A/B），`health_report.py` 支持自动草稿/不适用/无有效抽样卡状态
+- `scripts/auto_prepare.py`：Phase B 六部准备器（武功秘籍 scan/筛选/草稿 build；敌方 scan/过滤/prepare 取证包与仅取证自动草稿）
+- `scripts/review_ui.py` + `references/37-review-console.md`：人工复核台（review-queue → review.html → 导出 decisions → apply 写回 feedback.jsonl）
+- `scripts/incremental_update.py` + `references/38-incremental-update.md`：连载增量更新（章节级基线/变化检测/只重跑受影响模块/失败不推进基线）
+- `scripts/consistency_audit.py` + `references/39-consistency-audit.md`：跨模块一致性审计（章节/实体/关系/门派/敌方/秘籍，输出 consistency/ 报告并接入 pipeline/ops_audit）
+- 相关改动：`assets/pipeline-defaults.json` 默认 23 模块（含 `arts_taxonomy`、`auto_confirm`）；`ops_audit.py` 审计自动判定证据/复核队列；`deep_dive.py` 新增 `auto-confirm`；以及章节/人物/世界/知识/打斗/百艺/时间线/经济/健康等确定性修复（详见 CHANGELOG 3.24.0）
 
 ## v3.23 新增文件（拆解流水线运行治理）
 
@@ -117,6 +156,10 @@ novel-style-forge/
 │   ├── pipeline.py                    # v3.23.0 拆解流水线：DAG 调度/并发/重试/续跑/交接卡
 │   ├── run_ledger.py                  # v3.23.0 运行账本/项目锁/模块日志/交接卡
 │   ├── ops_audit.py                   # v3.23.0 统一运行审计（audit/run-audit.*）
+│   ├── style_gap.py                   # v3.26.0 换风格诊断卡（五层12项/三分法/主攻1–2层/硬指标）
+│   ├── narrator_profile.py            # v3.27.0 叙述者态度14维规格卡（候选/禁忌/煽情度/旧作对照）
+│   ├── deep_coding.py                 # v3.27.0 四级粒度作业台（抽样/章型/钩子/场景六问/L4/反证）
+│   ├── imitation_bridge.py            # v3.28.0 拆解→仿写桥接层（写前约束/施工模板/动刀清单/写后验货）
 │   ├── project_space.py               # v3.6 按书名建统一拆解项目文件夹 + 根入口 + 导航保护/检查
 │   ├── meridian_atlas.py              # v3.10 人体经脉医武双轨 3D 交互图谱（20 经 / 125 要穴 / 场景回放 / 口径切换 / 导出）
 │   ├── manual_forge.py                # v3.10 武功秘籍内容框架：18 项字段校验与档案卡（境界—杀伤力—代价 / 招式破解）
@@ -436,3 +479,19 @@ novel-style-forge/
 6. **不要入库**：`__pycache__/`、`*.pyc`、`.venv/`、小说原文、`book-map/`、`deep-dive/`、`chapters/`、`.forge/`、`.env`、密钥、`*.sqlite`、`*.zip`、`*.bak`。
 7. **发版同步**：`VERSION` ↔ `SKILL.md` 标题/描述 ↔ `CHANGELOG.md` ↔ README/本结构文档 ↔ Git tag/Release。
 8. **提交前自检**：`python -X utf8 scripts/preflight_check.py` 必须退出码 0；详见 `docs/RELEASE_CHECKLIST.md`。
+
+
+---
+
+## 10. v3.29.0 新增结构（P0/P1/P2 题材能力）
+
+| 路径 | 说明 |
+|---|---|
+| `scripts/genre_profile.py` | 题材上下文加载：module_policy / style_weights / style_axes / 词包 + learned 叠加、通用回退 |
+| `scripts/genre_router.py` | 题材路由（多标签/置信度/人工覆盖）+ feedback / promote（≥3 本）/ rollback / status |
+| `scripts/genre_regression.py` | 真书样本回归 + 题材×模块覆盖矩阵（未验显式标缺） |
+| `assets/genre-profiles.json` | v2.0，12 题材策略（module_policy / style_weights / style_axes / extra_aliases） |
+| `assets/genre-packs/*.json` | 12 题材词包 + `_generic.json`；`learned/*.json` 升晋包；`_snapshots/` 回滚快照；`_feedback.jsonl` 候选库 |
+| `assets/genre-coverage.{json,md}` / `docs/genre-coverage.html` | 回归输出：样本回归、题材覆盖缺口、题材×模块矩阵 |
+| `references/44-genre-router-and-evolution.md` | P0/P1/P2 说明、命令、格式与验收边界 |
+| `<项目>/deep-dive/genre/genre-route.{json,md,html}` | 单书题材路由产物（optional 模块 `genre_route`） |

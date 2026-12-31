@@ -66,6 +66,8 @@ AUTO_COUNTER_PATTERNS = {
     "C3": re.compile(r"(?:这|那)(?:让|使)(?:他|她|我).{0,5}(?:明白|懂得|意识到)|从此以后|由此可见|总而言之"),
     "C2": re.compile(r"(?:一刀|一剑|一拳|一掌).{0,4}(?:劈|刺|砸|轰|拍)|刀光剑影|拳拳到肉|杀声震天"),
 }
+# 战斗动作短语不应当作“人情味反例”入账（C2 只收套路化空泛词）
+COMBAT_ACTION_RE = re.compile(r"(?:一刀|一剑|一拳|一掌|一脚|一棍|一枪|一箭).{0,4}(?:劈|刺|砸|轰|拍|斩|扫|踢|击|砍|捅)")
 TIME_RE = re.compile(r"(?:半晌|片刻|须臾|良久|不多时|没一会儿|过了一会儿|一盏茶|一炷香|次日|翌日|隔天|第二日|第二天|入夜|黄昏|拂晓|天光|天亮|夜深|傍晚|晌午|午后|昨儿|今儿|明儿|大半夜|三更|五更|昨晚|今天|明天|周末|半夜|凌晨)")
 GENERIC_PLACE_RE = re.compile(r"(?:路上|街上|集市|田里|山上|河边|桥头|村口|门口|院子|屋里|书房|学堂|客栈|酒楼|茶铺|药铺|医馆|码头|车站|车上|船上)")
 
@@ -617,6 +619,8 @@ def _build_proposals(led: Dict[str, Any], tax: Dict[str, Any], rules: Dict[str, 
         if kind not in ("technique", "scene", "counterexample"):
             continue  # 称谓/时间词不进 L0 通用晋升
         name = str(rec.get("name") or "")
+        if kind == "counterexample" and COMBAT_ACTION_RE.search(name):
+            continue
         bc = int(rec.get("book_count") or len(rec.get("books") or {}))
         if bc < l1_min:
             continue
@@ -807,6 +811,8 @@ def scan(source: str, out_dir: str, cards_path: str = "", max_samples: int = 0) 
         for phrase, occ in counter.items():
             if phrase in base_cues:
                 continue
+            if COMBAT_ACTION_RE.search(phrase):
+                continue
             if occ >= int(acc.get("min_occurrences") or 3):
                 auto["counterexamples"].append({
                     "id": "L2C-" + _sha1(cid + phrase), "name": f"新反例候选·{phrase}",
@@ -824,6 +830,8 @@ def scan(source: str, out_dir: str, cards_path: str = "", max_samples: int = 0) 
                 break
         for phrase, occ in counter.items():
             if phrase in base_cues:
+                continue
+            if COMBAT_ACTION_RE.search(phrase):
                 continue
             chs = sorted(new_counter_chapters.get(phrase) or [])
             if occ >= int(acc.get("min_occurrences") or 3) and len(chs) >= min(int(acc.get("min_chapters") or 2), chapter_count):
@@ -871,7 +879,14 @@ def scan(source: str, out_dir: str, cards_path: str = "", max_samples: int = 0) 
     ht = lex.get("human_texture") if isinstance(lex.get("human_texture"), dict) else {}
     merged_auto = _merge_auto_added(ht.get("auto_added") or {}, auto)
     for _k in ("techniques", "scenes", "counterexamples", "address_terms", "time_words"):
-        merged_auto[_k] = [x for x in (merged_auto.get(_k) or []) if not _is_rejected(x)]
+        merged_auto[_k] = [
+            x for x in (merged_auto.get(_k) or [])
+            if not _is_rejected(x)
+            and not (
+                _k == "counterexamples"
+                and COMBAT_ACTION_RE.search(str(x.get("name") or "") + " " + str(x.get("pattern") or ""))
+            )
+        ]
     auto = merged_auto
     ht["auto_added"] = auto
     ht["updated_at"] = now

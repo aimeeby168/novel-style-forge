@@ -106,7 +106,7 @@ score = clamp(raw × weight, 0, 99)；语境条件不满足 × 0.3
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
-$S = "E:\小说写作\小说拆解文风\novel-style-forge\scripts"
+$S = "<novel-style-forge>/scripts"
 $P = "E:\小说写作\小说拆解文风\试点-乡村神医"
 
 python -X utf8 "$S\deep_dive.py" knowledge scan "<对标文件或目录>" `

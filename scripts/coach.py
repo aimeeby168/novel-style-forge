@@ -29,8 +29,9 @@ import report_policy as rp
 import style_spec as sp
 import style_thresholds as st
 import config_loader as cl
+import imitation_bridge as ib
 
-VERSION = "3.12.0"
+VERSION = "3.13.0"
 COACH_DIRNAME = "coach"
 
 STAGES: List[Dict[str, Any]] = [
@@ -245,6 +246,7 @@ def build_write_brief(deep_dir: str, coach: Optional[Dict[str, Any]] = None) -> 
     spec = sp.load_spec(str(deep))
     ctx = _load_context(deep)
     coach = coach or {}
+    imitation_pack = ib.assemble_pack(str(deep))
 
     style_params: List[Dict[str, Any]] = []
     for p7 in spec.get("seven_params") or []:
@@ -455,10 +457,12 @@ def build_write_brief(deep_dir: str, coach: Optional[Dict[str, Any]] = None) -> 
 
     modules = {k: bool(v) for k, v in ctx.items() if k != "gate"}
     modules["gate"] = bool(ctx.get("gate"))
+    modules["imitation"] = bool(imitation_pack.get("available"))
     brief: Dict[str, Any] = {
         "schema_version": "1.0", "version": VERSION, "generated_at": _now(),
         "topic": coach.get("topic") or "", "genre": coach.get("genre") or {},
         "style_params": style_params,
+        "imitation": imitation_pack,
         "characters": characters,
         "plot": plot_brief, "timeline": timeline_brief, "human_texture": ht_brief,
         "world": world_brief, "identity": identity_brief,
@@ -479,6 +483,25 @@ def render_write_brief_md(brief: Dict[str, Any]) -> str:
     for p in brief.get("style_params") or []:
         tg = "；".join(f"{t['label']} {t['target']}" for t in p.get("targets") or [])
         L.append(f"- **{p.get('name')}**：{tg or p.get('assertion')}")
+    L += ["", "## 1.5 仿写桥接包（v3.28：叙述者约束 / 章节施工模板 / 换风格动刀清单）", ""]
+    imp = brief.get("imitation") or {}
+    if imp.get("available"):
+        nar = imp.get("narrator") or {}
+        cod = imp.get("coding") or {}
+        sg = imp.get("style_gap") or {}
+        if nar.get("available"):
+            L.append("**叙述者写前约束**")
+            L += [f"- {x}" for x in (nar.get("constraints") or [])[:18]]
+        if cod.get("available"):
+            L.append("**章节施工模板**")
+            L += [f"- {x}" for x in (cod.get("rules") or [])[:10]]
+        if sg.get("available"):
+            L.append("**换风格动刀清单（只动主攻 1–2 层）**")
+            L += [f"- {x}" for x in (sg.get("rules") or [])[:10]]
+        for w in (imp.get("warnings") or [])[:4]:
+            L.append(f"- ⚠️ {w}")
+    else:
+        L.append("- 未生成 imitation-pack（跳过）；先跑 `deep_dive.py imitation build <项目>`。")
     L += ["", "## 2. 出场角色与声线/OOC 禁区（characters + performance）", ""]
     if brief.get("characters"):
         for c in brief["characters"]:
@@ -758,6 +781,19 @@ def _cross_module_checks(deep: Path, draft: str, stage: int, coach: Dict[str, An
         nm = str((u or {}).get("title") or "").strip()
         if nm and nm in draft:
             add("manual", "info", f"试稿出现能力单元「{nm}」", "对照 manual-units.json 的证据/代价/门槛，缺字段写“原文未提及”。")
+    # v3.28：拆解→仿写桥接验货（叙述者煽情度/禁忌、L4 区间、章末钩子、换风格硬指标）
+    try:
+        pack = ib.load_pack_if_any(str(deep)) or ib.assemble_pack(str(deep))
+        if pack.get("available"):
+            icheck = ib.check_draft(pack, draft)
+            for c in icheck.get("checks") or []:
+                stt = c.get("status")
+                if stt not in ("warn", "info"):
+                    continue
+                add("imitation", "warn" if stt == "warn" else "info",
+                    f"[{c.get('area')}] {c.get('message')}", c.get("advice") or "")
+    except Exception as e:
+        add("imitation", "info", f"仿写桥接检查跳过：{e}", "检查 imitation_bridge.py 与拆解 JSON 是否可读；不影响七参数检查。")
     return checks
 
 
@@ -828,6 +864,13 @@ def init_coach(deep_dir: str, topic: str = "", genre: str = "", thresholds_path:
     _write_json(cdir / "coach-map.json", rep)
     # v3.10：写前约束包（读取 characters/performance/plot/world/identity/martial/arts/systems）
     write_write_brief(deep, rep)
+    # v3.28：若已有 v3.27 拆解产物，同步生成仿写桥接包
+    try:
+        _pack = ib.assemble_pack(str(deep))
+        if _pack.get("available"):
+            ib.write_pack(str(deep), _pack)
+    except Exception:
+        pass
     _write_json(cdir / "coach-map.json", rep)
     (cdir / "coach-brief.md").write_text(rp.inject_md(render_coach_md(rep), "coach"), encoding="utf-8")
     (cdir / "coach-prompt.md").write_text(render_coach_prompt(rep), encoding="utf-8")
@@ -889,7 +932,8 @@ def review(deep_dir: str, stage: int, draft_path: str, round_no: int = 0, selfch
     deep = Path(deep_dir).expanduser()
     coach = load_coach(deep)
     spec = sp.load_spec(str(deep))
-    rules = _coach_cfg(deep, genre or (coach.get("genre") or {}).get("id") or "", thresholds_path)
+    _cg = coach.get("genre")
+    rules = _coach_cfg(deep, genre or (_cg.get("id") if isinstance(_cg, dict) else str(_cg or "")), thresholds_path)
     dp = Path(draft_path).expanduser()
     if not dp.exists():
         raise FileNotFoundError(f"找不到试稿：{dp}")
@@ -899,10 +943,18 @@ def review(deep_dir: str, stage: int, draft_path: str, round_no: int = 0, selfch
     # 全稿参数对照
     checks = sp.compare_metrics(spec, sp.compute_metrics(draft))
     score = _score_checks(checks)
-    # 300 字逐行验货
-    sample_rep = sp.verify_draft(spec, draft, chars=rules["sample_chars"], title=f"第{stage}阶段试稿 · 300字验货")
+    # 300 字逐行验货（v3.28：自动附带仿写桥接检查）
+    try:
+        _pack = ib.load_pack_if_any(str(deep)) or ib.assemble_pack(str(deep))
+    except Exception:
+        _pack = {}
+    sample_rep = sp.verify_draft(spec, draft, chars=rules["sample_chars"],
+                                 title=f"第{stage}阶段试稿 · 300字验货",
+                                 imitation=_pack if _pack.get("available") else None)
     # 原文重合
-    overlap = _overlap(draft, (coach.get("source") or {}).get("path", ""))
+    _cs = coach.get("source")
+    _src_path = _cs.get("path", "") if isinstance(_cs, dict) else str((spec.get("source") or {}).get("path") or "")
+    overlap = _overlap(draft, _src_path)
     # 原书专名
     entity_hits = _find_entities(draft, coach.get("avoid_entities") or [])
 

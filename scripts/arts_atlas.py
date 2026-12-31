@@ -43,7 +43,7 @@ MARTIAL_CATEGORY_MAP = {
     "医术": "yishu", "阵法符箓": "zhenfa", "阵法": "zhenfa", "符箓": "fuwen",
 }
 
-BAD_START_CHARS = set("这那门种套张枚座本部卷道个颗粒瓶株把柄尊一几两每某滴用有份人杯碗团缕丝股口块根支批堆层重十百千万半点斤比吨")
+BAD_START_CHARS = set("这那门种套张枚座本部卷道个颗粒瓶株把柄尊一几两每某滴用有份人杯碗团缕丝股口块根支批堆层重十百千万半点斤比吨名位众")
 BAD_PREFIXES = (
     "大量", "很多", "不少", "一些", "许多", "收入", "头发", "全部", "所有", "这些", "那些",
     "天一滴", "区区", "一滴", "点点",
@@ -51,12 +51,15 @@ BAD_PREFIXES = (
     "布置", "布下", "施展", "使用", "催动", "启动", "祭出", "拿出", "得到", "获得",
     "修炼", "炼制", "炼成", "画出", "刻下", "记载", "名为", "叫做", "所谓", "服用",
     "服下", "吞下", "写下", "留下", "找到", "发现", "学会", "掌握", "催发", "激活",
+    "制成", "制作", "配制", "制",
 )
 STOP_CHARS = set("的了是在我你他她它这那吗呢吧没不没和与就才都也还把被给让从到得着过很太更最再又只刚正将已经能会可要想着说看听做去来进出起上下里外前后中内间对些多几每某卖买送找偷教谁哪啥门")
 BAD_WORDS = (
     "布置", "突破", "没有", "无视", "一切", "隔绝", "施展", "修炼", "使用", "催动", "拿出",
     "得到", "知道", "交流", "出去", "年轻", "不光", "可以", "一个", "这个", "那个", "什么",
     "怎么", "如果", "因为", "所以", "但是", "然后", "已经", "还是", "就是", "不是", "自己",
+    "扩散", "品丹", "漂亮", "好看", "精致", "华丽", "不错", "溃散", "消散", "魂飞魄散",
+    "契丹", "奚人", "形同", "如同", "犹如", "仿佛", "好像",
     "对方", "大家", "众人", "身上", "浑身", "嘴里", "手里", "心里", "眼中", "脸上", "专门",
     "针对", "针对", "许多", "不少", "一些", "那些", "这些", "各种", "所有", "整个", "其中",
     "收入", "头发", "收回", "消散", "涣散", "零零", "散散", "小杯", "普通", "低阶", "高阶", "小小", "一大", "一大杯", "品仙", "五十", "喝一", "一杯", "长老", "三十", "四十", "二十", "供大", "大量", "子灵", "几滴", "滴灵", "功法引导", "相当于", "长期喝", "引导丹",
@@ -233,9 +236,26 @@ def _clean_name(raw: str, suffix: str) -> str:
         if changed:
             continue
         while name and name[0] in BAD_START_CHARS and len(name) > 1:
+            # 保留“百草解毒丹/百花…”等以数词开头的真实专名
+            if name[0] in "百千万" and name[1] in "草花兽艺器药毒丹剑法宝":
+                break
             name = name[1:]
             changed = True
     return name
+
+
+def _context_ok(text: str, start: int, end: int, suffix: str, name: str = "") -> bool:
+    """对歧义后缀补原文语境校验：符需符箓/画符语境，散需药散/散剂语境。"""
+    win = text[max(0, start - 16):min(len(text), end + 16)]
+    if suffix == "符":
+        cues = ("符箓", "符篆", "灵符", "神符", "符咒", "符纸", "符水", "画符", "制符", "符修", "符师", "符道", "符阵", "符宝", "符纹", "符经", "符谱")
+        return any(c in win or c in name for c in cues)
+    if suffix == "散":
+        cues = ("药散", "丹散", "散剂", "金创", "止血", "解毒", "清热", "药材", "研末", "内服", "外敷")
+        return any(c in win or c in name for c in cues)
+    if suffix == "傀儡" and len(name) > 4:
+        return False
+    return True
 
 
 def _valid_candidate(name: str, suffix: str, char_names: Tuple[str, ...] = ()) -> bool:
@@ -257,6 +277,7 @@ def _valid_candidate(name: str, suffix: str, char_names: Tuple[str, ...] = ()) -
 
 def _extract_candidates(text: str, cls: Dict[str, Any], char_names: Tuple[str, ...] = ()) -> List[Dict[str, Any]]:
     cand: Dict[str, int] = {}
+    class_names = {str(cls.get("name") or "")} | {str(x) for x in (cls.get("aliases") or [])}
     for suf in cls.get("name_suffixes") or []:
         if not suf:
             continue
@@ -266,7 +287,9 @@ def _extract_candidates(text: str, cls: Dict[str, Any], char_names: Tuple[str, .
             if nxt and nxt in "乱落开去来走布发为出的了在地里上中下外尽":
                 continue
             name = _clean_name(m.group(1) + suf, suf)
-            if _valid_candidate(name, suf, char_names):
+            if name in class_names:
+                continue
+            if _valid_candidate(name, suf, char_names) and _context_ok(text, m.start(), m.end(), suf, name):
                 cand[name] = cand.get(name, 0) + 1
     for suf in cls.get("pattern_suffixes") or []:
         if not suf:
@@ -277,7 +300,11 @@ def _extract_candidates(text: str, cls: Dict[str, Any], char_names: Tuple[str, .
             if nxt and nxt in "乱落开去来走布发为出的了在地里上中下外尽":
                 continue
             name = _clean_name(m.group(1) + suf, suf)
+            if name in class_names:
+                continue
             if not _valid_candidate(name, suf, char_names):
+                continue
+            if not _context_ok(text, m.start(), m.end(), suf, name):
                 continue
             if len(name) <= 2 and text.count(name) < 3:
                 continue
@@ -613,7 +640,7 @@ def analyze(source: str, book_map_arg: str, out_dir: Path, cards_arg: str = "") 
         ents = [e for e in entries if e.get("class_id") == cid]
         refs = martial_refs.get(cid, [])
         legacy = legacy_refs.get(cid, [])
-        present = bool(ents or refs or legacy or class_mentions.get(cid, 0) > 0)
+        present = bool(ents or refs or legacy)
         if (cls.get("owner_module") == "arts") and not ents and class_mentions.get(cid, 0) > 0:
             status = "仅有词频线索"
         elif present:

@@ -302,6 +302,13 @@ def _load_context(deep: Path) -> Dict[str, Any]:
             proto.append(str(x["name"]))
         elif isinstance(x, str):
             proto.append(x)
+    # 无单书画像/未配置主角时，回退到角色图谱按提及量取前 5（只作主线观察入口，不冒充人工设定）
+    if not proto and isinstance(chars, dict):
+        ranked = sorted(
+            [c for c in _as_list(chars.get("characters")) if isinstance(c, dict) and c.get("name")],
+            key=lambda c: (-(c.get("mentions") or 0), -(c.get("dialogue_spans") or 0), str(c.get("name"))),
+        )
+        proto = [str(c["name"]) for c in ranked[:5]]
     bad_prefix = re.compile(r"^(?:发现|所以|而且|但是|控制|看到|看见|知道|来到|回到|进入|离开|前往|看向|望着|对着|告诉|说道|问道|笑道|冷哼一声|然后|于是|只是|不过)")
     def _clean(xs: List[str]) -> List[str]:
         out = []

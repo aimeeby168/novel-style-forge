@@ -1,0 +1,899 @@
+{
+  "schema": "novel-style-forge/style-gap-policy@1",
+  "version": "1.0.0",
+  "description": "换风格诊断卡策略：五层 12 项、可迁移性三分法、主攻 1–2 层与硬指标规则。通用规则层零专名。",
+  "max_focus_layers": 2,
+  "max_hard_indicators": 3,
+  "target_closure": 0.75,
+  "default_sample": "1-3",
+  "max_sample_chapters": 30,
+  "layers": [
+    {
+      "id": "language",
+      "name": "语言指纹",
+      "icon": "🎨",
+      "desc": "句长段落、对白旁白、词频感官、叙述者态度"
+    },
+    {
+      "id": "narrative",
+      "name": "叙事机制",
+      "icon": "👁️",
+      "desc": "视角与心理距离、信息投放"
+    },
+    {
+      "id": "rhythm",
+      "name": "节奏骨架",
+      "icon": "⚡",
+      "desc": "事件与场景、张力与爽点、章末断点"
+    },
+    {
+      "id": "character_world",
+      "name": "人物与设定",
+      "icon": "🧭",
+      "desc": "功能位与称呼、升级与代价"
+    },
+    {
+      "id": "commercial",
+      "name": "商业契约",
+      "icon": "📈",
+      "desc": "开篇与契约、前 10 章追读点、标签兑现"
+    }
+  ],
+  "transferability": {
+    "must_keep": {
+      "name": "风格内核",
+      "icon": "🛡️",
+      "action": "必须保",
+      "desc": "爽点周期、压抑/释放比、升级代价写法、视角心理距离、情绪底色；换了就不是这个类型。"
+    },
+    "replaceable_shell": {
+      "name": "题材外壳",
+      "icon": "📦",
+      "action": "可整块换",
+      "desc": "势力、法宝、地图、境界名、服装、门派设定；可整体替换，不影响风格成立。"
+    },
+    "personal_signature": {
+      "name": "个人习惯",
+      "icon": "🪶",
+      "action": "不该硬抄，也不该磨掉",
+      "desc": "专属意象、口头禅、怪癖比喻、角色方言；学新风格时不要为此磨平自己的辨识度。"
+    }
+  },
+  "metrics": {
+    "avg_sentence_chars": {
+      "label": "平均句长（字）",
+      "unit": "chars",
+      "floor": 20
+    },
+    "short_ratio": {
+      "label": "短句占比（≤12字）",
+      "unit": "ratio"
+    },
+    "long_ratio": {
+      "label": "长句占比（≥30字）",
+      "unit": "ratio"
+    },
+    "avg_para_chars": {
+      "label": "平均段长（字）",
+      "unit": "chars",
+      "floor": 40
+    },
+    "single_sentence_para_ratio": {
+      "label": "独句段占比",
+      "unit": "ratio"
+    },
+    "dialogue_ratio": {
+      "label": "对白占比",
+      "unit": "ratio"
+    },
+    "avg_dialogue_chars": {
+      "label": "对白平均长度（字）",
+      "unit": "chars",
+      "floor": 12
+    },
+    "tag_ratio": {
+      "label": "对白提示语覆盖",
+      "unit": "ratio"
+    },
+    "question_ratio": {
+      "label": "对白问句占比",
+      "unit": "ratio"
+    },
+    "sense_visual_share": {
+      "label": "视觉通道占比",
+      "unit": "ratio"
+    },
+    "sense_audio_share": {
+      "label": "听觉通道占比",
+      "unit": "ratio"
+    },
+    "sense_touch_share": {
+      "label": "体感/触觉通道占比",
+      "unit": "ratio"
+    },
+    "sense_smell_taste_share": {
+      "label": "嗅觉/味觉通道占比",
+      "unit": "ratio"
+    },
+    "dominant_sense": {
+      "label": "五感主导通道",
+      "unit": "category"
+    },
+    "ai_word_per_1000": {
+      "label": "AI 副词/套路词/千字",
+      "unit": "per1000",
+      "floor": 2
+    },
+    "simile_per_1000": {
+      "label": "比况词/千字",
+      "unit": "per1000",
+      "floor": 2
+    },
+    "colloquial_per_1000": {
+      "label": "口语/方言词/千字",
+      "unit": "per1000",
+      "floor": 2
+    },
+    "narrative_attitude": {
+      "label": "叙述者态度",
+      "unit": "category"
+    },
+    "narrator_marker_per_1000": {
+      "label": "叙述者介入标记/千字",
+      "unit": "per1000",
+      "floor": 2
+    },
+    "explanation_ratio": {
+      "label": "解释性叙述占比",
+      "unit": "ratio"
+    },
+    "exclamation_density": {
+      "label": "感叹号密度/千字",
+      "unit": "per1000",
+      "floor": 2
+    },
+    "first_person_ratio": {
+      "label": "叙述第一人称占比",
+      "unit": "ratio"
+    },
+    "inner_monologue_per_1000": {
+      "label": "内心独白标记/千字",
+      "unit": "per1000",
+      "floor": 2
+    },
+    "psych_distance_index": {
+      "label": "心理距离指数（越高越贴身）",
+      "unit": "score"
+    },
+    "psychological_distance": {
+      "label": "心理距离档位",
+      "unit": "category"
+    },
+    "info_density_per_1000": {
+      "label": "每千字新设定实体数",
+      "unit": "per1000",
+      "floor": 2
+    },
+    "info_score": {
+      "label": "开篇信息控制分",
+      "unit": "score"
+    },
+    "event_beats_per_chapter": {
+      "label": "事件拍点/章（自动代理）",
+      "unit": "count",
+      "floor": 2
+    },
+    "scene_chars_mean": {
+      "label": "单场景平均字数（自动代理）",
+      "unit": "chars",
+      "floor": 300
+    },
+    "payoff_interval_chapters": {
+      "label": "几章一次回收线索",
+      "unit": "count",
+      "floor": 1
+    },
+    "payoff_coverage_pct": {
+      "label": "前 N 章回报覆盖率",
+      "unit": "pct"
+    },
+    "avg_intensity": {
+      "label": "平均剧情强度",
+      "unit": "score"
+    },
+    "turning_points_per_10_chapters": {
+      "label": "关键转折/10章",
+      "unit": "count",
+      "floor": 1
+    },
+    "hook_top": {
+      "label": "章末主导断点",
+      "unit": "category"
+    },
+    "hook_top_share": {
+      "label": "主导断点占比",
+      "unit": "ratio"
+    },
+    "named_characters_per_100k_chars": {
+      "label": "有名角色/10万字",
+      "unit": "per100k",
+      "floor": 10,
+      "hard": false
+    },
+    "top10_mention_share": {
+      "label": "前 10 角色提及占比",
+      "unit": "ratio"
+    },
+    "address_terms_unique": {
+      "label": "去噪称呼词数",
+      "unit": "count",
+      "floor": 3,
+      "hard": false
+    },
+    "role_label_coverage": {
+      "label": "角色功能位标注覆盖率",
+      "unit": "ratio",
+      "hard": false
+    },
+    "cost_mentions_per_100k": {
+      "label": "代价/消耗词/10万字",
+      "unit": "per100k",
+      "floor": 10
+    },
+    "combat_no_cost_ratio": {
+      "label": "打斗场景缺代价占比",
+      "unit": "ratio"
+    },
+    "system_density_per_100k": {
+      "label": "功法/势力/秘籍/10万字",
+      "unit": "per100k",
+      "floor": 10,
+      "hard": false
+    },
+    "upgrade_cost_clarity": {
+      "label": "升级代价清晰度（人工 0–100）",
+      "unit": "score"
+    },
+    "opening_overall": {
+      "label": "开篇综合分",
+      "unit": "score"
+    },
+    "opening_info": {
+      "label": "开篇信息控制分",
+      "unit": "score"
+    },
+    "opening_payoff": {
+      "label": "开篇回报分",
+      "unit": "score"
+    },
+    "opening_empathy": {
+      "label": "开篇共情分",
+      "unit": "score"
+    },
+    "opening_rhythm": {
+      "label": "开篇节奏分",
+      "unit": "score"
+    }
+  },
+  "items": [
+    {
+      "id": "sentence_paragraph",
+      "no": 1,
+      "layer": "language",
+      "icon": "📏",
+      "title": "句长与段落",
+      "question": "平均句长、长短句交替比、单段字数分布、断行习惯",
+      "common_misjudgment": "只学“短句有力”，全篇砍成电报体，丢了原有呼吸感",
+      "transfer_tags": [
+        "must_keep"
+      ],
+      "transfer_note": "句式节奏是风格内核的一部分；只学长度区间，不照搬具体句子。",
+      "metrics": [
+        "avg_sentence_chars",
+        "short_ratio",
+        "long_ratio",
+        "avg_para_chars",
+        "single_sentence_para_ratio"
+      ]
+    },
+    {
+      "id": "dialogue_narration",
+      "no": 2,
+      "layer": "language",
+      "icon": "💬",
+      "title": "对白与旁白",
+      "question": "对白字数 / 全文字数、对话标签用不用、潜台词密度",
+      "common_misjudgment": "目标 40%，自己写成 15%，节奏立刻发闷",
+      "transfer_tags": [
+        "must_keep"
+      ],
+      "transfer_note": "对白密度决定阅读节奏，是内核；对白里的具体口头禅才是个人习惯。",
+      "metrics": [
+        "dialogue_ratio",
+        "avg_dialogue_chars",
+        "tag_ratio",
+        "question_ratio"
+      ]
+    },
+    {
+      "id": "wordfreq_sensory",
+      "no": 3,
+      "layer": "language",
+      "icon": "🔠",
+      "title": "词频与感官",
+      "question": "高频动词、形容词密度、视觉/听觉/体感/嗅觉占比",
+      "common_misjudgment": "修仙战斗靠体感与气机，改成视觉主导就失重",
+      "transfer_tags": [
+        "personal_signature",
+        "replaceable_shell"
+      ],
+      "transfer_note": "专属意象/怪癖比喻是个人习惯，不该硬抄；五感通道配比可调，但别磨掉自己的主通道。",
+      "metrics": [
+        "dominant_sense",
+        "sense_visual_share",
+        "sense_audio_share",
+        "sense_touch_share",
+        "sense_smell_taste_share",
+        "ai_word_per_1000",
+        "simile_per_1000",
+        "colloquial_per_1000"
+      ]
+    },
+    {
+      "id": "narrator_attitude",
+      "no": 4,
+      "layer": "language",
+      "icon": "🎙️",
+      "title": "叙述者态度",
+      "question": "冷眼旁观、带调侃、跟着煽情；是否自检式插话",
+      "common_misjudgment": "最鲜明却最易漏的个人印记，错了全篇像赝品",
+      "transfer_tags": [
+        "must_keep",
+        "personal_signature"
+      ],
+      "transfer_note": "叙述态度是底色（必保）；但自检式插话、调侃口癖属于个人印记，学骨架不抄口癖。",
+      "metrics": [
+        "narrative_attitude",
+        "narrator_marker_per_1000",
+        "explanation_ratio",
+        "exclamation_density"
+      ]
+    },
+    {
+      "id": "pov_distance",
+      "no": 5,
+      "layer": "narrative",
+      "icon": "👁️",
+      "title": "视角与距离",
+      "question": "人称、限知/全知、跳视角频率、内心独白占比",
+      "common_misjudgment": "贴身独白改成外部观察，人物再像也不是那个味",
+      "transfer_tags": [
+        "must_keep"
+      ],
+      "transfer_note": "心理距离是风格内核，换成外部镜头会改整个叙事温度。",
+      "metrics": [
+        "first_person_ratio",
+        "inner_monologue_per_1000",
+        "psych_distance_index",
+        "psychological_distance"
+      ]
+    },
+    {
+      "id": "info_delivery",
+      "no": 6,
+      "layer": "narrative",
+      "icon": "📨",
+      "title": "信息投放",
+      "question": "每千字新设定数、设定靠对话/演示/旁白哪种带出",
+      "common_misjudgment": "一次性倾倒与随剧情滴灌是两种风格，差一个量级",
+      "transfer_tags": [
+        "must_keep",
+        "replaceable_shell"
+      ],
+      "transfer_note": "投放节奏是内核；被投放的势力/境界名字是可换的题材外壳。",
+      "metrics": [
+        "info_density_per_1000",
+        "info_score"
+      ]
+    },
+    {
+      "id": "event_scene",
+      "no": 7,
+      "layer": "rhythm",
+      "icon": "🎬",
+      "title": "事件与场景",
+      "question": "单章事件数、单场景平均字数、静/动场景切换频率",
+      "common_misjudgment": "战斗三章、赶路半章的老味被均摊后全篇发散",
+      "transfer_tags": [
+        "must_keep"
+      ],
+      "transfer_note": "事件密度与场景停留时长是节奏骨架，优先保结构。",
+      "metrics": [
+        "event_beats_per_chapter",
+        "scene_chars_mean"
+      ]
+    },
+    {
+      "id": "tension_payoff",
+      "no": 8,
+      "layer": "rhythm",
+      "icon": "⚡",
+      "title": "张力与爽点",
+      "question": "几章一个爽点、压抑几章释放一章、爽点类型配比",
+      "common_misjudgment": "只抄“爽”没抄憋屈长度，爽感反而塌",
+      "transfer_tags": [
+        "must_keep"
+      ],
+      "transfer_note": "爽点周期、压抑/释放比是换风格时最不能动的内核。",
+      "metrics": [
+        "payoff_interval_chapters",
+        "payoff_coverage_pct",
+        "avg_intensity",
+        "turning_points_per_10_chapters"
+      ]
+    },
+    {
+      "id": "chapter_hook",
+      "no": 9,
+      "layer": "rhythm",
+      "icon": "🪝",
+      "title": "章末断点",
+      "question": "断在台词、动作中途、悬念揭晓前还是情绪悬置",
+      "common_misjudgment": "断法直接决定追读，比文笔更影响留存",
+      "transfer_tags": [
+        "must_keep"
+      ],
+      "transfer_note": "章末断点承担追读契约，属于风格内核。",
+      "metrics": [
+        "hook_top",
+        "hook_top_share"
+      ]
+    },
+    {
+      "id": "role_address",
+      "no": 10,
+      "layer": "character_world",
+      "icon": "👥",
+      "title": "功能位与称呼",
+      "question": "配角各顶什么位、人物出场密度、称呼随关系怎么变",
+      "common_misjudgment": "把功能位抄成摆设，配角多了反而稀释主角",
+      "transfer_tags": [
+        "replaceable_shell",
+        "personal_signature"
+      ],
+      "transfer_note": "角色功能位是题材外壳可换；称呼体系带地域/口音是个人习惯，不该硬抄也不该磨掉。",
+      "metrics": [
+        "named_characters_per_100k_chars",
+        "top10_mention_share",
+        "address_terms_unique",
+        "role_label_coverage"
+      ]
+    },
+    {
+      "id": "upgrade_cost",
+      "no": 11,
+      "layer": "character_world",
+      "icon": "🪜",
+      "title": "升级与代价",
+      "question": "力量层级、资源来源、升级代价、留白留在哪一层",
+      "common_misjudgment": "代价不写清楚，爽点会退化成无成本开挂",
+      "transfer_tags": [
+        "must_keep",
+        "replaceable_shell"
+      ],
+      "transfer_note": "代价写法是内核（必保）；境界名/资源名为题材外壳（可换）。",
+      "metrics": [
+        "cost_mentions_per_100k",
+        "combat_no_cost_ratio",
+        "system_density_per_100k",
+        "upgrade_cost_clarity"
+      ]
+    },
+    {
+      "id": "opening_contract",
+      "no": 12,
+      "layer": "commercial",
+      "icon": "📈",
+      "title": "开篇与契约",
+      "question": "前 300 字四要素配比、前 10 章追读点、标签兑现点",
+      "common_misjudgment": "慢热开局照搬到快节奏平台，前 3 章就掉读者",
+      "transfer_tags": [
+        "must_keep"
+      ],
+      "transfer_note": "开篇入场机制与承诺兑现节奏是平台商业契约，属于风格内核。",
+      "metrics": [
+        "opening_overall",
+        "opening_info",
+        "opening_payoff",
+        "opening_empathy",
+        "opening_rhythm",
+        "payoff_coverage_pct"
+      ]
+    }
+  ],
+  "sensory_lexicon": {
+    "visual": [
+      "看见",
+      "看到",
+      "只见",
+      "望",
+      "瞧",
+      "盯",
+      "瞥",
+      "颜色",
+      "光芒",
+      "光",
+      "亮",
+      "暗",
+      "红",
+      "白",
+      "黑",
+      "青",
+      "蓝",
+      "紫",
+      "金",
+      "银",
+      "月光",
+      "阳光",
+      "火光",
+      "影子",
+      "身影",
+      "脸色",
+      "脸色",
+      "眉眼",
+      "眼睛",
+      "目光",
+      "模样",
+      "衣袍",
+      "衣角"
+    ],
+    "audio": [
+      "听见",
+      "听到",
+      "只听",
+      "声音",
+      "响声",
+      "声响",
+      "喊",
+      "叫",
+      "笑",
+      "哭",
+      "吼",
+      "喝",
+      "骂",
+      "问",
+      "答",
+      "铃",
+      "鼓",
+      "雷",
+      "脚步",
+      "喘息",
+      "呼吸",
+      "嗡",
+      "轰",
+      "啪",
+      "砰",
+      "叮",
+      "哗",
+      "吱",
+      "嘎",
+      "响",
+      "声"
+    ],
+    "touch": [
+      "冷",
+      "热",
+      "烫",
+      "凉",
+      "痛",
+      "疼",
+      "麻",
+      "痒",
+      "沉",
+      "重",
+      "轻",
+      "硬",
+      "软",
+      "湿",
+      "干",
+      "风",
+      "寒",
+      "暖",
+      "震",
+      "颤",
+      "抖",
+      "攥",
+      "握",
+      "触",
+      "碰",
+      "压",
+      "刺",
+      "酸",
+      "累",
+      "汗",
+      "呼吸",
+      "胸口",
+      "喉咙",
+      "指尖",
+      "指节"
+    ],
+    "smell_taste": [
+      "香",
+      "臭",
+      "腥",
+      "味道",
+      "气味",
+      "苦",
+      "甜",
+      "辣",
+      "咸",
+      "酸",
+      "酒气",
+      "药香",
+      "茶香",
+      "血腥",
+      "香气",
+      "臭味",
+      "尝",
+      "咬",
+      "吃",
+      "喝",
+      "咽"
+    ]
+  },
+  "attitude_lexicon": {
+    "sarcasm": [
+      "嗤",
+      "冷笑",
+      "讥",
+      "讽",
+      "阴阳怪气",
+      "哭笑不得",
+      "偏偏",
+      "倒是",
+      "竟",
+      "有趣",
+      "好一个",
+      "呵",
+      "摇了摇头",
+      "笑道",
+      "笑着"
+    ],
+    "sentimental": [
+      "泪",
+      "心酸",
+      "悲",
+      "痛",
+      "颤",
+      "哽咽",
+      "叹息",
+      "怅",
+      "酸楚",
+      "柔情",
+      "温暖",
+      "感动",
+      "心头一热",
+      "不忍",
+      "红了眼",
+      "鼻尖一酸"
+    ],
+    "intervention": [
+      "其实",
+      "显然",
+      "当然",
+      "不得不说",
+      "事实证明",
+      "由此可见",
+      "无疑",
+      "或许",
+      "大概",
+      "似乎",
+      "仿佛",
+      "原来",
+      "说到底",
+      "归根结底",
+      "换句话说",
+      "也就是说",
+      "这意味着",
+      "这说明",
+      "可见",
+      "恐怕",
+      "所谓"
+    ]
+  },
+  "inner_markers": [
+    "心想",
+    "暗想",
+    "暗道",
+    "心里",
+    "心中",
+    "心底",
+    "脑海里",
+    "琢磨",
+    "寻思",
+    "觉得",
+    "意识到",
+    "明白",
+    "知道",
+    "记得",
+    "想起",
+    "念头",
+    "暗自",
+    "盘算",
+    "思忖",
+    "猜测",
+    "怀疑",
+    "担心",
+    "害怕",
+    "希望",
+    "期待",
+    "犹豫",
+    "挣扎"
+  ],
+  "event_cues": [
+    "突然",
+    "忽然",
+    "就在这时",
+    "没想到",
+    "不料",
+    "竟然",
+    "谁知",
+    "岂料",
+    "变故",
+    "异变",
+    "骤然",
+    "猛地",
+    "霎时",
+    "下一刻",
+    "紧接着",
+    "话音未落",
+    "随即",
+    "当即",
+    "一把",
+    "冲",
+    "扑",
+    "劈",
+    "砍",
+    "刺",
+    "砸",
+    "逃",
+    "追",
+    "救",
+    "拦",
+    "闯",
+    "夺",
+    "攻",
+    "退",
+    "倒下",
+    "吐血",
+    "抓住",
+    "发现",
+    "决定",
+    "下令",
+    "传来"
+  ],
+  "scene_shift_cues": [
+    "与此同时",
+    "另一边",
+    "次日",
+    "第二天",
+    "翌日",
+    "片刻后",
+    "半个时辰后",
+    "一个时辰后",
+    "数日后",
+    "转眼",
+    "随后",
+    "回到",
+    "来到",
+    "走进",
+    "走出",
+    "踏入",
+    "离开",
+    "抵达",
+    "入夜",
+    "天亮"
+  ],
+  "cost_lexicon": [
+    "代价",
+    "消耗",
+    "耗费",
+    "损耗",
+    "反噬",
+    "折寿",
+    "寿命",
+    "重伤",
+    "吐血",
+    "虚弱",
+    "昏厥",
+    "后遗症",
+    "风险",
+    "换取",
+    "舍弃",
+    "献祭",
+    "欠",
+    "债",
+    "灵石",
+    "银子",
+    "银两",
+    "铜钱",
+    "伤势",
+    "疗伤",
+    "恢复",
+    "报仇",
+    "拼命",
+    "险些"
+  ],
+  "setting_entity_types": [
+    "place",
+    "faction",
+    "martial_art",
+    "manual",
+    "art_skill",
+    "weapon",
+    "accessory",
+    "species",
+    "social_ladder",
+    "currency",
+    "price_item"
+  ],
+  "address_suffixes": [
+    "哥",
+    "姐",
+    "爷",
+    "叔",
+    "婶",
+    "伯",
+    "婆",
+    "公",
+    "兄",
+    "弟",
+    "妹",
+    "师父",
+    "师傅",
+    "师兄",
+    "师姐",
+    "师弟",
+    "师妹",
+    "大人",
+    "老爷",
+    "公子",
+    "小姐",
+    "长老",
+    "宗主",
+    "掌门",
+    "前辈",
+    "道友",
+    "将军",
+    "先生",
+    "夫人",
+    "掌柜"
+  ],
+  "workflow": [
+    {
+      "step": 1,
+      "name": "读 3 章抓气味",
+      "desc": "凭直觉说出“它跟我的差别具体在哪一句”，别急着总结大道理。"
+    },
+    {
+      "step": 2,
+      "name": "拆 10 章找规律",
+      "desc": "按 12 项逐条记录，形成数值与写法对照。"
+    },
+    {
+      "step": 3,
+      "name": "抽 30 章验证",
+      "desc": "确认前 10 章规律不是单章特例，剔除偶发桥段；可用不同章段复跑核对。"
+    },
+    {
+      "step": 4,
+      "name": "同段仿写标定 + 定硬指标",
+      "desc": "挑一段熟情节，新风格与旧风格各写一遍并排对照；只定 2–3 条可卡稿的硬指标。"
+    },
+    {
+      "step": 5,
+      "name": "写满 2 万字再复查",
+      "desc": "前 5000 字一定别扭，那是手在换挡，不是方向错了；写满 2 万字用同一张卡复测。"
+    }
+  ]
+}

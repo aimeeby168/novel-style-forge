@@ -30,7 +30,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import book_scan as bs
 import style_thresholds as st
 
-VERSION = "3.5"
+VERSION = "3.6"
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 SPEC_DIRNAME = "spec"
 DISCLAIMER = (
@@ -50,7 +50,7 @@ PARAMS: List[Tuple[str, str, str, List[str]]] = [
 ]
 
 METRIC_LABELS: Dict[str, str] = {
-    "avg_sentence_chars": "平均句长（字）", "short_ratio": "短句占比（≤12字）", "long_ratio": "长句占比（≥35字）",
+    "avg_sentence_chars": "平均句长（字）", "short_ratio": "短句占比（≤12字）", "long_ratio": "长句占比（≥30字）",
     "avg_para_chars": "平均段长（字）", "single_sentence_para_ratio": "独句段占比",
     "dialogue_ratio": "对白占比", "avg_dialogue_chars": "对白平均长度（字）",
     "question_ratio": "对白问句占比", "tag_ratio": "对白提示语覆盖",
@@ -255,7 +255,7 @@ def compute_metrics(text: str) -> Dict[str, Any]:
             "avg_sentence_chars": _round(statistics.mean(sent_lens), 2) if sent_lens else 0.0,
             "median_sentence_chars": _round(statistics.median(sent_lens), 1) if sent_lens else 0.0,
             "short_ratio": _round(sum(1 for n in sent_lens if n <= 12) / len(sent_lens), 3) if sent_lens else 0.0,
-            "long_ratio": _round(sum(1 for n in sent_lens if n >= 35) / len(sent_lens), 3) if sent_lens else 0.0,
+            "long_ratio": _round(sum(1 for n in sent_lens if n >= 30) / len(sent_lens), 3) if sent_lens else 0.0,
             "std_sentence_chars": _round(statistics.pstdev(sent_lens), 2) if len(sent_lens) > 1 else 0.0,
         },
         "paragraph_space": {
@@ -551,7 +551,7 @@ def _line_actions(line: str) -> Tuple[List[str], List[str], bool, bool]:
     lens = [_nonspace_len(s) for s in sents if _nonspace_len(s) > 0]
     avg = sum(lens) / len(lens) if lens else 0
     has_short = any(n <= 12 for n in lens)
-    has_long = any(n >= 35 for n in lens)
+    has_long = any(n >= 30 for n in lens)
     if lens:
         if avg <= 14 and has_short:
             actions.append("短句推进")
@@ -590,7 +590,8 @@ def _line_actions(line: str) -> Tuple[List[str], List[str], bool, bool]:
     return actions, warns, has_dialogue, not has_dialogue
 
 
-def verify_draft(spec: Dict[str, Any], draft_text: str, chars: int = 300, title: str = "") -> Dict[str, Any]:
+def verify_draft(spec: Dict[str, Any], draft_text: str, chars: int = 300, title: str = "",
+                 imitation: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     sample = take_chars(draft_text, max(100, int(chars)))
     metrics = compute_metrics(sample)
     checks = compare_metrics(spec, metrics)
@@ -672,11 +673,29 @@ def verify_draft(spec: Dict[str, Any], draft_text: str, chars: int = 300, title:
         fixes.append(f"{row['label']}：试稿 {_fmt_metric(row['metric'], row['value'])}，"
                      f"目标 {lo_s}–{hi_s}（源书基线 {_fmt_metric(row['metric'], row.get('source_baseline'))}）"
                      f"→ {_fix_advice(row['metric'], direction)}")
+    # v3.28：拆解→仿写桥接检查（可选；有 narrator/coding/style-gap 产物才跑）
+    imitation_checks: List[Dict[str, Any]] = []
+    if isinstance(imitation, dict) and imitation.get("available"):
+        try:
+            import imitation_bridge as _ib
+            icheck = _ib.check_draft(imitation, sample)
+            imitation_checks = icheck.get("checks") or []
+            for c in imitation_checks:
+                if c.get("status") == "warn":
+                    fixes.append(f"[仿写桥接·{c.get('label')}] {c.get('message')} → {c.get('advice')}")
+            if any(c.get("status") == "warn" for c in imitation_checks) and verdict == "通过（试稿初筛）":
+                verdict = "需修改（仿写桥接预警）"
+        except Exception as e:  # 桥接异常不阻断七参数验货
+            imitation_checks = [{"area": "bridge", "status": "info", "label": "桥接检查异常",
+                                 "message": str(e), "advice": "检查 imitation_bridge.py 与拆解 JSON 是否可读",
+                                 "value": None, "target": None, "source": ""}]
+
     return {
         "schema_version": "1.0", "version": VERSION, "generated_at": _now(), "title": title or "试稿300字验货",
         "chars_requested": chars, "chars_sampled": metrics["summary"]["chars"], "truncated": _nonspace_len(draft_text) > metrics["summary"]["chars"],
         "sample_text": sample, "verdict": verdict, "fit_score": score,
         "param_checks": param_rows, "metric_checks": checks, "lines": lines,
+        "imitation_used": bool(imitation_checks), "imitation_checks": imitation_checks,
         "fixes": fixes, "notes": [
             "只截取前 300 个非空白字符做试稿初筛；短样本的占比类指标波动较大，不能替代全章门禁。",
             "逐行标注是启发式技术动作标签，不是文学优劣判断；出现 warn 时按建议回看原句。",
@@ -690,7 +709,7 @@ def _fix_advice(metric: str, direction: str = "") -> str:
     base = {
         "avg_sentence_chars": "句子偏短：合并同一动作的碎句，在压迫/异象处补一句长句" if direction == "low" else "句子偏长：动作处拆成 1–2 个短句，长句留给压迫/异象",
         "short_ratio": "增加短句落点（动作、对白、转折各留一句短句）" if direction == "low" else "减少碎句，把同一动作的短句合并",
-        "long_ratio": "把超过 35 字的长句拆成 2–3 个动作/信息句" if direction != "low" else "在压迫/异象/长镜头处补一句长句拉开呼吸",
+        "long_ratio": "把超过 30 字的长句拆成 2–3 个动作/信息句" if direction != "low" else "在压迫/异象/长镜头处补一句长句拉开呼吸",
         "avg_para_chars": "按镜头/动作/新线索断段，避免一段超过 4 行" if direction != "low" else "段落过碎：把同一镜头/同一动作的段落合并",
         "single_sentence_para_ratio": "关键情绪峰值或转折处独句成段，其他段落合并信息" if direction == "low" else "减少连续独句段，按镜头/动作/新线索成段"
         ,
@@ -865,6 +884,12 @@ def render_verify_md(rep: Dict[str, Any]) -> str:
                      f"{'、'.join(ln.get('actions') or []) or '—'} | {'；'.join(ln.get('warnings') or []) or '—'} | {ln.get('advice') or '—'} |")
     if rep.get("fixes"):
         lines += ["", "## 改写指令", ""] + [f"- {x}" for x in rep["fixes"]]
+    if rep.get("imitation_checks"):
+        lines += ["", "## 🧩 仿写桥接检查（拆解约束自动验货）", "",
+                  "| 区域 | 检查项 | 结果 | 说明 | 改法 |", "|---|---|---|---|---|"]
+        for c in rep["imitation_checks"]:
+            icon = "⚠️" if c.get("status") == "warn" else ("✅" if c.get("status") == "pass" else "ℹ️")
+            lines.append(f"| {c.get('area')} | {c.get('label')} | {icon} {c.get('status')} | {c.get('message')} | {c.get('advice') or '—'} |")
     lines += ["", "## 边界", ""] + [f"- {x}" for x in rep.get("notes", [])]
     return "\n".join(lines) + "\n"
 
@@ -887,6 +912,20 @@ def render_verify_html(rep: Dict[str, Any]) -> str:
         )
     fixes = "".join(f"<li>{_esc(x)}</li>" for x in rep.get("fixes", [])) or "<li>参数均在目标区间内，保持当前写法。</li>"
     notes = "".join(f"<li>{_esc(x)}</li>" for x in rep.get("notes", []))
+    imitation_html = ""
+    if rep.get("imitation_checks"):
+        rows = []
+        for c in rep["imitation_checks"]:
+            st = c.get("status")
+            icon = "⚠️" if st == "warn" else ("✅" if st == "pass" else "ℹ️")
+            cls = "warn" if st == "warn" else ("ok" if st == "pass" else "muted")
+            rows.append(
+                f"<tr><td>{_esc(c.get('area'))}</td><td>{_esc(c.get('label'))}</td>"
+                f"<td class='{cls}'>{icon} {_esc(st)}</td><td class='txt'>{_esc(c.get('message'))}</td>"
+                f"<td class='txt'>{_esc(c.get('advice') or '—')}</td></tr>")
+        imitation_html = ("<section><h2>🧩 仿写桥接检查（拆解约束自动验货）</h2><div class='scroll'><table>"
+                          "<thead><tr><th>区域</th><th>检查项</th><th>结果</th><th>说明</th><th>改法</th></tr></thead>"
+                          f"<tbody>{''.join(rows)}</tbody></table></div></section>")
     verdict_cls = "ok" if "通过" in str(rep.get("verdict")) else ("warn" if "需修改" in str(rep.get("verdict")) else "bad")
     body = f"""
 <header><h1>🔬 300 字逐行验货</h1><p>{_esc(rep.get('title'))} ｜ 取样 {_esc(rep.get('chars_sampled'))} 字 ｜ {_esc(rep.get('generated_at'))}</p>
@@ -895,6 +934,7 @@ def render_verify_html(rep: Dict[str, Any]) -> str:
 <tbody>{metric_rows}</tbody></table></div></section>
 <section><h2>🧾 逐行标注（300 字样段）</h2><div class="scroll"><table><thead><tr><th>#</th><th>文本</th><th>技术动作</th><th>提醒</th><th>改法</th></tr></thead>
 <tbody>{''.join(line_rows)}</tbody></table></div></section>
+{imitation_html}
 <section><h2>🛠️ 改写指令</h2><ol>{fixes}</ol><h2>📎 边界</h2><ul class="notes">{notes}</ul></section>
 """
     return _page(f"300字验货 · {rep.get('title')}", body, back_href="../../index.html")
@@ -1040,7 +1080,16 @@ def dispatch_spec(args: argparse.Namespace) -> int:
         if not draft_path.exists():
             raise FileNotFoundError(f"找不到试稿：{draft_path}")
         text = draft_path.read_text(encoding="utf-8")
-        rep = verify_draft(spec, text, chars=args.chars, title=args.title or draft_path.stem)
+        imitation = None
+        try:
+            import imitation_bridge as _ib
+            pack = _ib.load_pack_if_any(str(deep)) or _ib.assemble_pack(str(deep))
+            if pack.get("available"):
+                imitation = pack
+        except Exception:
+            imitation = None
+        rep = verify_draft(spec, text, chars=args.chars, title=args.title or draft_path.stem,
+                           imitation=imitation)
         (out / f"{stem}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
         md_text = render_verify_md(rep)
         try:

@@ -74,6 +74,17 @@ PLACE_SUSPECT_SUFFIXES = set(_WT.get("place_suspect_suffixes") or [])
 EXTRA_PLACE_2CHAR = set(_WT.get("extra_place_2char") or [])
 PLACE_SUSPECT_WHITELIST: set = set(_WT.get("place_suspect_whitelist") or [])
 FACTION_EXACT_WHITELIST: set = set(_WT.get("faction_exact_whitelist") or [])
+PLACE_BAD_PREFIX_START = set("而但也却并且又还就才都只很太更最被把给让从到对于与和及或但所因如若虽且即则便仍竟曾已将正刚先再越真比座方俩刻返抵夺攻么等主率支数")
+FACTION_BAD_PREFIX_START = set("而但也却并且又还就才都只很太更最被把给让从到对于与和及或但所因如若虽且即则便仍竟曾已将正刚先再越真比座过副无俩刻率数支")
+MODAL_PREFIX = {
+    "难免", "偶尔", "依然", "仍然", "总会", "不会", "就会", "才会", "只是", "可能", "怎么", "什么",
+    "哪里", "这里", "那里", "肯定", "必然", "应该", "也许", "大概", "或许", "已经", "曾经", "正在",
+    "马上", "立刻", "立即", "突然", "忽然", "果然", "居然", "竟然", "当然", "确实", "其实", "本来",
+    "原来", "从来", "向来", "一直", "始终", "总是", "老是", "常常", "经常", "有时", "有时候",
+    "不免", "怎能", "岂能", "依旧", "必定", "一定", "应当", "将要", "顿时", "渐渐", "慢慢", "往往",
+    "恐怕", "概率", "甚至", "化身", "说不定", "搞不好", "大约", "互相",
+}
+HONORIFIC_PREFIX = {"本尊", "师尊", "徒儿", "弟子", "诸位", "各位", "大家", "长老", "宗主", "掌门", "老祖", "老祖宗", "修士", "大部队"}
 
 
 def apply_book_lexicon(target: Path | str) -> Dict[str, Any]:
@@ -185,6 +196,20 @@ def clean_place_candidate(raw: str, surname_chars: Optional[set] = None) -> str:
     name = prefix + suf
     if name in PLACE_STOP or any(w in name for w in BAD_NAME_PARTS):
         return ""
+    # 成语/诗句/短语断片（济沧海/似银河/川归海/然大家/谷少谷/以月影宗）
+    if name[0] in "以然起" or re.search(r"(?:沧海|银河|归海|大家|少谷|少宗|少门)$", name):
+        return ""
+    # 叠字尾（灵犀谷谷/剑阁阁）和前字以数字/量词开头的伪名（三名剑阁）直接丢弃
+    if prefix.endswith(suf):
+        return ""
+    if prefix[0] in "一二两三四五六七八九十百千万几半名位众各某该此那这":
+        return ""
+    if prefix.startswith("而") or prefix[0] in PLACE_BAD_PREFIX_START:
+        return ""
+    if len(prefix) == 2 and prefix.endswith("色"):
+        return ""
+    if prefix.endswith(("宗", "门", "派", "阁", "殿", "宫", "谷", "族", "会", "帮", "教")) and not prefix.endswith(suf):
+        return ""
     if len(name) < 2:
         return ""
     # 两字短名容易误报（重楼/木塔/大山），仅保留白名单
@@ -222,6 +247,48 @@ def clean_faction_candidate(raw: str, is_long: bool = False) -> str:
         return ""
     name = prefix + suf
     if len(name) < 2 or len(name) > 12 or name in FACTION_STOP or name in ea.FACTION_STOP or name in FACTION_EXTRA_STOP:
+        return ""
+    if name[0] in "以然起" or re.search(r"(?:沧海|银河|归海|大家|少谷|少宗|少门)$", name):
+        return ""
+    if prefix[0] in FACTION_BAD_PREFIX_START:
+        return ""
+    # “本尊会/师尊教/诸位宗/难免会/好好教”等称谓或情态/叠词碎片不是势力
+    if prefix in HONORIFIC_PREFIX or prefix in MODAL_PREFIX:
+        return ""
+    if suf in ("会", "帮", "教", "派", "盟", "宗", "族", "门") and re.fullmatch(r"(.)\1", prefix):
+        return ""
+    if suf == "宗" and prefix in HONORIFIC_PREFIX:
+        return ""
+    # 叠字尾（刀宗宗/剑阁阁）与过长“会/盟”类伪名（长风破浪会）过滤
+    if prefix.endswith(suf):
+        return ""
+    if prefix[0] in "一二两三四五六七八九十百千万几半名位众各某该此那这":
+        return ""
+    if suf in ("会", "盟", "帮", "派", "教") and len(prefix) > 2:
+        return ""
+    if suf == "会" and any(ch in "便就才都也还总却" for ch in prefix):
+        return ""
+    # “难免会/偶尔会/不会/就会…”这类情态短语不是帮会
+    if suf == "会" and prefix in {
+        "难免", "偶尔", "总会", "不会", "就会", "才会", "只是", "可能", "怎么", "什么",
+        "哪里", "这里", "那里", "肯定", "必然", "应该", "也许", "大概", "或许", "已经",
+        "曾经", "正在", "马上", "立刻", "立即", "突然", "忽然", "果然", "居然", "竟然",
+        "当然", "确实", "其实", "本来", "原来", "从来", "向来", "一直", "始终", "总是",
+        "老是", "常常", "经常", "有时", "有时候", "难免", "不免", "怎能", "岂能",
+    }:
+        return ""
+    if suf in ("族", "家族") and prefix in {"大家", "国家", "民族", "世家", "家族", "诸位", "各位", "所有", "整个", "这个", "那个", "一个"}:
+        return ""
+    if suf == "门" and prefix.endswith(("塔", "楼", "阁", "殿", "宫", "城", "山", "院", "府", "庄", "寺", "庙", "观", "桥", "街", "路", "司", "局", "部", "所")):
+        return ""
+    if suf == "军" and prefix.endswith(("族大", "人大", "妖魔大", "鬼大", "神大", "仙大")):
+        return ""
+    # 结尾“所/帮/会”等需有组织语义，过滤“剑气所/目光所/鼓腮帮”这类动作片段
+    if suf == "所" and prefix not in {"研究", "事务", "派出", "卫生", "诊疗", "看守", "拘留", "招待", "办事", "税务", "工商", "邮电", "供电", "供水", "天机"}:
+        return ""
+    if suf == "帮" and len(prefix) == 2 and prefix[0] in "鼓拍挥摇摆哭笑喊叫吃喝呼吸":
+        return ""
+    if prefix in {"宗主", "掌门", "长老", "弟子", "城主", "家主", "峰主", "谷主", "阁主", "殿主", "堂主", "护法", "执事"}:
         return ""
     if name in FACTION_EXACT_WHITELIST:
         return name
@@ -435,6 +502,11 @@ def analyze(source: str, book_map_path: str, out_dir: Path, characters_arg: str 
         for cn in char_names:
             if len(cn) >= 2 and cn in name and cn != name:
                 return True
+        # “清然会”这类由三字人名尾两字 + 势力后缀拼出的碎片
+        if len(name) <= 4:
+            for cn in char_names:
+                if len(cn) >= 3 and name.startswith(cn[-2:]):
+                    return True
         return False
 
     exclude = set(_split_names(exclude_arg))

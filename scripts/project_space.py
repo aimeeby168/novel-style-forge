@@ -281,9 +281,9 @@ def scan_links(root_arg: str) -> Dict[str, Any]:
     if deep.is_dir():
         for p in sorted(deep.rglob("*.html")):
             rel_p = p.relative_to(deep).as_posix()
-            # 运行审计页是运维产物（audit/run-audit.html），不属于模块知识页；
-            # 它由 pipeline/audit 命令直接产出，不计入孤儿页与模块导航检查。
-            if rel_p.startswith("audit/"):
+            # 运行审计页/自动确认页/一致性审计页是运维产物（audit/、_forge/、consistency/），不属于模块知识页；
+            # 它们由 pipeline/audit/auto_confirm/consistency 命令直接产出，不计入孤儿页与模块导航检查。
+            if rel_p.startswith("audit/") or rel_p.startswith("_forge/") or rel_p.startswith("consistency/"):
                 continue
             html_count += 1
             pages.append(rel_p)

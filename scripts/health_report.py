@@ -28,6 +28,8 @@ TZ = timezone(timedelta(hours=8))
 
 # 占位页标记：页面只写“怎么补”的说明、不含数据，状态记“占位待补”而不是“已生成”
 PLACEHOLDER_MARK = "<!-- NSFORGE:PLACEHOLDER -->"
+# 自动草稿标记：由 health_heal --smart 等自动生成的脚手架，不冒充正式完成 / human_confirmed
+AUTO_DRAFT_MARK = "<!-- NSFORGE:AUTO_DRAFT -->"
 
 # 模块元数据统一来自 assets/module-registry.json；新增模块只改注册表，不改本文件。
 _REG = cfg.module_registry()
@@ -62,12 +64,50 @@ def _meta_of(obj: Dict[str, Any]) -> tuple[str, str]:
     return gen, ver
 
 
+def _detect_project_type(project_dir: Path, meta: Dict[str, Any]) -> str:
+    """识别项目类型：写作项目 / 拆解项目 / 未知；用于健康模块适用性判断。"""
+    pt = str(meta.get("project_type") or "").strip()
+    if pt:
+        return pt
+    if "style" in meta or "imitation_purity" in meta or (project_dir / "chapters").is_dir():
+        return "writing"
+    if (project_dir / "book-map").is_dir() and (project_dir / "deep-dive").is_dir():
+        return "novel-analysis"
+    return "unknown"
+
+
+def _module_applicable(mid: str, project_dir: Path, deep: Path, meta: Dict[str, Any], ptype: str) -> tuple[bool, str]:
+    """Phase A 适用性识别：拆解项目没有写作正文与读者数据时，retention 不适用。"""
+    if mid == "retention":
+        chapters = project_dir / "chapters"
+        has_chapters = False
+        if chapters.is_dir():
+            has_chapters = any(
+                p.is_file() and p.suffix.lower() in (".md", ".txt") and p.stat().st_size > 40
+                for p in chapters.rglob("*")
+            )
+        explicit = any((p / "retention-map.json").is_file() for p in (deep / "retention", project_dir / "world"))
+        if ptype == "writing" or has_chapters or explicit:
+            return True, ""
+        return False, "拆解项目暂无写作正文/读者数据；建立写作项目并写入章节后启用"
+    # P0：题材 module_policy.not_applicable → 判「不适用」，不再算缺失/触发自动补产
+    try:
+        import genre_profile as _gp
+        na, reason = _gp.is_not_applicable(project_dir, mid)
+        if na:
+            return False, reason
+    except Exception:
+        pass
+    return True, ""
+
+
 def collect_health(root_arg: str) -> Dict[str, Any]:
     project_dir, deep = _resolve(root_arg)
     if not deep.is_dir():
         raise FileNotFoundError(f"找不到 deep-dive 目录：{deep}")
     src = None
     meta = _read_json(project_dir / "project.json")
+    ptype = _detect_project_type(project_dir, meta)
     if meta.get("source"):
         sp = Path(str(meta["source"]))
         if sp.is_file():
@@ -76,6 +116,11 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
 
     rows: List[Dict[str, Any]] = []
     mtimes: Dict[str, float] = {}
+    # pipeline-defaults 的 output_override 表示模块的正式契约产物（如 enemies 的 candidates.*）
+    try:
+        pdefs = (cfg.load_asset("pipeline-defaults.json", {}) or {}).get("modules") or {}
+    except Exception:
+        pdefs = {}
     # optional 且两边都不存在的模块不纳入本轮（保持旧项目 22 项口径兼容）
     active_modules = []
     for m in MODULES:
@@ -88,8 +133,21 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
     for m in active_modules:
         hp = deep / m["html"]
         jp = deep / m["json"] if m["json"] else None
-        h_exists = hp.is_file()
-        j_exists = bool(jp and jp.is_file())
+        override = (pdefs.get(m["id"]) or {}).get("output_override")
+        if isinstance(override, list) and override:
+            ov_paths = [deep / str(rel) for rel in override if rel]
+            h_exists = any(p.is_file() for p in ov_paths)
+            j_exists = bool(ov_paths) and all(p.is_file() for p in ov_paths)
+            json_ov = next((p for p in ov_paths if p.suffix.lower() == ".json"), None)
+            html_ov = next((p for p in ov_paths if p.suffix.lower() in (".html", ".md")), ov_paths[0] if ov_paths else hp)
+            jp = json_ov if json_ov else None
+            hp = html_ov if html_ov else hp
+            html_rel = str(hp.relative_to(deep)) if hp.is_relative_to(deep) else str(hp)
+            json_rel = str(jp.relative_to(deep)) if jp and jp.is_relative_to(deep) else ""
+        else:
+            h_exists = hp.is_file()
+            j_exists = bool(jp and jp.is_file())
+            html_rel, json_rel = m["html"], m["json"]
         jdata = _read_json(jp) if j_exists and jp else {}
         gen, ver = _meta_of(jdata)
         mt = 0.0
@@ -98,6 +156,7 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
         elif hp.is_file():
             mt = hp.stat().st_mtime
         mtimes[m["id"]] = mt
+        applicable, applicable_reason = _module_applicable(m["id"], project_dir, deep, meta, ptype)
         if h_exists and (not m["json"] or j_exists):
             status = "已生成"
         elif h_exists and m["json"] and not j_exists:
@@ -107,19 +166,32 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
         else:
             status = "缺失"
         # 占位页（只写说明、不产出数据）单独记状态，避免把“占位”当“已生成”
+        html_text = ""
         if h_exists:
             try:
-                if PLACEHOLDER_MARK in hp.read_text(encoding="utf-8", errors="ignore"):
+                html_text = hp.read_text(encoding="utf-8", errors="ignore")
+                if PLACEHOLDER_MARK in html_text:
                     status = "占位待补"
+                if AUTO_DRAFT_MARK in html_text or jdata.get("status") == "auto_draft":
+                    status = "自动草稿"
             except Exception:
                 pass
+        # 自动聚合 0 张有效抽样卡时，author-profile 不算正式完成（区别于自动草稿）
+        if m["id"] == "author_profile" and status == "已生成":
+            ap = jdata or _read_json(deep / "author-profile.json")
+            if ap and int(ap.get("valid_cards") or 0) == 0 and ap.get("status") != "auto_draft":
+                status = "缺失（无有效抽样卡）"
+        if not applicable:
+            # 题材不适用/拆解项目无正文：统一标「不适用」（即使历史上已生成旧产物，也不再计入缺失或重跑）
+            status = "不适用"
         stale_reason = ""
-        if h_exists and src_mtime and mt and src_mtime > mt + 60:
+        if applicable and status == "已生成" and h_exists and src_mtime and mt and src_mtime > mt + 60:
             stale_reason = "源小说比报告新"
         rows.append({
-            "id": m["id"], "name": m["name"], "html": m["html"], "json": m["json"], "deps": m["deps"],
+            "id": m["id"], "name": m["name"], "html": html_rel, "json": json_rel, "deps": m["deps"],
             "hint": m["hint"], "exists_html": h_exists, "exists_json": j_exists,
-            "status": status, "generated_at": gen, "version": ver, "stale_reason": stale_reason,
+            "status": status, "applicable": applicable, "applicable_reason": applicable_reason,
+            "generated_at": gen, "version": ver, "stale_reason": stale_reason,
             "mtime": mt,
         })
 
@@ -134,9 +206,12 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
                 r["stale_reason"] = f"上游 {dep} 比它新（超过 6 小时）"
                 break
 
-    # 依赖缺口（缺失的上游）
+    # 依赖缺口（缺失的上游；自动草稿/不适用不算缺口）
     for r in rows:
-        r["deps_missing"] = [d for d in r["deps"] if d in by_id and by_id[d]["status"] != "已生成"]
+        r["deps_missing"] = [
+            d for d in r["deps"]
+            if d in by_id and by_id[d]["status"] not in ("已生成", "自动草稿", "不适用")
+        ]
 
     # 孤儿页面
     try:
@@ -147,15 +222,18 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
         scan = {"orphan_pages": [], "dead_links": [], "html_count": 0}
     orphans = scan.get("orphan_pages") or []
 
-    # 建议重跑顺序：缺失/缺页/过期，按依赖顺序
-    need_ids = {r["id"] for r in rows if r["status"] != "已生成" or r["stale_reason"]}
+    # 建议重跑顺序：缺失/缺页/过期，按依赖顺序；自动草稿与不适用不进重跑队列
+    need_ids = {
+        r["id"] for r in rows
+        if (r["status"] not in ("已生成", "自动草稿", "不适用") or r["stale_reason"])
+    }
     rerun: List[Dict[str, Any]] = []
     for rank, mid in enumerate(_PRIORITY, 1):
         r = by_id.get(mid)
         if not r or mid not in need_ids:
             continue
         reason = []
-        if r["status"] != "已生成":
+        if r["status"] not in ("已生成", "自动草稿", "不适用"):
             reason.append(r["status"])
         if r["stale_reason"]:
             reason.append(r["stale_reason"])
@@ -164,7 +242,9 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
     summary = {
         "modules": len(rows),
         "generated": sum(1 for r in rows if r["status"] == "已生成"),
-        "missing": sum(1 for r in rows if r["status"] == "缺失"),
+        "auto_draft": sum(1 for r in rows if r["status"] == "自动草稿"),
+        "not_applicable": sum(1 for r in rows if r["status"] == "不适用"),
+        "missing": sum(1 for r in rows if r["status"].startswith("缺失")),
         "partial": sum(1 for r in rows if r["status"] in ("缺 JSON", "缺 HTML")),
         "placeholder": sum(1 for r in rows if r["status"] == "占位待补"),
         "stale": sum(1 for r in rows if r["stale_reason"]),
@@ -184,7 +264,7 @@ def collect_health(root_arg: str) -> Dict[str, Any]:
     }
     return {
         "schema_version": "1.0", "version": VERSION, "generated_at": _now(),
-        "project": project_dir.name, "deep_dive": str(deep), "source": str(src) if src else "",
+        "project": project_dir.name, "project_type": ptype, "deep_dive": str(deep), "source": str(src) if src else "",
         "summary": summary, "modules": rows, "orphan_pages": orphans,
         "dead_links": scan.get("dead_links") or [], "rerun_plan": rerun, "platform": platform,
     }
@@ -199,7 +279,7 @@ def render_md(rep: Dict[str, Any]) -> str:
     L = [
         f"# 项目健康总览 · {rep['project']}", "",
         f"> health_report.py v{rep['version']} · {rep['generated_at']} · deep-dive：`{rep['deep_dive']}`", "",
-        f"- 模块 {s['modules']} 个：已生成 {s['generated']} ｜ 缺失 {s['missing']} ｜ 半成品 {s['partial']} ｜ 占位待补 {s.get('placeholder', 0)} ｜ 可能过期 {s['stale']}",
+        f"- 模块 {s['modules']} 个：已生成 {s['generated']} ｜ 自动草稿 {s.get('auto_draft', 0)} ｜ 不适用 {s.get('not_applicable', 0)} ｜ 缺失 {s['missing']} ｜ 半成品 {s['partial']} ｜ 占位待补 {s.get('placeholder', 0)} ｜ 可能过期 {s['stale']}",
         f"- HTML 页面 {s['html_count']} 个：孤儿页 {s['orphans']} ｜ 失效链接 {s['dead_links']}",
         f"- 建议重跑 {s['rerun']} 项",
         f"- 平台快照：{rep.get('platform', {}).get('name', '番茄小说')} {rep.get('platform', {}).get('effective_date', '—')}（已检查 {rep.get('platform', {}).get('checked_at', '—')}，距今 {rep.get('platform', {}).get('stale_days', '—')} 天）" + (" ⚠️ 已超期，请更新 assets/platform-profiles/tomato/YYYY-MM.json" if rep.get('platform', {}).get('stale_warning') else ""), "",
@@ -209,6 +289,8 @@ def render_md(rep: Dict[str, Any]) -> str:
     ]
     for r in rep["modules"]:
         warn = r.get("stale_reason") or ("缺依赖：" + "、".join(r.get("deps_missing") or []) if r.get("deps_missing") else "")
+        if r["status"] == "不适用" and r.get("applicable_reason"):
+            warn = warn or r["applicable_reason"]
         meta = " / ".join(x for x in (r.get("generated_at"), r.get("version")) if x) or "—"
         L.append(f"| {r['name']} | {r['status']} | {'、'.join(r['deps']) or '—'} | {meta} | {warn or '—'} | `{r['hint']}` |")
     L += ["", "## 2. 依赖关系与建议重跑顺序", ""]
@@ -237,8 +319,15 @@ def render_html(rep: Dict[str, Any]) -> str:
     s = rep["summary"]
     rows = []
     for r in rep["modules"]:
-        cls = "ok" if r["status"] == "已生成" and not r.get("stale_reason") else ("bad" if r["status"] == "缺失" else "warn")
+        if r["status"] == "已生成" and not r.get("stale_reason"):
+            cls = "ok"
+        elif r["status"].startswith("缺失") or r["status"] in ("缺 JSON", "缺 HTML"):
+            cls = "bad"
+        else:
+            cls = "warn"
         warn = r.get("stale_reason") or ("缺依赖：" + "、".join(r.get("deps_missing") or []) if r.get("deps_missing") else "")
+        if r["status"] == "不适用" and r.get("applicable_reason"):
+            warn = warn or r["applicable_reason"]
         meta = " / ".join(x for x in (r.get("generated_at"), r.get("version")) if x) or "—"
         rows.append(
             f"<tr><td>🗂️ {_esc(r['name'])}</td><td class='{cls}'>{_esc(r['status'])}</td>"
@@ -275,6 +364,8 @@ ol,ul{{margin:6px 0;padding-left:20px}}footer{{font-size:12px;color:var(--muted)
 <p>模块状态 · 过期提醒 · 孤儿页面 · 依赖与重跑顺序 ｜ <a style="color:#fff" href="../index.html">← 返回项目总览</a> ｜ <a style="color:#fff" href="../coach/coach-map.html">🎯 仿写陪练</a></p></header>
 <div class="stats">
 <div class="stat"><b>{s['generated']}/{s['modules']}</b><span>模块已生成</span></div>
+<div class="stat"><b>{s.get('auto_draft', 0)}</b><span>自动草稿</span></div>
+<div class="stat"><b>{s.get('not_applicable', 0)}</b><span>不适用</span></div>
 <div class="stat"><b>{s['missing'] + s['partial']}</b><span>缺失 / 半成品</span></div>
 <div class="stat"><b>{s.get('placeholder', 0)}</b><span>占位待补</span></div>
 <div class="stat"><b>{s['stale']}</b><span>可能过期</span></div>
@@ -326,7 +417,7 @@ def cmd_health(args: argparse.Namespace) -> int:
         print(json.dumps(rep, ensure_ascii=False, indent=2))
         return 0
     s = rep["summary"]
-    print(f"项目健康：{rep['project']} ｜ 模块 {s['generated']}/{s['modules']} 已生成 ｜ 缺失/半成品 {s['missing'] + s['partial']} ｜ 占位待补 {s.get('placeholder', 0)} ｜ 可能过期 {s['stale']}")
+    print(f"项目健康：{rep['project']} ｜ 模块 {s['generated']}/{s['modules']} 已生成 ｜ 自动草稿 {s.get('auto_draft', 0)} ｜ 不适用 {s.get('not_applicable', 0)} ｜ 缺失/半成品 {s['missing'] + s['partial']} ｜ 占位待补 {s.get('placeholder', 0)} ｜ 可能过期 {s['stale']}")
     print(f"HTML {s['html_count']} 个 ｜ 孤儿页 {s['orphans']} ｜ 失效链接 {s['dead_links']} ｜ 建议重跑 {s['rerun']} 项")
     if rep["rerun_plan"]:
         print("建议重跑顺序：")

@@ -1,8 +1,25 @@
 {
   "schema": "novel-style-forge/module-registry@1",
-  "version": "1.3",
+  "version": "1.7",
   "description": "模块注册表：health_report / entity_index / project_space / deep_dive 的统一模块元数据来源。",
   "modules": [
+    {
+      "id": "genre_route",
+      "name": "题材路由与词包",
+      "html": "genre/genre-route.html",
+      "json": "genre/genre-route.json",
+      "deps": [
+        "book_map"
+      ],
+      "hint": "genre_router.py route <项目> [--genre <id>]",
+      "icon": "🧭",
+      "desc": "多标签题材路由（主题材/副题材/五风格轴/置信度）、module_policy 驱动流水线与健康适用性、词包反馈≥3本晋升",
+      "dashboard_card": true,
+      "health_tracked": true,
+      "optional": true,
+      "nav_footer": false,
+      "priority": 1
+    },
     {
       "id": "book_map",
       "name": "全书测绘",
@@ -374,10 +391,10 @@
       "deps": [
         "enemies"
       ],
-      "hint": "deep_dive.py enemies system --out <deep-dive>",
+      "hint": "deep_dive.py enemies prepare <源> --book-map <book-map.json> --out <deep-dive> → 手写 cards → enemies aggregate --strict",
       "icon": "🏛️",
       "desc": "敌方阵营系统卡",
-      "dashboard_card": false,
+      "dashboard_card": true,
       "health_tracked": true,
       "nav_footer": false,
       "priority": 20
@@ -506,6 +523,79 @@
       "health_tracked": false,
       "nav_footer": true,
       "priority": 27
+    },
+    {
+      "id": "style_gap",
+      "name": "换风格诊断卡",
+      "html": "style-gap/style-gap.html",
+      "json": "style-gap/style-gap.json",
+      "deps": [
+        "book_map",
+        "spec",
+        "opening",
+        "plot",
+        "characters"
+      ],
+      "hint": "deep_dive.py style-gap build <目标项目> <旧作项目>",
+      "icon": "🎭",
+      "desc": "目标风格 vs 旧作：五层12项量化对照、三分法标签、主攻1–2层与硬指标卡",
+      "dashboard_card": false,
+      "health_tracked": true,
+      "optional": true,
+      "nav_footer": false,
+      "priority": 28
+    },
+    {
+      "id": "narrator_profile",
+      "name": "叙述者态度规格卡",
+      "html": "narrator-profile/narrator-profile.html",
+      "json": "narrator-profile/narrator-profile.json",
+      "deps": [
+        "spec"
+      ],
+      "hint": "deep_dive.py narrator-profile build <项目> [--old <旧作>]",
+      "icon": "🎙️",
+      "desc": "叙述者态度 14 维：自动候选 + 人工勾选 + 组合禁忌 + 0–5 煽情度",
+      "dashboard_card": false,
+      "health_tracked": true,
+      "optional": true,
+      "nav_footer": false,
+      "priority": 26
+    },
+    {
+      "id": "deep_coding",
+      "name": "四级粒度作业台",
+      "html": "coding/coding-report.html",
+      "json": "coding/coding-report.json",
+      "deps": [
+        "book_map",
+        "plot"
+      ],
+      "hint": "deep_dive.py deep-coding build <项目> --tier 30",
+      "icon": "🔬",
+      "desc": "tier 3/10/30/full 抽样、6 章型、H1–H8 钩子、场景六问、L4 精算与反证门禁",
+      "dashboard_card": false,
+      "health_tracked": true,
+      "optional": true,
+      "nav_footer": false,
+      "priority": 27
+    },
+    {
+      "id": "imitation_pack",
+      "name": "仿写桥接包",
+      "html": "imitation-pack/imitation-pack.html",
+      "json": "imitation-pack/imitation-pack.json",
+      "deps": [
+        "spec"
+      ],
+      "hint": "deep_dive.py imitation build <项目>",
+      "icon": "🧩",
+      "desc": "拆解→仿写：写前约束卡、章节施工模板、换风格动刀清单；写后自动验货",
+      "dashboard_card": false,
+      "health_tracked": true,
+      "optional": true,
+      "nav_footer": false,
+      "priority": 29
     }
   ],
   "type_labels": {
@@ -551,6 +641,30 @@
       [
         "spec/verify/verify-300.html",
         "🧪 300 字验货样例"
+      ],
+      [
+        "style-gap/style-gap.html",
+        "🎭 换风格诊断卡"
+      ],
+      [
+        "narrator-profile/narrator-profile.html",
+        "🎙️ 叙述者态度规格卡"
+      ],
+      [
+        "imitation-pack/imitation-pack.html",
+        "🧩 仿写桥接包"
+      ]
+    ],
+    "plot/plot-map.html": [
+      [
+        "coding/coding-report.html",
+        "🔬 四级粒度作业台"
+      ]
+    ],
+    "coach/coach-map.html": [
+      [
+        "imitation-pack/imitation-pack.html",
+        "🧩 仿写桥接包"
       ]
     ]
   },

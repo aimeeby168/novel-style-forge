@@ -209,6 +209,57 @@ def audit_project(
     if lock_info.get("locked") and not lock_info.get("stale") and not own_pipeline_lock:
         issues.append(_issue("warning", "PROJECT_LOCKED", f"运行账本项目锁被占用：{holder.get('module')}", ""))
 
+    # 门下省自动确认审计：证据门禁 + 复核队列摘要（不把“待复核”当 error）
+    auto_summary: Dict[str, Any] = {}
+    auto_path = deep / "_forge" / "auto-confirmed.json"
+    if auto_path.is_file():
+        try:
+            auto_rep = json.loads(auto_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            auto_rep = {}
+            issues.append(_issue("error", "AUTO_CONFIRM_JSON_INVALID", f"自动确认报告无法解析：{type(e).__name__}: {e}", "auto_confirm"))
+        auto_summary = dict(auto_rep.get("summary") or {}) if isinstance(auto_rep, dict) else {}
+        dec_path = deep / "_forge" / "auto-decisions.jsonl"
+        missing_ev = 0
+        auto_n = 0
+        if dec_path.is_file():
+            for line in dec_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    d = json.loads(line)
+                except Exception:
+                    continue
+                if d.get("action") in ("auto_confirmed", "auto_corrected", "auto_rejected"):
+                    auto_n += 1
+                    if not d.get("evidence"):
+                        missing_ev += 1
+        auto_summary["audited_auto_decisions"] = auto_n
+        auto_summary["missing_evidence"] = missing_ev
+        if missing_ev:
+            issues.append(_issue("error", "AUTO_EVIDENCE_MISSING", f"{missing_ev} 条自动判定缺少 evidence（不允许自动盖章）", "auto_confirm"))
+        if not (deep / "_forge" / "review-queue.json").is_file():
+            issues.append(_issue("error", "AUTO_REVIEW_QUEUE_MISSING", "缺少 _forge/review-queue.json", "auto_confirm"))
+
+    # 跨模块一致性审计摘要（consistency_audit.py 生成；error 进入审计错误，warning 汇总提示）
+    consistency_summary: Dict[str, Any] = {}
+    cons_path = deep / "consistency" / "consistency-report.json"
+    if cons_path.is_file():
+        try:
+            cons_rep = json.loads(cons_path.read_text(encoding="utf-8"))
+            consistency_summary = dict(cons_rep.get("summary") or {}) if isinstance(cons_rep, dict) else {}
+        except Exception as e:
+            issues.append(_issue("error", "CONSISTENCY_JSON_INVALID", f"一致性审计报告无法解析：{type(e).__name__}: {e}", "consistency"))
+        c_err = int(consistency_summary.get("errors") or 0)
+        c_warn = int(consistency_summary.get("warnings") or 0)
+        if c_err:
+            issues.append(_issue("error", "CONSISTENCY_ERRORS", f"跨模块一致性审计发现 {c_err} 个 error；详见 consistency/consistency-report.html", "consistency"))
+        if c_warn:
+            issues.append(_issue("warning", "CONSISTENCY_WARNINGS", f"跨模块一致性审计发现 {c_warn} 个 warning；详见 consistency/consistency-report.html", "consistency"))
+    else:
+        consistency_summary = {"available": False}
+
     summary = {
         "modules_total": len(module_rows),
         "ok": sum(1 for r in module_rows if r["status"] == "ok"),
@@ -222,6 +273,8 @@ def audit_project(
         "errors": sum(1 for i in issues if i.get("level") == "error"),
         "warnings": sum(1 for i in issues if i.get("level") == "warning"),
         "health": health_summary,
+        "auto_confirm": auto_summary,
+        "consistency": consistency_summary,
         "ledger_records": len(ledger),
     }
     report: Dict[str, Any] = {
@@ -359,6 +412,9 @@ def cmd_audit(args: argparse.Namespace) -> int:
             if s.get("health"):
                 h = s["health"]
                 rl.safe_console(f"产物健康：已生成 {h.get('generated')}/{h.get('modules')} ｜ 孤儿页 {h.get('orphans')} ｜ 失效链接 {h.get('dead_links')}")
+            if s.get("consistency") and s["consistency"].get("available") is not False:
+                c = s["consistency"]
+                rl.safe_console(f"跨模块一致性：错误 {c.get('errors', 0)} ｜ 警告 {c.get('warnings', 0)} ｜ 提示 {c.get('infos', 0)}")
             errs = [i for i in (report.get("issues") or []) if i.get("level") == "error"]
             if errs:
                 rl.safe_console("错误明细：")

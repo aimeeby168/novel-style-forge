@@ -20,6 +20,7 @@
     "martial",
     "capability_units",
     "arts",
+    "arts_taxonomy",
     "identity",
     "meridians",
     "craft",
@@ -27,96 +28,314 @@
     "opening",
     "enemies",
     "tags",
-    "knowledge"
+    "knowledge",
+    "auto_confirm"
   ],
   "modules": {
     "book_map": {
       "stage": "prep",
       "parallel_safe": true,
       "timeout": 600,
-      "argv": ["{scripts}/book_scan.py", "scan", "{source}", "--out", "{book_map_dir}"]
+      "argv": [
+        "{scripts}/book_scan.py",
+        "scan",
+        "{source}",
+        "--out",
+        "{book_map_dir}"
+      ]
     },
     "spec": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "spec", "build", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "spec",
+        "build",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ],
+      "extra_deps": [
+        "tags"
+      ]
     },
     "characters": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "characters", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "characters",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "performance": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "performance", "scan", "--source", "{source}", "--out", "{deep_dive}/characters"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "performance",
+        "scan",
+        "--source",
+        "{source}",
+        "--out",
+        "{deep_dive}/characters"
+      ]
     },
     "plot": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "plot", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "plot",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "timeline": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "timeline", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "timeline",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "human_texture": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "human-texture", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "human-texture",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "world": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "world", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "world",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "systems": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "systems", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "systems",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "economy": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "economy", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "economy",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "martial": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "martial", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "martial",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "capability_units": {
       "parallel_safe": true,
-      "extra_deps": ["book_map"],
-      "argv": ["{scripts}/deep_dive.py", "manual", "scan", "{source}", "--book-map", "{book_map}", "--out", "{deep_dive}"]
+      "extra_deps": [
+        "book_map"
+      ],
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "manual",
+        "scan",
+        "{source}",
+        "--book-map",
+        "{book_map}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "arts": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "arts", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "arts",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "identity": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "identity", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "identity",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "meridians": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "meridians", "scan", "--out", "{deep_dive}", "--name", "{book_name}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "meridians",
+        "scan",
+        "--out",
+        "{deep_dive}",
+        "--name",
+        "{book_name}"
+      ]
     },
     "craft": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "craft", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "craft",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "combat": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "combat", "scan", "{source}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "combat",
+        "scan",
+        "{source}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "opening": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "opening", "scan", "{source}", "--book-map", "{book_map}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "opening",
+        "scan",
+        "{source}",
+        "--book-map",
+        "{book_map}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "enemies": {
       "parallel_safe": true,
-      "output_override": ["enemies/candidates.json", "enemies/candidates.md"],
-      "argv": ["{scripts}/deep_dive.py", "enemies", "scan", "{source}", "--book-map", "{book_map}", "--out", "{deep_dive}"]
+      "output_override": [
+        "enemies/candidates.json",
+        "enemies/candidates.md"
+      ],
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "enemies",
+        "scan",
+        "{source}",
+        "--book-map",
+        "{book_map}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "tags": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "tags", "scan", "{source}", "--book-map", "{book_map}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "tags",
+        "scan",
+        "{source}",
+        "--book-map",
+        "{book_map}",
+        "--out",
+        "{deep_dive}"
+      ]
     },
     "knowledge": {
       "parallel_safe": true,
-      "argv": ["{scripts}/deep_dive.py", "knowledge", "scan", "{source}", "--book-map", "{book_map}", "--out", "{deep_dive}"]
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "knowledge",
+        "scan",
+        "{source}",
+        "--book-map",
+        "{book_map}",
+        "--out",
+        "{deep_dive}"
+      ],
+      "extra_deps": [
+        "tags"
+      ]
+    },
+    "arts_taxonomy": {
+      "parallel_safe": true,
+      "argv": [
+        "{scripts}/deep_dive.py",
+        "arts",
+        "taxonomy",
+        "--out",
+        "{deep_dive}"
+      ]
+    },
+    "auto_confirm": {
+      "parallel_safe": true,
+      "extra_deps": [
+        "book_map",
+        "spec",
+        "characters",
+        "performance",
+        "plot",
+        "timeline",
+        "human_texture",
+        "world",
+        "systems",
+        "economy",
+        "martial",
+        "capability_units",
+        "arts",
+        "identity",
+        "meridians",
+        "craft",
+        "combat",
+        "opening",
+        "enemies",
+        "tags",
+        "knowledge",
+        "arts_taxonomy"
+      ],
+      "output_override": [
+        "_forge/auto-confirmed.json",
+        "_forge/review-queue.json",
+        "_forge/review-queue.md"
+      ],
+      "argv": [
+        "{scripts}/auto_confirm.py",
+        "run",
+        "{deep_dive}",
+        "--strict"
+      ]
     }
   }
 }

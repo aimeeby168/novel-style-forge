@@ -1639,7 +1639,7 @@ footer{{margin-top:50px;color:var(--muted);font-size:12px;border-top:1px solid v
 </table>
 <div class="copy-rule">迁移规则：只学“钩子放在哪、回报隔几章、情绪债怎么回收、信息怎么扣”，不要照搬人物关系、桥段、专有名词或原句。</div>
 
-<footer>{_esc(rep['disclaimer'])}<br>生成器：E:\\小说写作\\小说拆解文风\\novel-style-forge\\scripts\\opening_audit.py</footer>
+<footer>{_esc(rep['disclaimer'])}<br>生成器：novel-style-forge · opening_audit.py</footer>
 </div>
 </body>
 </html>

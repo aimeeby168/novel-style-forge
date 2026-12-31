@@ -110,7 +110,16 @@ def guess_genre_from_tags(deep_dir: Optional[Path], raw: Dict[str, Any]) -> Opti
                 cats = mc.get("candidates") or []
                 if cats and isinstance(cats[0], dict):
                     cand = str(cats[0].get("name") or "")
-        gid = _match_genre_id(raw, cand)
+        # 标签主分类只能做严格匹配：避免“历史古代”被通用别名“历史”误配成“历史谍战”
+        gid = None
+        cand_l = cand.strip().lower()
+        for gk, gv in (raw.get("genres") or {}).items():
+            label = str((gv or {}).get("label") or "")
+            if cand_l == gk.lower() or (label and cand.strip() == label):
+                gid = gk
+                break
+        if not gid:
+            gid = None
         if gid:
             return gid
     return None

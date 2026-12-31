@@ -108,7 +108,7 @@ score = clamp(raw × weight, 0, 99)；gate_failed 再 × 0.3
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
-$S = "E:\小说写作\小说拆解文风\novel-style-forge\scripts"
+$S = "<novel-style-forge>/scripts"
 $P = "E:\小说写作\小说拆解文风\试点-乡村神医"
 
 # 自动识别（先有 book-map/book-map.json）

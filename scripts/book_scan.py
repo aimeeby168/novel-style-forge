@@ -135,15 +135,12 @@ def load_book(inputs: Sequence[str]) -> Tuple[List[Path], List[Dict[str, Any]]]:
         parsed = ts.parse_chapter_no(ch["title"])
         ch["chapter_no"] = parsed if parsed is not None and parsed > 0 else i
         ch["chapter_no_source"] = "title" if parsed is not None and parsed > 0 else "seq"
-    # 同名章号冲突时退回序号并顺延，保证唯一
+    # 同名章号冲突时保留标题原号并打标，不再把后续章节级联顺延成 seq
     seen: set = set()
     for ch in chapters:
         if ch["chapter_no"] in seen:
-            candidate = ch["seq_no"]
-            while candidate in seen:
-                candidate += 1
-            ch["chapter_no"] = candidate
-            ch["chapter_no_source"] = "seq"
+            ch["chapter_no_duplicate"] = True
+            ch["chapter_no_source"] = "title_duplicate"
         seen.add(ch["chapter_no"])
     if not chapters:
         raise ValueError("没有识别出任何可扫描的正文内容")

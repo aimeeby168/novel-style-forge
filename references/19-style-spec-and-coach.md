@@ -12,7 +12,7 @@
 
 | 参数 | key | 指标（metric） | 单位/口径 | 怎么改（方向性） |
 |---|---|---|---|---|
-| 句长节奏 | `sentence_rhythm` | `avg_sentence_chars` 平均句长；`short_ratio` 短句（≤12 字）占比；`long_ratio` 长句（≥35 字）占比 | 字 / 比例 | 偏短：合并同一动作碎句，在压迫/异象处补长句；偏长：动作处拆 1–2 个短句 |
+| 句长节奏 | `sentence_rhythm` | `avg_sentence_chars` 平均句长；`short_ratio` 短句（≤12 字）占比；`long_ratio` 长句（≥30 字）占比 | 字 / 比例 | 偏短：合并同一动作碎句，在压迫/异象处补长句；偏长：动作处拆 1–2 个短句 |
 | 段落留白 | `paragraph_space` | `avg_para_chars` 平均段长；`single_sentence_para_ratio` 独句段占比 | 字 / 比例 | 独句段少：情绪峰值/转折处独句成段；过多：合并信息段 |
 | 对话风格 | `dialogue_style` | `dialogue_ratio` 对白占比；`avg_dialogue_chars` 对白均长；`question_ratio` 问句占比；`tag_ratio` 提示语覆盖率 | 比例 / 字 | 对白少：让冲突由角色自己说；对白过短：补信息、停顿与潜台词；缺提示语：补说话动作 |
 | 声效描写配比 | `sensory_sound` | `sensory_per_1000` 感官词每千字；`sound_per_1000` 声音词每千字 | 次/千字 | 过高：删装饰性感官/拟声，只留推动情绪或线索的 1 个细节 |

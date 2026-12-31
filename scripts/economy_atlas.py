@@ -318,18 +318,21 @@ _BAD_LABEL_WORDS = ("应该", "好几", "不到", "最多", "至少", "左右", 
                     "什么", "怎么", "多少", "这样", "那样", "这里", "那里", "这个", "那个", "我们", "你们", "他们",
                     "自己", "现在", "时候", "甚至", "从口袋", "走到", "掏出", "所谓", "扫码", "象征", "开启",
                     "时间加速", "混沌塔", "帮工", "矿工", "一天", "一个月", "个月", "一斤", "多重", "连本带利",
-                    "看见", "里面", "够", "像切", "剑光")
+                    "看见", "里面", "够", "像切", "剑光",
+                    "漂亮", "好看", "精致", "华丽", "不错", "普通", "简单", "破旧", "崭新", "干净")
 
 
 def _bad_label(label: str) -> bool:
     lab = re.sub(r"[^\u4e00-\u9fff]", "", label or "")
-    if not lab or len(lab) > 10:
+    if not lab or len(lab) > 10 or len(lab) < 2:
         return True
     if any(w in lab for w in _BAD_LABEL_WORDS):
         return True
-    if lab[0] in "但而就又也还却只才" or lab[-1] in "就都也":
+    if lab[0] in "但而就又也还却只才世曾加说至再仅共需花值卖买付收赚拿要能会可刚匹" or lab[-1] in "就都也":
         return True
     if any(ch in lab for ch in "的了是在有这那我你他她它"):
+        return True
+    if re.search(r"[一二两三四五六七八九十百千万几半][套身件双张把条只头副款种个份杯碗瓶匹包次斤斗石坛壶剂顿枚颗盒人天月]", lab):
         return True
     return False
 

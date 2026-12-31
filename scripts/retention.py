@@ -635,7 +635,7 @@ def render_md(project: Path, record: Dict[str, Any], auto: Dict[str, Any], profi
         L.append("> ⚠️ 当前是自动草稿，不是冷读结论。先跑 `retention.py doctor <项目> <章>` 生成提示词，填 `retention.assessment.json`，再跑 `retention.py score <项目> <章>`。")
     if record.get("personas"):
         L.append("")
-        L.append("## 三画像冷读")
+        L.append(f"## 读者画像冷读（{len(record['personas'])} 画像）")
         L.append("")
         L.append("| 画像 | 续读分/10 | 弃读点 | 一句话 |")
         L.append("|---|---:|---|---|")
@@ -705,7 +705,7 @@ def write_experience_ledger(project: Path) -> Path:
         title = c.get("title") or chapter_title(ch_dir)
         M: List[str] = [f"# 第{k}章 {title} · 读者体验", "",
                         f"> 更新：{c.get('updated_at', now_bj())} ｜ 追读指数 **{c.get('index')} / 100**（{c.get('level')} · {rec.get('level_action', '')}）",
-                        "> 口径：三画像冷读是“能不能让读者续费、熬夜点下一章”的模拟判断，不是番茄后台真实数据。", ""]
+                        "> 口径：画像冷读是“能不能让读者续费、熬夜点下一章”的模拟判断，不是番茄后台真实数据。", ""]
         if c.get("summary"):
             M.append(f"- **一句话诊断**：{c.get('summary')}")
         if c.get("flags"):
@@ -730,7 +730,7 @@ def write_experience_ledger(project: Path) -> Path:
         M.append("")
         prs = rec.get("personas") or []
         if prs:
-            M += ["## 二、三画像冷读", "", "| 画像 | 续读分/10 | 弃读点 | 一句话 |", "|---|---:|---|---|"]
+            M += [f"## 二、读者画像冷读（{len(prs)} 画像）", "", "| 画像 | 续读分/10 | 弃读点 | 一句话 |", "|---|---:|---|---|"]
             for p in prs:
                 if isinstance(p, dict):
                     M.append(f"| {p.get('name', p.get('id', ''))} | {p.get('continue_score', '—')} | {p.get('drop_point', '—')} | {p.get('comment', '')} |")
@@ -757,8 +757,13 @@ def write_experience_ledger(project: Path) -> Path:
         p = project / "读者体验台账.md"
         p.write_text("\n".join(L) + "\n", encoding="utf-8")
         return p
-    L += ["## 总览", "", "| 章 | 标题 | 追读指数 | 等级 | 老书虫 | 番茄爽文党 | 养书党 | 作者判定 | 补偿债 | 分章体验 |",
-          "|---:|---|---:|---|---:|---:|---:|---|---|---|"]
+    pdefs = [p for p in DEFAULTS.get("personas", []) if isinstance(p, dict) and p.get("id")]
+    if not pdefs:
+        pdefs = [{"id": "old_reader", "name": "老书虫"}, {"id": "tomato_surfer", "name": "番茄爽文党"}, {"id": "stockpiler", "name": "养书党"}]
+    pnames = [p.get("name") or p.get("id") for p in pdefs]
+    L += ["## 总览", "",
+          "| 章 | 标题 | 追读指数 | 等级 | " + " | ".join(pnames) + " | 作者判定 | 补偿债 | 分章体验 |",
+          "|---:|---|---:|---|" + "---:|" * len(pnames) + "---|---|---|---|"]
     idxs = []
     for k in keys:
         c = chapters[k]
@@ -768,11 +773,12 @@ def write_experience_ledger(project: Path) -> Path:
         if isinstance(c.get("index"), (int, float)):
             idxs.append(float(c["index"]))
         link = f"[第{k}章读者体验](chapters/{ch_dir.name}/读者体验.md)" if ch_dir else "—"
-        L.append(f"| {k} | {c.get('title', '')} | {c.get('index', '—')} | {c.get('level', '')} | {_persona_short(prs, 'old_reader')} | {_persona_short(prs, 'tomato_surfer')} | {_persona_short(prs, 'stockpiler')} | {c.get('author_verdict', '—')} | {'是' if c.get('compensation_due') else '—'} | {link} |")
+        pcells = " | ".join(_persona_short(prs, pid) for pid in [p["id"] for p in pdefs])
+        L.append(f"| {k} | {c.get('title', '')} | {c.get('index', '—')} | {c.get('level', '')} | {pcells} | {c.get('author_verdict', '—')} | {'是' if c.get('compensation_due') else '—'} | {link} |")
     L.append("")
     if idxs:
         L.append(f"- 已评 {len(idxs)} 章，平均追读指数 **{sum(idxs)/len(idxs):.1f}**；最近一章：第{keys[-1]}章 {chapters[keys[-1]].get('index')}（{chapters[keys[-1]].get('level')}）。")
-    L += ["- 看表只回答三件事：哪章掉到 65 以下、哪章三画像有人弃读、哪章欠补偿债；点“分章体验”看该章八项证据与三画像原话。",
+    L += ["- 看表只回答三件事：哪章掉到 65 以下、哪章有画像弃读（≤7）、哪章欠补偿债；点“分章体验”看该章八项证据与画像原话。",
           "- 写完一章：补 `retention.assessment.json` 后跑 `forge_assist.py qa <项目> N`，本总览与该章 `读者体验.md` 自动刷新。", ""]
     p = project / "读者体验台账.md"
     p.write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -823,7 +829,7 @@ def build_prompt(project: Path, chapter: int) -> str:
     L: List[str] = []
     L.append(f"# 追读冷读提示词 · 第 {chapter} 章 {chapter_title(ch_dir)}")
     L.append("")
-    L.append("你是三画像冷读员：**老书虫 / 番茄爽文党 / 养书党**。唯一目标：判断这章能不能让读者**有兴趣续费、熬夜点下一章**。")
+    L.append("你是读者画像冷读员：" + " / ".join(f"**{p.get('name', p.get('id'))}**" for p in DEFAULTS.get("personas", [])) + "。唯一目标：判断这章能不能让读者**有兴趣续费、熬夜点下一章**。")
     L.append("只凭这一章正文 + 必要上下文，不美化、不解释作者意图；每项判断必须给≤30字原文证据。")
     L.append("")
     L.append("## 八项评分（每项 0–5 分）")
@@ -847,7 +853,7 @@ def build_prompt(project: Path, chapter: int) -> str:
     L.append(f"- 账本对账不一致：{auto['ledger'].get('mismatch_count')} 处")
     L.append(f"- 自动信号（只作参考）：开篇冲突词={'、'.join(auto['opening'].get('conflict_hits') or []) or '无'}；末尾钩子词={'、'.join(auto['ending'].get('hook_hits') or []) or '无'}；对白占比={auto['metrics'].get('dialogue_ratio')}；问答字频={auto['metrics'].get('qa_char_per_1000')}/千字；重复短语={auto['metrics'].get('repeated_phrases')}")
     L.append("")
-    L.append("## 三画像任务")
+    L.append(f"## 读者画像任务（{len(DEFAULTS.get('personas', []))} 画像）")
     for pr in DEFAULTS.get("personas", []):
         L.append(f"- **{pr['name']}**（id={pr['id']}）：{pr.get('prompt', '')}")
     L.append("")
@@ -865,9 +871,8 @@ def build_prompt(project: Path, chapter: int) -> str:
         "items": {iid: {"score": None, "evidence": "≤30字原文", "note": "一句判断"} for iid in ITEM_IDS},
         "flags": [{"code": "ZERO_PAYOFF_PASSIVE", "severity": "P0", "note": "..."}],
         "personas": [
-            {"id": "old_reader", "name": "老书虫", "continue_score": 0, "drop_point": "不会弃/第几段", "comment": "一句话（引≤30字原文）"},
-            {"id": "tomato_surfer", "name": "番茄爽文党", "continue_score": 0, "drop_point": "", "comment": ""},
-            {"id": "stockpiler", "name": "养书党", "continue_score": 0, "drop_point": "", "comment": ""},
+            {"id": pr.get("id"), "name": pr.get("name"), "continue_score": 0, "drop_point": "不会弃/第几段/不适用", "comment": "一句话（引≤30字原文）"}
+            for pr in DEFAULTS.get("personas", [])
         ],
         "edits": [{"at": "段落/引文", "do": "最小改法（改哪句、补什么）"}],
         "author_verdict": "keep|rewrite|pending",
@@ -877,6 +882,8 @@ def build_prompt(project: Path, chapter: int) -> str:
     L.append("```")
     L.append("")
     L.append("纪律：AI/脚本不能自提分；没有原文证据的判断不填；`flags` 只写有原文依据的硬伤；`edits` 只给最小改法，不越权重写正文。")
+    for dd in DEFAULTS.get("persona_discipline", []):
+        L.append(f"- {dd}")
     L.append("")
     L.append("## 本章正文")
     L.append("")
@@ -1430,7 +1437,7 @@ def render_report_html(rep: Dict[str, Any]) -> str:
 <tbody>{''.join(rows)}</tbody></table></div></section>
 <section><h2>🛠️ 怎么把它变成结论</h2><ol>
 <li>每章先跑 <code>retention.py doctor &lt;项目&gt; &lt;章&gt;</code> 生成冷读提示词。</li>
-<li>按提示词填 <code>chapters/第N章-*/retention.assessment.json</code>（八项 0–5 + ≤30 字原文证据 + 三画像 + 最小改法）。</li>
+<li>按提示词填 <code>chapters/第N章-*/retention.assessment.json</code>（八项 0–5 + ≤30 字原文证据 + 读者画像 + 最小改法）。</li>
 <li>跑 <code>retention.py score &lt;项目&gt; &lt;章&gt;</code>，本页重跑 <code>report</code> 即更新；来源从「自动草稿」变「已冷读」。</li>
 <li>有番茄后台数据时跑 <code>retention.py import</code>，≥8 章 + 真实数据才允许 <code>calibrate</code> 调权。</li>
 </ol>

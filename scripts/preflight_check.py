@@ -71,6 +71,16 @@ REQUIRED = [
     "scripts/economy_atlas.py", "assets/economy-taxonomy.json", "references/32-economy-atlas.md",
     "scripts/combat_atlas.py", "scripts/combat_report.py", "assets/combat-taxonomy.json", "assets/combat-learned.json", "references/33-combat-atlas.md",
     "scripts/pipeline.py", "scripts/run_ledger.py", "scripts/ops_audit.py", "assets/pipeline-defaults.json", "references/34-pipeline-and-audit.md",
+    "scripts/auto_confirm.py", "assets/auto-policy.json", "references/35-auto-confirm.md",
+    "scripts/health_heal.py", "scripts/auto_prepare.py", "assets/heal-policy.json", "references/36-health-smart-heal.md",
+    "scripts/review_ui.py", "scripts/incremental_update.py", "scripts/consistency_audit.py",
+    "references/37-review-console.md", "references/38-incremental-update.md", "references/39-consistency-audit.md",
+    "scripts/style_gap.py", "assets/style-gap-policy.json", "references/40-switch-style-gap.md",
+    "scripts/narrator_profile.py", "assets/narrator-attitude.json", "references/42-narrator-attitude.md",
+    "scripts/deep_coding.py", "assets/coding-taxonomy.json", "references/41-four-level-workbench.md",
+    "scripts/imitation_bridge.py", "references/43-imitation-bridge.md",
+    "scripts/genre_profile.py", "scripts/genre_router.py", "scripts/genre_regression.py",
+    "assets/genre-profiles.json", "assets/genre-packs/_generic.json", "references/44-genre-router-and-evolution.md",
     "assets/world-taxonomy.json", "assets/character-taxonomy.json", "assets/craft-taxonomy.json",
     "assets/identity-taxonomy.json", "assets/theme-taxonomy.json", "assets/module-registry.json",
     "assets/policy-defaults.json", "assets/asset-changelog.json",
@@ -89,7 +99,7 @@ REQUIRED = [
     "assets/costume-card.template.json",
     "assets/identity-card.template.json",
 ]
-CORE_CLIS = ["style_forge.py", "deep_dive.py", "gate_audit.py", "book_scan.py", "book_profile.py", "evolve.py", "timeline_atlas.py", "human_texture.py", "human_texture_full.py", "economy_check.py", "economy_atlas.py", "combat_atlas.py", "combat_report.py", "pipeline.py", "run_ledger.py", "ops_audit.py"]
+CORE_CLIS = ["style_forge.py", "deep_dive.py", "gate_audit.py", "book_scan.py", "book_profile.py", "evolve.py", "timeline_atlas.py", "human_texture.py", "human_texture_full.py", "economy_check.py", "economy_atlas.py", "combat_atlas.py", "combat_report.py", "pipeline.py", "run_ledger.py", "ops_audit.py", "auto_confirm.py", "health_heal.py", "review_ui.py", "incremental_update.py", "consistency_audit.py", "style_gap.py", "narrator_profile.py", "deep_coding.py", "imitation_bridge.py", "genre_profile.py", "genre_router.py", "genre_regression.py"]
 
 
 def _version_tuple(raw: str) -> Tuple[int, int, int]:

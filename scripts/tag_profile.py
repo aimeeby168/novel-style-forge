@@ -636,7 +636,7 @@ def build_profile(
         else:
             channel = a
         diff = abs(summaries[a]["score"] - summaries[b]["score"])
-        channel_reason = "自动判定" if diff >= 8 else "自动判定（两频道接近，建议人工确认）"
+        channel_reason = "自动判定（仅展示参考，不作强制频道结论）" if diff >= 8 else "自动判定（两频道接近，仅展示参考，不进入人工复核）"
 
     lists = _catalog_lists(catalog, channel)
     results: Dict[str, Any] = {"read": {}, "content": {}}
@@ -692,6 +692,8 @@ def build_profile(
         "channel": {
             "recommended": channel,
             "confidence": confidence,
+            "display_only": True,
+            "review_required": False,
             "reason": channel_reason,
             "scores": {
                 ch: {

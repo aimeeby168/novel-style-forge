@@ -113,12 +113,27 @@ def _parse_list(value: Optional[str]) -> List[str]:
     return out
 
 
-def select_modules(defaults: Dict[str, Any], only: Optional[str] = None, skip: Optional[str] = None, all_modules: bool = False) -> List[str]:
+def _genre_auto_na(project_dir: Path) -> Tuple[Set[str], str, str]:
+    """P0：读项目题材路由的 module_policy.not_applicable；无路由/未知题材返回空集合（向后兼容）。"""
+    try:
+        import genre_profile as _gp
+        na, gid, gname = _gp.not_applicable_modules(project_dir)
+        return set(na), gid or "", gname or ""
+    except Exception:
+        return set(), "", ""
+
+
+def select_modules(defaults: Dict[str, Any], only: Optional[str] = None, skip: Optional[str] = None, all_modules: bool = False,
+                   auto_not_applicable: Optional[Set[str]] = None) -> List[str]:
     registry = _registry()
     configured = list((defaults.get("modules") or {}).keys())
     avail = _available_modules(defaults)
     only_list = _parse_list(only)
     skip_list = set(_parse_list(skip))
+    auto_na = set(auto_not_applicable or set())
+    # 显式 --only / --all 优先于题材自动裁剪；显式 --skip 仍然优先
+    if all_modules or only_list:
+        auto_na = auto_na - set(only_list)
 
     if all_modules:
         selected = list(avail)
@@ -141,8 +156,8 @@ def select_modules(defaults: Dict[str, Any], only: Optional[str] = None, skip: O
     else:
         selected = list(avail)
 
-    # 去掉 skip（显式跳过的模块），并检查是否被选中模块依赖
-    final = [m for m in selected if m not in skip_list]
+    # 去掉 skip（显式跳过）与题材不适用模块（auto_na）；仅显式 skip 触发依赖报错，auto_na 的依赖自动从 DAG 过滤
+    final = [m for m in selected if m not in skip_list and m not in auto_na]
     skipped_deps: List[str] = []
     for m in final:
         for d in _module_deps(m, defaults, registry):
@@ -511,6 +526,7 @@ def _run_post(deep: Path, project_dir: Path, run_id: str) -> Dict[str, Any]:
     post: Dict[str, Any] = {"started_at": rl.now_iso()}
     py = sys.executable
     index_cmd = [py, "-X", "utf8", str(rl.ROOT / "scripts" / "deep_dive.py"), "index", str(deep)]
+    consistency_cmd = [py, "-X", "utf8", str(rl.ROOT / "scripts" / "consistency_audit.py"), "check", str(project_dir), "--strict"]
     audit_cmd = [py, "-X", "utf8", str(rl.ROOT / "scripts" / "ops_audit.py"), "audit", str(project_dir), "--strict"]
     try:
         r1 = subprocess.run(index_cmd, cwd=str(rl.ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
@@ -519,6 +535,13 @@ def _run_post(deep: Path, project_dir: Path, run_id: str) -> Dict[str, Any]:
     except Exception as e:
         post["index_exit_code"] = 1
         post["index_error"] = f"{type(e).__name__}: {e}"
+    try:
+        rc = subprocess.run(consistency_cmd, cwd=str(rl.ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+        post["consistency_exit_code"] = rc.returncode
+        post["consistency_log"] = str(rl.append_log(deep, run_id, "_post_consistency", f"$ {shlex.join(consistency_cmd)}\nexit={rc.returncode}\n{rc.stdout or ''}\n{rc.stderr or ''}").relative_to(deep))
+    except Exception as e:
+        post["consistency_exit_code"] = 1
+        post["consistency_error"] = f"{type(e).__name__}: {e}"
     try:
         r2 = subprocess.run(audit_cmd, cwd=str(rl.ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
         post["audit_exit_code"] = r2.returncode
@@ -759,8 +782,18 @@ def cmd_plan(args: argparse.Namespace) -> int:
         project_dir, deep, bm_dir, bm_json, book_name = _resolve_paths(args.project, args.deep_dive, args.source)
         source_path = str(Path(args.source).expanduser().resolve())
         defaults = _defaults()
-        modules = select_modules(defaults, args.only, args.skip, all_modules=bool(args.all))
+        auto_na: Set[str] = set()
+        if not bool(getattr(args, "no_auto_genre", False)):
+            auto_na, gid, gname = _genre_auto_na(project_dir)
+            if auto_na:
+                msg = f"[genre] 题材路由：{gname}（{gid}）→ 自动跳过不适用模块：{', '.join(sorted(auto_na))}"
+                if bool(getattr(args, "json", False)):
+                    print(msg, file=sys.stderr)
+                else:
+                    _safe_console(msg)
+        modules = select_modules(defaults, args.only, args.skip, all_modules=bool(args.all), auto_not_applicable=auto_na)
         plan = build_plan(source_path, project_dir, deep, bm_dir, bm_json, book_name, modules)
+        plan["auto_skipped_modules"] = sorted(auto_na & set((defaults.get("modules") or {}).keys()))
         _print_plan(plan, as_json=bool(args.json))
         if args.write:
             rl.atomic_write_json(rl.ops_dir(deep) / "plan.json", plan)
@@ -775,7 +808,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     try:
         project_dir, deep, bm_dir, bm_json, book_name = _resolve_paths(args.project, args.deep_dive, args.source)
         defaults = _defaults()
-        modules = select_modules(defaults, args.only, args.skip, all_modules=bool(args.all))
+        auto_na: Set[str] = set()
+        if not bool(getattr(args, "no_auto_genre", False)):
+            auto_na, gid, gname = _genre_auto_na(project_dir)
+            if auto_na:
+                _safe_console(f"[genre] 题材路由：{gname}（{gid}）→ 自动跳过不适用模块：{', '.join(sorted(auto_na))}")
+        modules = select_modules(defaults, args.only, args.skip, all_modules=bool(args.all), auto_not_applicable=auto_na)
         concurrency = int(args.concurrency if args.concurrency is not None else defaults.get("default_concurrency") or 2)
         timeout = int(args.timeout if args.timeout is not None else defaults.get("timeout_seconds") or 1800)
         retry = int(args.retry if args.retry is not None else defaults.get("retry_attempts") or 0)
@@ -812,8 +850,9 @@ def cmd_resume(args: argparse.Namespace) -> int:
             _safe_console(f"[FAIL] 状态里的源小说不存在：{source}")
             return 2
         defaults = _defaults()
-        # 续跑沿用上次的模块选择，也允许 --only/--skip 缩小范围
-        modules = select_modules(defaults, args.only, args.skip, all_modules=bool(args.all)) if (args.only or args.skip or args.all) else list(st.get("order") or select_modules(defaults))
+        auto_na, _, _ = (set(), "", "") if bool(getattr(args, "no_auto_genre", False)) else _genre_auto_na(project)
+        # 续跑沿用上次的模块选择，也允许 --only/--skip 缩小范围；新题材路由下不适用模块不补跑
+        modules = select_modules(defaults, args.only, args.skip, all_modules=bool(args.all), auto_not_applicable=auto_na) if (args.only or args.skip or args.all) else [m for m in (st.get("order") or select_modules(defaults, auto_not_applicable=auto_na)) if m not in auto_na]
         concurrency = int(args.concurrency if args.concurrency is not None else st.get("concurrency") or defaults.get("default_concurrency") or 2)
         timeout = int(args.timeout if args.timeout is not None else st.get("timeout_seconds") or defaults.get("timeout_seconds") or 1800)
         retry = int(args.retry if args.retry is not None else st.get("retry_attempts") or defaults.get("retry_attempts") or 0)
@@ -895,6 +934,7 @@ def build_parser() -> argparse.ArgumentParser:
         x.add_argument("--only", default="", help="只跑指定模块（逗号分隔，自动补依赖）")
         x.add_argument("--skip", default="", help="跳过指定模块（逗号分隔）")
         x.add_argument("--all", action="store_true", help="包含 pipeline-defaults 里全部可自动运行模块（默认已是全部）")
+        x.add_argument("--no-auto-genre", action="store_true", help="禁用题材 module_policy 自动裁剪不适用模块（默认启用）")
 
     pp = sub.add_parser("plan", help="生成/预览 DAG 计划（不执行）")
     add_target(pp)
@@ -918,6 +958,7 @@ def build_parser() -> argparse.ArgumentParser:
     prs.add_argument("--only", default="")
     prs.add_argument("--skip", default="")
     prs.add_argument("--all", action="store_true")
+    prs.add_argument("--no-auto-genre", action="store_true", help="禁用题材 module_policy 自动裁剪")
     prs.add_argument("--concurrency", type=int, default=None)
     prs.add_argument("--timeout", type=int, default=None)
     prs.add_argument("--retry", type=int, default=None)

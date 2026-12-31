@@ -96,7 +96,7 @@ def _md_escape(s: Any) -> str:
     return str(s if s is not None else "").replace("|", "/").replace("\n", " ")
 
 
-def _book_char_map(book_map: Dict[str, Any]) -> Dict[int, List[str]]:
+def _book_char_map(book_map: Dict[str, Any], char_map_path: Optional[Path] = None) -> Dict[int, List[str]]:
     out: Dict[int, List[str]] = {}
     for ch in book_map.get("chapters") or []:
         try:
@@ -114,7 +114,31 @@ def _book_char_map(book_map: Dict[str, Any]) -> Dict[int, List[str]]:
                 elif isinstance(item, str):
                     names.append(item)
         if names:
-            out[cno] = names
+            out.setdefault(cno, [])
+            for n in names:
+                if n not in out[cno]:
+                    out[cno].append(n)
+    # book-map 无 role_mentions 时回退到角色图谱的 chapter_mentions（避免空警告）
+    if not out and char_map_path and Path(char_map_path).is_file():
+        try:
+            data = json.loads(Path(char_map_path).read_text(encoding="utf-8-sig"))
+        except Exception:
+            data = {}
+        for c in data.get("characters") or []:
+            if not isinstance(c, dict) or not c.get("name"):
+                continue
+            name = str(c["name"])
+            cm = c.get("chapter_mentions") or {}
+            if isinstance(cm, dict):
+                for k, v in cm.items():
+                    try:
+                        cno = int(k)
+                    except Exception:
+                        continue
+                    if isinstance(v, (int, float)) and v > 0:
+                        out.setdefault(cno, [])
+                        if name not in out[cno]:
+                            out[cno].append(name)
     return out
 
 
@@ -415,9 +439,9 @@ def build_structural_insights(book_map: Dict[str, Any], chapters: Sequence[Dict[
                 "角色Top": role_top,
             },
             "finding": (
-                f"book-map 中可识别角色名 {len(role_top)} 个；{role_desc}"
+                f"可识别角色名 {len(role_top)} 个（book-map role_mentions 或 characters.json 回退）；{role_desc}"
                 if char_map else
-                "book-map 未抽取到角色名（role_mentions 为空）；人物关系/声线需结合 L1 章节卡或 roles.json 补充，本报告不编造。"
+                "未抽取到角色名（role_mentions 与 characters.json 均为空）；人物关系/声线需结合 L1 章节卡或 roles.json 补充，本报告不编造。"
             ),
             "evidence": [],
         },
@@ -457,7 +481,8 @@ def build_profile(
     sources = load_sources()
     source_defs = sources.get("resources") or {}
     source_cats = sources.get("categories") or {}
-    char_map = _book_char_map(book_map)
+    char_map_path = out_root / "characters" / "characters.json"
+    char_map = _book_char_map(book_map, char_map_path)
     tag_ref = _tag_cross_ref(tag_path or (out_root / "tags" / "tag-profile.json"))
 
     categories_out: List[Dict[str, Any]] = []
@@ -536,7 +561,7 @@ def build_profile(
             parts.append("幻想/类型体系需核对内部规则自洽：" + "、".join(x["name"] for x in fantasy_hard[:8]))
         warnings.append("硬知识领域 " + str(len(hard_risks)) + " 个；" + "；".join(parts) + "。自动扫描只是文本线索，不能替代核验。")
     if not char_map:
-        warnings.append("book-map 未抽取到角色名（role_mentions 为空）；本报告的承载角色只给身份线索，人物名需结合 L1 章节卡/roles.json 补充。")
+        warnings.append("未抽取到角色名（role_mentions 与 characters.json 均为空）；本报告的承载角色只给身份线索，人物名需结合 L1 章节卡/roles.json 补充。")
     if not tag_ref.get("available"):
         warnings.append("未读取到 tag-profile.json；类型与媒介层的标签对照留空，可先跑 tags scan。")
     for cat in categories_out:

@@ -1,0 +1,137 @@
+{
+  "schema": "novel-style-forge/heal-policy@1",
+  "version": "1.1.0",
+  "updated_at": "2026-12-31",
+  "description": "健康缺失模块智能修复策略（Phase A+B）：按三省六部分工，中书省出计划、六部准备/自动草稿、门下省校验证据、尚书省记账/快照回滚。自动草稿明确标记 auto_draft，不冒充正式完成或 human_confirmed。",
+  "roles": {
+    "中书省": "health_heal.py --smart 读取 health-report 并生成 heal-plan",
+    "门下省": "验证自动草稿证据/标记；auto_confirm / ops_audit 负责统一审计与复核队列",
+    "尚书省": "pipeline.py / run_ledger.py 执行、记账；_ops/heal-backups 快照与回滚清单",
+    "六部": "各模块 prep / autofill / validate（本阶段 author_profile、coach、verify_300、retention）"
+  },
+  "project_types": {
+    "novel-analysis": "拆解项目：有 book-map 与 deep-dive，无写作正文；retention 不适用",
+    "writing": "写作项目：有 style/chapters 等；retention 适用"
+  },
+  "modules": {
+    "author_profile": {
+      "strategy": "auto_aggregate_or_draft",
+      "province": "礼部",
+      "stage": "A",
+      "applicable_project_types": [
+        "novel-analysis",
+        "writing"
+      ],
+      "auto_fill_fields": [
+        "book_stats",
+        "top_characters",
+        "plot_lines",
+        "sample_coverage"
+      ],
+      "evidence_required": [
+        "book-map.json",
+        "characters",
+        "plot"
+      ],
+      "draft_behavior": "有有效抽样卡时调用 deep_dive.py aggregate；无有效卡时生成 auto_draft 骨架，列明缺口与补卡命令，不编造作者画像结论"
+    },
+    "verify_300": {
+      "strategy": "auto_draft",
+      "province": "礼部",
+      "stage": "A",
+      "applicable_project_types": [
+        "novel-analysis",
+        "writing"
+      ],
+      "auto_fill_fields": [
+        "draft_text",
+        "verify_result"
+      ],
+      "evidence_required": [
+        "spec/style-spec.json"
+      ],
+      "draft_behavior": "生成原创非正式 300 字试稿并调用 spec verify，产物标 auto_draft；通过与否均不视为正式验收"
+    },
+    "coach": {
+      "strategy": "auto_scaffold",
+      "province": "吏部",
+      "stage": "A",
+      "applicable_project_types": [
+        "novel-analysis",
+        "writing"
+      ],
+      "auto_fill_fields": [
+        "coach-map",
+        "stage-guides",
+        "write-brief"
+      ],
+      "evidence_required": [
+        "spec/style-spec.json"
+      ],
+      "draft_behavior": "调用 coach init 生成三阶段脚手架与写前约束包，标 auto_draft；不伪造任何 review 通过记录"
+    },
+    "retention": {
+      "strategy": "applicability_then_report",
+      "province": "户部",
+      "stage": "A",
+      "applicable_project_types": [
+        "writing"
+      ],
+      "auto_fill_fields": [
+        "retention-map"
+      ],
+      "evidence_required": [
+        "chapters/*.md",
+        "world/retention-ledger.json"
+      ],
+      "draft_behavior": "拆解项目无正文/读者数据时判 not_applicable；写作项目有章节时调用 retention.py report"
+    },
+    "martial_manual": {
+      "strategy": "auto_prepare_or_build",
+      "province": "兵部",
+      "stage": "B",
+      "applicable_project_types": [
+        "novel-analysis",
+        "writing"
+      ],
+      "auto_fill_fields": [
+        "manual-prep.json",
+        "manual-prep.md",
+        "manual-map(auto_draft)",
+        "draft manuals JSON"
+      ],
+      "evidence_required": [
+        "martial-manual/manual-units.json",
+        "manual scan 原文短证"
+      ],
+      "draft_behavior": "有真实 inputs/martial-manuals.json 时自动 manual build；否则确保 manual scan，按标题/类型/置信度>=0.72/显式名称证据筛选候选：有合格候选→生成草稿 JSON 并 manual build 标 auto_draft；无合格候选→只生成准备页 auto_draft，不编造秘籍"
+    },
+    "enemy_system": {
+      "strategy": "auto_prepare_or_aggregate",
+      "province": "兵部",
+      "stage": "B",
+      "applicable_project_types": [
+        "novel-analysis",
+        "writing"
+      ],
+      "auto_fill_fields": [
+        "enemy-prep.json",
+        "enemy-prep.md",
+        "enemies/plan/*",
+        "enemies/inputs/*",
+        "enemy-system(auto_draft)"
+      ],
+      "evidence_required": [
+        "enemies/candidates.json",
+        "enemies prepare 取证包"
+      ],
+      "draft_behavior": "有真实 enemies/cards/*.json 时自动 enemies aggregate --strict；否则确保候选扫描，过滤泛称/噪声词/低分候选，调用 enemies prepare 生成模板与证据包，并生成只到“取证准备”的 auto_draft 页，不写正式敌方卡"
+    }
+  },
+  "notes": [
+    "自动草稿文件统一带 <!-- NSFORGE:AUTO_DRAFT --> 标记，或在 JSON 顶层写 status=auto_draft。",
+    "health_report.py 对自动草稿、不适用单独计数，不算已生成、不进重跑队列。",
+    "自动草稿可进阶为正式完成：替换为真实材料/人工修订后重跑对应正式命令，标记消失后再跑 health + audit。",
+    "禁止用自动草稿冒充 human_confirmed；所有自动修复均写入 _ops/heal-state.json 与 _ops/heal-plan.md。"
+  ]
+}

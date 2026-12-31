@@ -1350,7 +1350,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
 
     for ch in chapters:
         no, title, text = ch["chapter_no"], ch["title"], ch["text"]
-        total_chars += len(text)
+        total_chars += len(re.sub(r"\s+", "", text))
         paras = _split_paragraphs(text)
         chapters_map[no] = (title, paras)
         total_paras += len(paras)

@@ -1,0 +1,78 @@
+{
+  "schema": "novel-style-forge/auto-policy@1",
+  "version": "1.0.0",
+  "description": "门下省·审官院自动确认策略：规则+证据双轨，低置信/跨书晋升/人工材料进入复核队列；自动确认卡 source=auto_confirmed，不冒充 human_confirmed。",
+  "thresholds": {
+    "auto_confirm_min_confidence": 0.85,
+    "auto_confirm_min_evidence": 1,
+    "dual_track_min_agreement": 0.8,
+    "max_review_items_per_module": 80,
+    "sample_review_rate": 0.05
+  },
+  "modules": {
+    "characters": {
+      "auto_confirm": true,
+      "min_mentions": 3,
+      "require_evidence": [
+        "action",
+        "pre_quote",
+        "post_quote",
+        "intro",
+        "age_near"
+      ]
+    },
+    "world": {
+      "auto_confirm": true,
+      "min_mentions": 3,
+      "min_evidence": 1
+    },
+    "economy": {
+      "auto_confirm": true,
+      "min_count": 1,
+      "allow_manual_override": true
+    },
+    "arts": {
+      "auto_confirm": true,
+      "min_mentions": 2
+    },
+    "human_texture": {
+      "auto_confirm": "single_book_l2_only",
+      "cross_book_promotion": "review"
+    },
+    "plot": {
+      "auto_confirm": true,
+      "low_confidence": "review"
+    },
+    "combat": {
+      "auto_confirm": true,
+      "min_score_high": 8
+    },
+    "tags": {
+      "auto_confirm": true,
+      "channel_min_margin": 20,
+      "channel_min_score": 85,
+      "main_min_margin": 10,
+      "main_min_score": 90,
+      "channel_display_only": true
+    },
+    "knowledge": {
+      "auto_confirm": true
+    },
+    "health": {
+      "manual_material_modules": [
+        "martial_manual",
+        "enemy_system",
+        "verify_300",
+        "author_profile",
+        "coach",
+        "retention"
+      ]
+    }
+  },
+  "principles": [
+    "自动确认必须有证据，且置信度 ≥ 0.85；证据缺失或低置信自动降级到 review",
+    "跨书 L0/L1 晋升、反例词表、人工材料类产物保留人工确认",
+    "自动确认卡不修改六部原始产物，只写 _forge/auto-cards；Phase 2 再由六部消费",
+    "任何人工驳回/回滚都写回 feedback，供 evolve.py 做跨书进化"
+  ]
+}

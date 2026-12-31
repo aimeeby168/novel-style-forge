@@ -73,4 +73,5 @@ secrets.json
 *.zip
 *.tmp
 *.bak
+*.bak-*
 *.backup

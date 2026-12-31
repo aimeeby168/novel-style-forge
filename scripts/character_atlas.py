@@ -43,6 +43,16 @@ SURNAMES = set(_CT.get("surnames") or [])
 BAD_CHARS = set(_CT.get("bad_chars") or [])
 ORG_TAIL = str(_CT.get("org_tail") or "")
 NAME_STOP = set(_CT.get("name_stop") or [])
+HONORIFIC_STOP = set(_CT.get("honorific_stop") or [])
+EXTRA_NAME_STOP = set(_CT.get("extra_name_stop") or [])
+FRAGMENT_TAIL_CHARS = set(_CT.get("fragment_tail_chars") or "")
+FRAGMENT_SUFFIXES = tuple(_CT.get("fragment_suffixes") or [])
+STRICT_FRAGMENT_TAIL = set("有便虽忽当立忍怒答言道说问笑叹呼喝骂看眨想惊哭喊劝压略犹深恨诧恭拜拱起")
+FRAGMENT_CONTAINS = ("有些", "语气", "神色", "目光", "纷纷", "得意", "双目", "条理", "斩钉截铁", "信誓旦旦", "洋洋洒洒", "有句话", "俗话", "成天", "至于", "马蹄", "话未", "并言", "强振", "十分", "忽然", "当即", "立刻", "似乎", "仿佛", "形同", "如同", "犹如")
+TITLE_SUFFIXES = ("刺史", "郡王", "将军", "节度使", "观察使", "招讨使", "留后", "牙将", "都头", "队头", "指挥使", "制置使", "安抚使", "枢密使", "太守", "县令", "知县", "王爷", "陛下", "大人", "使君")
+GEO_FRAGMENT_PREFIXES = ("山南", "东南", "方城")
+OBJECT_SUFFIX_CHARS = set(_CT.get("object_suffix_chars") or "")
+NAME_STOP |= HONORIFIC_STOP | EXTRA_NAME_STOP
 NUMERIC_NAME_CHARS = set(_CT.get("numeric_name_chars") or [])
 SPEECH_VERBS = str(_CT.get("speech_verbs") or "")
 ACTION_VERBS = str(_CT.get("action_verbs") or "")
@@ -217,6 +227,16 @@ def _clean_candidate(raw: str) -> str:
         return ""
     if s[-1] in ORG_TAIL:
         return ""
+    if len(s) >= 3 and s[-1] in OBJECT_SUFFIX_CHARS:
+        return ""
+    if len(s) >= 3 and s[-1] in STRICT_FRAGMENT_TAIL:
+        return ""
+    if len(s) >= 3 and any(s.endswith(x) for x in FRAGMENT_SUFFIXES):
+        return ""
+    if any(x in s for x in FRAGMENT_CONTAINS):
+        return ""
+    if s.endswith(TITLE_SUFFIXES) or s.startswith(GEO_FRAGMENT_PREFIXES):
+        return ""
     return s
 
 
@@ -244,14 +264,44 @@ def discover_candidates(chapters: Sequence[Dict[str, Any]]) -> List[Dict[str, An
                 sources[cand][src_name] += 1
 
     full = "\n".join((c.get("text") or "") for c in chapters)
+    raw_names = set(cue)
+    freq_cache: Dict[str, int] = {}
+
+    def _freq(n: str) -> int:
+        if n not in freq_cache:
+            freq_cache[n] = full.count(n)
+        return freq_cache[n]
+
+    def _is_fragment(name: str) -> bool:
+        """去掉“已知实名 + 1 个动作/表情字”的碎片（如 陈怀安看、李清然眨）。"""
+        if len(name) < 3:
+            return False
+        tail = name[-1]
+        if tail not in FRAGMENT_TAIL_CHARS:
+            return False
+        for cut in range(2, len(name)):
+            pref = name[:cut]
+            if pref in raw_names and _freq(pref) >= max(8, 5 * max(1, _freq(name))):
+                return True
+        return False
+
     candidates: List[Dict[str, Any]] = []
     for name, cue_n in cue.items():
         if cue_n < 2:
             continue
-        intro_age = sources[name].get("intro", 0) + sources[name].get("age_near", 0)
-        if not (name[0] in SURNAMES or intro_age > 0 or cue_n >= 12):
+        if _is_fragment(name):
             continue
-        freq = full.count(name)
+        intro_age = sources[name].get("intro", 0) + sources[name].get("age_near", 0)
+        quote_n = sources[name].get("pre_quote", 0) + sources[name].get("post_quote", 0)
+        action_n = sources[name].get("action", 0) + sources[name].get("intro", 0)
+        # 非姓氏开头必须有引号证据，且不能只靠“X：“…””的单一前置引号来源
+        if not (name[0] in SURNAMES or intro_age > 0):
+            other_n = sources[name].get("post_quote", 0) + sources[name].get("action", 0) + intro_age
+            if quote_n < 2 or (other_n == 0 and cue_n < 5):
+                continue
+            if action_n > quote_n * 3 and cue_n < 30:
+                continue
+        freq = _freq(name)
         if freq < 2:
             continue
         candidates.append({

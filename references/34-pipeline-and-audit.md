@@ -1,6 +1,6 @@
-# 拆解流水线运行治理：DAG 调度 · 运行账本 · 统一审计（v3.23.0）
+# 拆解流水线运行治理：DAG 调度 · 运行账本 · 统一审计（v3.23.0，v3.24.0 扩至 23 模块）
 
-> 定位：把 21 个可自动扫描模块从“手动逐个敲命令”升级为“可计划、可并发、可观察、可续跑、可交接、可审计”的流水线。  
+> 定位：把 23 个自动模块从“手动逐个敲命令”升级为“可计划、可并发、可观察、可续跑、可交接、可审计”的流水线。  
 > 角色类比（三省六部）：**中书省** = `pipeline.py plan/run` 负责计划与 DAG 编排；**门下省** = `ops_audit.py audit` 负责执行审计与封驳；**尚书省** = `pipeline.py` 调度器 + `run_ledger.py` 负责并发、项目锁、续跑与交接；**六部** = 各拆解模块；**起居注** = `_ops/execution-ledger.jsonl` 与 `_ops/runs/<run_id>/*.log`。
 
 ## 1. 新增文件
@@ -10,7 +10,7 @@
 | `scripts/pipeline.py` | DAG 调度 CLI：`plan / run / resume / status`；拓扑排序、并发池、超时/重试、失败阻塞传播、交接卡、统一收尾 |
 | `scripts/run_ledger.py` | 运行基础设施：项目锁、执行账本 JSONL、模块日志、交接卡、状态文件、期望产物解析、北京时间 |
 | `scripts/ops_audit.py` | 统一运行审计：模块最后状态、期望产物存在/非空/JSON 可解析、源文件指纹、交接卡、健康摘要，输出 `audit/run-audit.{json,html}` |
-| `assets/pipeline-defaults.json` | 流水线默认任务表：21 个自动扫描模块的命令模板、依赖、默认并发 2（上限 4）、超时 1800s、重试 1 次、`output_override` |
+| `assets/pipeline-defaults.json` | 流水线默认任务表：23 个自动模块的命令模板、依赖、默认并发 2（上限 4）、超时 1800s、重试 1 次、`output_override` |
 | `references/34-pipeline-and-audit.md` | 本手册 |
 
 `scripts/deep_dive.py` 增加两个转发子命令：`deep_dive.py run ...` → `pipeline.py`，`deep_dive.py audit ...` → `ops_audit.py`；直接运行单个模块（如 `deep_dive.py characters scan`）也会写运行账本/日志并使用项目锁（`NSF_LOCK_HELD=1` 时跳过嵌套锁）。
@@ -83,4 +83,4 @@ python -X utf8 scripts/run_ledger.py handoff list "<项目目录>"
 - 运行治理不改变各拆解模块的算法与输出契约；`enemies` 在 `pipeline-defaults.json` 中使用 `output_override: ["enemies/candidates.json","enemies/candidates.md"]`，因为 `enemies scan` 只产候选，`iq-report` 需要 `aggregate` 后才存在；正式 `iq-report` 缺失会由 health 提示而不是把 scan 误判失败。
 - `audit/run-audit.html` 是运维产物，不计入模块孤儿页检查（`project_space.scan_links` 跳过 `audit/` 目录）。
 - 项目锁只保护同一项目；不同项目可并行。锁超过 24 小时视为 stale，可在 `lock status` 看到并清理。
-- 流水线默认只覆盖 21 个自动扫描模块；人工卡/秘籍/试稿类模块保持手动或由后续阶段扩展配置。
+- 流水线默认覆盖 23 个自动模块（含 `arts_taxonomy` 与门下省 `auto_confirm`）；人工卡/秘籍/试稿类模块保持手动或由后续阶段扩展配置。
