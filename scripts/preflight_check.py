@@ -16,7 +16,7 @@
 6. 是否残留 __pycache__ / .pyc
 7. scripts/*.py 是否含明显个人绝对路径（提醒项，不失败）
 8. 核心 CLI 的 --help 是否可运行
-9. README 顶部“版本亮点”区是否按 SemVer 严格降序、最新版本置顶、无重复
+9. README 顶部“版本亮点”区是否只保留当前最新版本、与 VERSION 一致、无重复
 
 退出码：0 全部通过；1 存在失败项。`--check-update` 只打印版本信息，不影响退出码。
 """
@@ -111,13 +111,12 @@ def _version_tuple(raw: str) -> Tuple[int, int, int]:
 
 
 def check_readme_version_highlights(version: str) -> List[str]:
-    """校验 README 顶部“版本亮点”区的版本顺序与当前 VERSION 一致。
+    """校验 README 顶部“版本亮点”区只保留当前最新版本。
 
     规则（与 docs/GITHUB_STANDARD.md、docs/RELEASE_CHECKLIST.md 同步）：
     - 仅在 README 第一个二级标题之前查找 `> **vX.Y[.Z] 标题**：说明` 条目；
-    - 必须按 SemVer 严格降序，最新版本置顶，禁止把新版本追加到底部；
-    - 同一版本只允许出现一次；
-    - 最顶部条目必须等于 VERSION（X.Y 视为 X.Y.0）。
+    - 只保留当前最新版本（与 VERSION 一致），不保留历史版本；
+    - 同一版本只允许出现一次。
     """
     errs: List[str] = []
     readme = ROOT / "README.md"
@@ -141,24 +140,22 @@ def check_readme_version_highlights(version: str) -> List[str]:
     if version and entries[0][0] != _version_tuple(version):
         errs.append(
             f"README 版本亮点首条为 v{entries[0][1]}（第 {entries[0][2]} 行），"
-            f"应为当前 VERSION v{version}（最新版本置顶）"
+            f"应为当前 VERSION v{version}"
         )
 
     seen = {}
-    for idx, (ver, raw, lineno) in enumerate(entries):
+    for ver, raw, lineno in entries:
         if ver in seen:
             errs.append(
                 f"README 版本亮点重复：v{raw}（第 {seen[ver]} 行与第 {lineno} 行）"
             )
         else:
             seen[ver] = lineno
-        if idx > 0:
-            prev_ver, prev_raw, prev_line = entries[idx - 1]
-            if prev_ver <= ver:
-                errs.append(
-                    "README 版本亮点未按 SemVer 严格降序："
-                    f"第 {prev_line} 行 v{prev_raw} 应高于第 {lineno} 行 v{raw}（新版本插入顶部，不追加到底部）"
-                )
+    if len(entries) > 1:
+        extras = "、".join(f"v{raw}（第 {lineno} 行）" for _, raw, lineno in entries[1:])
+        errs.append(
+            f"README 版本亮点只保留当前最新版本，发现多余历史版本：{extras}"
+        )
     return errs
 
 
@@ -193,7 +190,7 @@ def check() -> Tuple[List[str], List[str]]:
         if short_ver and f"v{short_ver}" not in text:
             errors.append(f"SKILL.md 未出现与 VERSION 一致的 v{short_ver}")
 
-    # README 顶部版本亮点：严格降序、最新置顶、无重复
+    # README 顶部版本亮点：只保留当前最新版本、无重复
     errors.extend(check_readme_version_highlights(version))
 
     # Python 语法
@@ -288,7 +285,7 @@ def main() -> int:
         print(f"\n自检未通过：{len(errors)} 项失败")
         return 1
     if not args.quiet:
-        print(f"[OK] 必要文件、版本号、README 版本亮点降序、frontmatter、Python 语法、JSON 资源、CLI 自检全部通过")
+        print(f"[OK] 必要文件、版本号、README 版本亮点仅保留最新版本、frontmatter、Python 语法、JSON 资源、CLI 自检全部通过")
         if warnings:
             print(f"[OK] 共 {len(warnings)} 条提醒（不阻塞提交）")
     if args.check_update:

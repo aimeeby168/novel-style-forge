@@ -12,61 +12,9 @@
 
 ---
 
-**版本亮点（按 SemVer 严格降序，最新版本置顶；发版时新条目插入顶部，禁止追加到底部）**
+**版本亮点**
 
 > **v3.29.0 P0/P1/P2 题材路由 + 题材包 + 自动进化**：新增 `scripts/genre_profile.py`、`scripts/genre_router.py`、`scripts/genre_regression.py` 与 `references/44-genre-router-and-evolution.md`。**P0**：`assets/genre-profiles.json` 升 v2（12 题材新增 `module_policy` required/optional/not_applicable、`style_weights`、`style_axes`、`extra_aliases`）；`genre_router.py route` 多标签识别主题材/副题材/置信度/命中词，低置信 `needs_review=true`，人工 `--genre` 覆盖，写 `deep-dive/genre/genre-route.{json,md,html}` 并挂总入口；`pipeline.py` 默认按不适用自动裁剪（`--no-auto-genre` 可关、`--only` 显式优先、自动依赖过滤避免 auto_confirm 依赖报错）；`health_report.py` 将不适用统一标「不适用」，不算缺失不重跑。**P1**：新增 `assets/genre-packs/`（12 题材包 + `_generic` 通用回退，7 类词表）；`style_gap.py` 五层层分改题材加权（保留 raw_score，主攻层按加权排序）；`narrator_profile.py` 新增五风格轴标签（语体/叙事复杂度/幽默机制/抒情密度/可靠叙述度 = 自动候选 × 题材目标倾向，learned 可覆盖）。**P2**：`genre_regression.py` 回归真书样本（路由/health/必做缺失/不适用误报/章型钩子L4 线索）并输出 `assets/genre-coverage.{json,md}` 与 `docs/genre-coverage.html` 题材×模块覆盖矩阵，无样本显式「未验」、未标注样本不计验收；`genre_router.py feedback → promote（同题材同词 ≥3 本不同书才晋升，写前快照、版本递增）→ rollback` 闭环。实测：晚唐→history_spy 0.71、氪金→xuanhuan 0.59（2/2 人工期望命中）；晚唐 style-gap 应用历史谍战权重；两样本 health 不适用 2/1、孤儿 0；临时库 3 书晋升 v1→v2→rollback v1 通过；回归 6 本样本、2/12 已验、必做缺失 14、不适用误报 0。详见 `references/44-genre-router-and-evolution.md`。
-
-> **v3.28.0 拆解→仿写桥接层（拆解是手段，仿写是目的）**：新增 `scripts/imitation_bridge.py`（`deep_dive.py imitation` 转发）：把 v3.27 三份拆解产物压成 `deep-dive/imitation-pack/imitation-pack.{json,md,html}`——写前约束卡（叙述者 14 维 + 煽情度区间 + 组合禁忌 + 固定资产）、章节施工模板（章型配方 / H1–H8 钩子轮换 / 场景停留 / L4 目标区间）、换风格动刀清单（主攻 1–2 层 + 硬指标 + 其余层锁定）；缺来源跳过不报错；`imitation_bridge.py check --draft` 可对试稿独立验货。接入仿写链路：`coach brief` 自动把桥接包写入 `write-brief.md`「1.5 仿写桥接包」节（`imitation` 模块）；`style_spec verify` 自动附带「🧩 仿写桥接检查」节并入 `fixes`；`coach review` 把桥接预警计入跨模块 warn 与重写指令；`coach init` 自动补建桥接包。自动验货覆盖煽情度代理越界、零度叙事+高煽情禁忌、L4 六项区间（<800 字只记录）、章末 H8 钩子（≥800 字才判）、style-gap 可测硬指标（AI 副词/千词、比况词/千词）；有 warn 返回 1。模块注册表升 v1.6 登记 optional 模块 `imitation_pack`；修复 `coach-map.source` 被健康修复写为字符串时 `coach review` 崩溃。样本《晚唐藩镇，天下第一节度使》三源全接入、`coach brief` 17 模块含 imitation、构造高煽情试稿 3 条 warn 命中并进入 verify/coach review；《让你氪金修仙，没让你包养女剑仙》仅 narrator 单源可用。详见 `references/43-imitation-bridge.md`。
->
-> **v3.27.0 四级粒度作业台 + 叙述者态度 14 维规格卡（吸收《小说拆解作业手册》《叙述者态度文风规格卡》）**：新增 `scripts/narrator_profile.py` 与 `assets/narrator-attitude.json`（14 维：A1 叙事距离/A2 叙述者人格/A3 知情与可信度/A4 时间姿态/A5 插话方式、B1 评价介入度 0–5/B2 语调主调+辅调/B3 情绪温度 0–5/B4 价值站位/B5 幽默机制、C1 暴力处理/C2 抒情留白/C3 称呼命名/C4 镜头注意力；默认抽开篇+中段+80% 处 3 章给候选档位/置信度/≤30 字短证，`narrator-profile-manual.json` 人工勾选覆盖，4 条组合禁忌自动检查（零度叙事+高频煽情、隐形透明+破第四面墙、毒舌旁白+悲悯主调、可靠限知+预告式剧透），煽情度 0–5 与抽样波动 range>2 告警，`--old` 输出目标×旧作 14 维对照）；新增 `scripts/deep_coding.py` 与 `assets/coding-taxonomy.json`（四级粒度作业：tier 3/10/30/full 抽样纪律，6 章型 IN/CF/PA/TR/EM/TW、H1–H8 章末钩子、单章六要素、零增量章占比与信息增量、场景切分/场景六问候选/升级链/T1–T6 转场/停留字数分型/战斗估算、L4 固定口径（短句≤12、长句≥30、对白不含标签、标点每千字、感官配比、修饰密度、高频动词、10 句句式模板），反例章/删改测试/双盲复拆门禁，人工卡可覆盖；输出 `coding/coding-report.{json,md,html}`）；`style_gap.py` 升 1.1.0：`--sample-tier 3/10/30` 自动选章、自动读取两项目 `narrator-profile.json` 并嵌入「叙述者态度 14 维对照」子卡与禁忌提示；`style-gap-policy` 抽样上限 30、`style_spec`/`verify_draft` 长句口径统一为 ≥30 字；模块注册表 v1.5 新增 optional 模块 `narrator_profile` 与 `deep_coding`（未生成不报健康缺失）；`deep_dive.py` 新增 `narrator-profile` / `deep-coding` 转发；`preflight_check` 增补脚本、策略、字典与 `references/41–42`。两样本《晚唐藩镇，天下第一节度使》《让你氪金修仙，没让你包养女剑仙》回归：14 维规格卡与旧作对照（4 项不同）、tier 30 四级粒度编码（30 章抽样）、style-gap 嵌入对照、人工覆盖与禁忌告警、项目 check --strict 0 失效链接 0 孤儿页。详见 `references/41-four-level-workbench.md`、`references/42-narrator-attitude.md`。
->
-> **v3.26.0 换风格诊断卡：目标风格 × 旧作五层 12 项对照 + 三分法 + 只主攻 1–2 层**：新增 `scripts/style_gap.py` 与 `assets/style-gap-policy.json`（`deep_dive.py style-gap build <目标项目> <旧作项目>`）：自动读取 book-map/spec/opening/plot/characters/martial/combat/craft/entity-index 的已有指标，并回原文抽样 3 章补齐五感通道配比、叙述者态度、心理距离、每千字新设定数、事件拍点/单场景字数、代价词频等代理指标（统一标 `style-gap-sample`，需人工复核）；输出 `deep-dive/style-gap/style-gap.{json,md,html}`（HTML5+CSS3+emoji+原生 JS：层筛选/只看动刀项/展开明细/复制硬指标卡/复制人工覆盖模板）与 `style-gap-manual.template.json`；落地可迁移性三分法（`must_keep` 风格内核 / `replaceable_shell` 题材外壳 / `personal_signature` 个人习惯，逐项可人工改写）；按层差距分只主攻 1–2 层（人工最多 2 层，超出截断告警），最多 3 条硬指标按 75% 差距收敛线生成；五步落地 + 2 万字复检；`style-gap-manual.json`（数字/分类/标签/主攻层/备注）自动覆盖复跑；支持 `--target-chapters/--old-chapters/--focus-layers/--no-write/--json`；源文不可读时留空并警告、不伪造；模块注册表登记为 optional（未生成不报健康缺失，生成后挂七参数规格卡子入口，不计孤儿页）；`preflight_check` 增补脚本、策略、手册；两样本《晚唐藩镇，天下第一节度使》×《让你氪金修仙，没让你包养女剑仙》回归：四件套生成、0 error、原文抽样已执行、人工覆盖/主攻层截断/缺源警告均通过。详见 `references/40-switch-style-gap.md`。
->
-> **v3.25.0 P0 三件套：人工复核台 + 连载增量更新 + 跨模块一致性审计**：新增 `scripts/review_ui.py`（把 `_forge/review-queue.json` 变成可筛选/通过/驳回/改名/合并/不确定/备注的本地单文件 HTML 复核台 `_forge/review.html`，决策导出 `review-decisions.json`，`apply` 写回 `_forge/feedback.jsonl` 且幂等防重复；`auto_confirm.py` 运行后自动生成复核台并在报告页挂入口）；新增 `scripts/incremental_update.py`（章节级基线 `_ops/incremental-state.json`、sha256/逐章摘要检测新增/删除/修改章节、只重跑 book_map/characters/plot/timeline/economy/opening/tags，pipeline 收尾后自动 auto_confirm + health_heal，写 `_ops/incremental-report.{json,md}`，失败不推进基线）；新增 `scripts/consistency_audit.py`（跨模块一致性 10 项检查：章节越界、章节数不一致、重复章号、世界关系端点、武学门派、人物关系端点、身份人物、敌方选中对象、秘籍标题、同名多类型；输出 `consistency/consistency-report.{json,md,html}`，接入 pipeline 收尾与 `ops_audit` 摘要）；`project_space` 排除 `consistency/` 运维页避免孤儿页；`preflight_check` 增补三脚本与 `references/37–39`；样例《晚唐藩镇，天下第一节度使》《让你氪金修仙，没让你包养女剑仙》回归：复核台生成/写回幂等、增量基线/新增章检测/只跑 book_map 通过、一致性 0 error / 0 warning / 2 info、审计 0 error、孤儿页 0。详见 `references/37-review-console.md`、`references/38-incremental-update.md`、`references/39-consistency-audit.md`。
->
-> **v3.24.0 门下省自动确认引擎 + 健康缺失智能修复 Phase A + 新样本确定性修复**：新增 `health_heal.py --smart`（三省六部分工：中书省计划 / 六部自动聚合或自动草稿 / 门下省校验 `auto_draft` 标记 / 尚书省 `.bak` 快照与回滚），`health_report.py` 新增“自动草稿/不适用/无有效抽样卡”状态；`author_profile` 无卡自动骨架、`verify_300` 自动原创试稿跑真实验货、`coach` 自动脚手架、拆解项目 `retention` 判不适用，自动草稿不算已生成且不冒充 `human_confirmed`；Phase B 新增 `auto_prepare.py`：`martial_manual` 自动 scan/筛候选/草稿 build（无合格候选只出 prepare-only 准备页，不编造），`enemy_system` 自动过滤噪声候选并 `enemies prepare` 取证包/模板后出仅取证自动草稿（不写卡），详见 `references/36-health-smart-heal.md`；新增 `auto_confirm.py`（三省六部·门下省审官院/封驳司）与 `assets/auto-policy.json`，自动消费人物/世界/经济/百艺/人情味/剧情/打斗/标签/知识/健康候选，按规则+证据输出 `_forge/auto-decisions.jsonl`、`_forge/auto-confirmed.json`、`_forge/review-queue.{json,md}`、`_forge/auto-cards/<module>.json` 与 `_forge/auto-confirm.html`，自动结论不冒充 `human_confirmed`；默认流水线扩至 23 模块（新增 `arts_taxonomy`、`auto_confirm`），`ops_audit.py` 校验自动判定证据与复核队列，`deep_dive.py auto-confirm` 可独立转发。同步修复《让你氪金修仙，没让你包养女剑仙》样本暴露的章节标题/重复章号级联、人物/世界/百艺碎片噪声、knowledge 依赖与章节回退、combat 总字数口径、timeline 主角回退、economy 标签、health `output_override` 等确定性 BUG；样本回归流水线 23/23 成功、审计 0 error / 0 warning，自动确认率约 77.5%（376 自动确认、31 自动驳回、118 待复核）；详见 `references/35-auto-confirm.md`。
->
-> **v3.23.0 拆解流水线运行治理（三省六部）**：新增 `pipeline.py`（DAG 计划 `plan / run / resume / status`，默认 21 个自动扫描模块，并发 1–4 默认 2，超时/重试，失败阻塞传播，统一收尾 index + audit）、`run_ledger.py`（运行账本 `_ops/execution-ledger.jsonl`、每模块日志、项目锁、交接卡、状态文件，北京时间）、`ops_audit.py`（统一运行审计 `audit/run-audit.{json,html}`：模块最后状态/期望产物契约/源指纹/交接卡/健康摘要）与 `assets/pipeline-defaults.json`；`deep_dive.py run/audit` 可直接转发；直接运行模块也写账本/日志并持锁；支持断点续跑、失败交接卡自动清理、流水线自锁不误报、审计页不计孤儿页；详见 `references/34-pipeline-and-audit.md`。
->
-> **v3.22.2 README 版本亮点降序规范 + 读者体验进总览**：新增 `preflight_check.py` 自动校验 README 顶部版本亮点区：按 SemVer 严格降序、最新版本与 `VERSION` 一致、同一版本不得重复；同步更新 `docs/GITHUB_STANDARD.md` 与 `docs/RELEASE_CHECKLIST.md` 的发版规则。同版本内增补：`retention.py` 升 v1.1 新增 `report` 子命令（`python scripts/retention.py report <项目> [--out <dir>]`），把逐章体检汇总成 `retention-map.html` 总览页（六格统计 + 全章追读指数走势条 + 逐章表），并在模块注册表新增 `retention`「读者体验·追读体检」卡片，至此读者体验不再是「只出 md、总览里看不见」的隐形模块。
->
-> **v3.22.1 短冲突与专业语境**：`combat-taxonomy` 升至 v1.1，加入 `combat_context_cues` / `non_action_cues` 与 `subdue` 短冲突/一击制敌类型，新增银针/金针/手术刀等通用兵器、脸/手臂等身体落点、室内空间与结果词；医疗/针灸语境须无冲突线索才排除，解决医题材“针灸治疗误报、银针制敌/巴掌漏报”的问题。
->
-> **v3.22.0 打斗场景描写拆解（Combat Atlas）**：新增 `combat_atlas.py` + `combat_report.py`（`deep_dive.py combat scan/query/promote`），自动识别打斗场景，拆解类型、节奏拍点、动作链、胜负代价、文笔节奏与反例（报菜名/流水账/空间缺失/无代价/无余波/对白转述）；通用词表 `assets/combat-taxonomy.json` 零专名，单书新动作词/拟声词自动写 `combat/combat-local.json`，跨 ≥3 本书复现才生成 `proposals.json`，人工 `--confirm` 才晋升 `assets/combat-learned.json`；人工卡可覆盖/强制/排除，反馈走 `evolve.py record --module combat`；接入模块注册表、实体索引（`combat_scene`）、健康总览、报告政策与 `write-brief` 7.6。
->
-> **v3.21.0 物价与交易拆解 P1（拆解侧经济层）**：新增 `economy_atlas.py`（`deep_dive.py economy scan/query`），从对标小说自动抽取货币单位、价格/工价、收入、交易候选、债务赊账与购买力，输出 `economy/economy-map.json`、`economy-map.md`、`economy.html`、`economy-brief.md`、`economy/prices.json`、`economy/transactions.jsonl`；通用词表零专名，未知单位自识别写入本书 `taxonomy-local.json`，人工卡可覆盖；接入模块注册表、实体索引、健康总览、报告政策与仿写陪练写前约束包。
->
-> **v3.20.4 零值校验修复**：修复 `number_audit.py` 的 `to_num()` 把数值 0 当空值导致 `expect: 0` 无法计算的问题，改为仅 `None` 视为空；`100 - 20 - 80 = 0` 已作为回归用例通过。
->
-> **v3.20.3 读者体验台账拆分**：根部 `读者体验台账.md` 只保留总览表（追读指数/等级/三画像续读分与弃读点/作者判定/补偿债/分章链接）；每章独立 `chapters/第N章-*/读者体验.md`（一句话诊断、八项体检原文证据、三画像冷读、修改动作、作者判定、补偿债）；`retention.py score` 一次刷新总览与各章读者体验。
->
-> **v3.20.2 读者体验总览**：`retention.py score` 自动刷新项目根目录 `读者体验台账.md`；与机器账本 `world/retention-ledger.json` 分工，前者供作者一眼看走势，后者供脚本与 `brief`/`evolve` 读取。
->
-> **v3.20.1 章后数字/时间核对**：新增 `number_audit.py`，支持 `world/numeric-facts.json` 的算式、禁用写法、正确写法守卫与 60 干支年差校验，产出 `number-audit.md` 与五问核对清单；接入 `forge_assist qa/brief`（口径卡）；修复 `economy_check.py balances` 把派生负债重复计入的问题。
->
-> **v3.20.0 物价与记账 P0（写作侧经济层）**：新增 `economy_check.py`；`world/prices.json` 升到 schema v2，新增 `world/economy-journal.jsonl`（append-only 交易流水）与 `world/economy-balances.json`（派生余额/负债）；`chapter_commit` 提交前预检、patch 可带 `economy_transactions` 追加流水并重算余额（快照/回滚包含经济层三文件）；`forge_assist brief` 输出「1.6 物价与账本」、`qa` 输出「3.5 物价与记账」。规则：余额守恒、qty×unit_price=amount、待定价格阻断成交、与 `ledger.json` 变量对账。
->
-> **v3.19.1 爽点密度预警**：新增 `LOW_PAYOFF_STREAK`（连续两章 `payoff ≤ 2` 触发，提示下一章补明确小兑现/打脸/资源落袋）；`retention-defaults.json` 增加对应阈值与 `R-PAYOFF-DENSITY` 进化规则，并在跨书统计中识别该信号。
->
-> **v3.19.0 追读体检与自我进化**：新增 `retention.py`（`auto/doctor/score/feedback/import/calibrate/evolve`），八项体检加权百分制、红黄灯、补偿债、三画像冷读、番茄后台数据导入与 Spearman 校准、跨书规则 ≥3 本确认晋升；接入 `forge_assist brief/qa/drift` 与 `chapter_commit`。
->
-> **v3.18.0 写作助手（forge_assist）**：新增 `brief`（写前包一键组装）、`qa`（章后一键 QA 与改哪几处）、`drift`（文风漂移看板）、`prefill`（六项一致性半自动预填）、`branch`（下一章三选一推演）、`inject`（跨书晋升规则注入）；`ledger.py extract` 从正文抽日期/时间/数字草稿。
->
-> **v3.17.1 账本自动接入**：`style_forge.py init` 建项目时自动生成空账本 `world/ledger.json`；`new-chapter` 生成 brief 时自动把 `ledger.render_brief()` 的【写前状态条】贴到标题下（已有则不重复贴）。
->
-> **v3.17.0 长篇账本（ledger）**：新增 `scripts/ledger.py`，管理变量加减守恒、倒计时、限额、持有人，支持写前状态条与正文数字对账（含中文数字）；接入 `chapter_commit` 快照/回滚与 `style_forge.py check-state`。
->
-> **v3.16.1 全量交付铁律与更新检查**：新增 `coverage_audit.py` 覆盖率硬门禁（未逐条定性返回 1）、`spec verify --placeholder` 占位说明页、`check_update.py` 版本检查（只读公开 Release，不上传本地文本）、`pyproject.toml`；补充服装阶段自动层与门派/武学归属修复；CI 矩阵调整为 Python 3.11/3.13。
->
-> **v3.16.0 人情味拆解（自识别 + 自动进化）**：新增 `human_texture.py` / `human_texture_full.py`，L0 通用5手法/4场景/3反例/25格schema + L1题材包 + L2单书自动添加；新手法/新场景/新反例/新称谓/新时间词自动进 L2，反馈调权，跨书复现生成 L1/L0 提议（显式确认才晋升）；接入健康总览、总入口、报告政策与仿写陪练。
->
-> **v3.15.1 能力单元单书进化**：能力单元扫描自动读取 `book-profile.json` 题材、`book-lexicon.json` 黑白名单与 `feedback.jsonl` 的 reject/accept/rename，重跑即生效；澄清能力单元与武功秘籍内容框架的区别，总览页占位说明更明确。
->
-> **v3.15.0 全局时间线与世界历史**：新增 `timeline` 模块（`timeline_atlas.py`）拆主线阶段、关键节点、演进关系与按故事时间排序的世界历史年表（单列首次揭示章与揭示顺序），接入健康总览、索引、报告政策与仿写陪练写前约束包；通用词表在 `assets/timeline-taxonomy.json`，单书覆盖与反馈走 `book-lexicon.json` + `learn record --module timeline`。
->
-> **v3.14.0 去硬编码 · 自动识别 · 可进化**：P0 把书专属白名单/词表移出通用脚本（统一沉淀为 `assets/*-taxonomy.json`，单书词放项目 `_forge/book-lexicon.json`）；新增统一章节解析 `text_structure.py`（中文数字/回/节/卷/篇/Chapter N）与模块注册表 `module-registry.json`；P1 新增 `config_loader.py`、`book_profile.py`（`deep_dive.py profile`）与日期化平台快照；P2 新增反馈闭环 `evolve.py`（`deep_dive.py learn`：record/stats/rank/propose/promote/rollback/eval）与 `tests/gold/` 金标回归。
->
-> **v3.12.0 敌方与能力单元**：新增公共发现层、敌方/对抗单元 v2、能力单元 v2（秘籍只是典籍功法子类），`enemies scan/prepare/aggregate/query/check` 与 `manual scan/build --from-scan/query/check` 全链路可跑；跨模块接入 entity_index / health_report / coach / report_policy / preflight。
 
 ## 目录
 
@@ -728,5 +676,5 @@ python -X utf8 scripts/preflight_check.py
 
 ## 版本
 
-当前版本：**v3.28.0**（Skill 内显示为 v3.28）。详见 [CHANGELOG.md](CHANGELOG.md) 与 [VERSION](VERSION)。
+当前版本：**v3.29.0**（Skill 内显示为 v3.29）。详见 [CHANGELOG.md](CHANGELOG.md) 与 [VERSION](VERSION)。
 

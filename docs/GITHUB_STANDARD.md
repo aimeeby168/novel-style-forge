@@ -123,7 +123,7 @@ docs(github): 统一仓库协作与发布规范
 
 1. `VERSION`：写 `X.Y.Z`（不带 `v`）。
 2. `SKILL.md`：标题与 frontmatter/描述为 `vX.Y`（与 `VERSION` 对应）。
-3. `README.md`：顶部版本徽章、版本说明、底部当前版本；**顶部「版本亮点」区必须按 SemVer 严格降序排列，最新版本置顶**（如 `v3.22.2` → `v3.22.1` → `v3.22.0` → …），新版本一律**插入顶部**，禁止追加到底部或按更新时间乱序；每个版本只保留一条，版本号统一写完整三段 `vX.Y.Z`（历史 `vX.Y` 视同 `vX.Y.0`）；由 `preflight_check.py` 强制校验，不通过不得发版。
+3. `README.md`：顶部版本徽章、版本说明、底部当前版本；**顶部「版本亮点」区只保留当前最新版本，与 `VERSION` 一致**，不保留历史版本；发版时用新版本条目替换旧条目，版本号统一写完整三段 `vX.Y.Z`（历史 `vX.Y` 视同 `vX.Y.0`）；由 `preflight_check.py` 强制校验，不通过不得发版。
 4. `CHANGELOG.md`：顶部新增 `## [X.Y.Z] - YYYY-MM-DD`，按 Added / Changed / Fixed / Docs 分类。
 5. `docs/DIRECTORY_STRUCTURE.md`：新增/改名文件与目录树同步。
 6. `docs/RELEASE_CHECKLIST.md`：逐项打勾；`preflight_check.py` 退出码 0。

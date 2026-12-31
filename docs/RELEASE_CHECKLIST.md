@@ -16,7 +16,7 @@
 - [ ] `SKILL.md` 标题与 frontmatter 的版本与 `VERSION` 一致（`v3.16` ↔ `3.15.0`）。
 - [ ] `CHANGELOG.md` 顶部已写 `[版本] - 日期`，列出 Added / Fixed / Changed。
 - [ ] `README.md` 功能表、仓库结构、安装与快速开始与实际一致。
-- [ ] `README.md` 顶部「版本亮点」区按 SemVer **严格降序**，最新版本与 `VERSION` 一致并置顶；新条目插入顶部，未追加到底部，同一版本不重复，版本号写完整三段 `vX.Y.Z`。
+- [ ] `README.md` 顶部「版本亮点」区只保留当前最新版本，版本与 `VERSION` 一致；历史版本已删除，版本号写完整三段 `vX.Y.Z`。
 - [ ] 新增/修改脚本已同步 `SKILL.md`、`references/` 对应手册。
 - [ ] `LICENSE`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`docs/GITHUB_STANDARD.md` 存在且年份/联系方式无误。
 
@@ -26,7 +26,7 @@
 python -X utf8 scripts/preflight_check.py
 ```
 
-- [ ] `preflight_check.py` 退出码 0（含 README 版本亮点降序、最新置顶、无重复校验）。
+- [ ] `preflight_check.py` 退出码 0（含 README 版本亮点仅保留最新版本、与 VERSION 一致、无重复校验）。
 - [ ] GitHub Actions `validate` 工作流全矩阵通过（Ubuntu/Windows × Python 3.9/3.13，首次 push 后检查 Actions 页）。
 - [ ] 所有 `assets/**/*.json` 可解析。
 - [ ] 核心 CLI `--help` 正常：`style_forge.py`、`deep_dive.py`、`gate_audit.py`、`book_scan.py`。

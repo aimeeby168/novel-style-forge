@@ -1208,11 +1208,11 @@ python -X utf8 "$S\shortdrama.py" export "<短剧目录>" --format all
 - 新增 `micro_strong_cues`；`_extract_actions` 跳过否定/悔恨等非实际动作分句；局部拟声字集加入“嘶”。
 - 验收：医术/都市样本《医术好就是可以为所欲为》685 章由基线 3 个医疗误报 → 9 个真实短冲突（银针制敌 4、巴掌 5）；回归《乡村神医》91 场、《葬神刀》568 场；`preflight_check.py` 通过。
 
-## v3.22.2 规范（README 版本亮点降序门禁）
+## v3.22.2 规范（README 版本亮点门禁）
 
-- `README.md` 顶部「版本亮点」区统一按 SemVer **严格降序**排列：最新版本置顶，新版本插入顶部，禁止追加到底部；同一版本不得重复；版本号写完整三段 `vX.Y.Z`（历史 `vX.Y` 视同 `vX.Y.0`）。
-- `preflight_check.py` 新增 `check_readme_version_highlights()`：检查首条版本等于 `VERSION`、全列表严格降序、无重复；违规直接退出码 1，挡住发版。
-- 同步规则到 `docs/GITHUB_STANDARD.md`（§6 发版必须同步项与 Release 正文降序）与 `docs/RELEASE_CHECKLIST.md`（§2 版本与文档、§3 自动检查）。
+- `README.md` 顶部「版本亮点」区**只保留当前最新版本**，不保留历史版本；版本号必须等于 `VERSION`，统一写完整三段 `vX.Y.Z`（历史 `vX.Y` 视同 `vX.Y.0`）；发版时用新版本条目替换旧条目。
+- `preflight_check.py` 的 `check_readme_version_highlights()`：检查首条版本等于 `VERSION`、版本亮点区只有一条且无重复；违规直接退出码 1，挡住发版。
+- 同步规则到 `docs/GITHUB_STANDARD.md`（§6 发版必须同步项与 Release 正文）与 `docs/RELEASE_CHECKLIST.md`（§2 版本与文档、§3 自动检查）。
 
 ## 实测踩坑（v3.24.0 后追补：拆解项目交付前审核）
 
