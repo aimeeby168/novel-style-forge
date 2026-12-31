@@ -40,6 +40,7 @@ python -X utf8 scripts/preflight_check.py
   - `deep_dive.py project init`、`project check --strict`、`project adopt`
   - `deep_dive.py spec build`、`spec verify`、`coach init`、`coach review`
   - `deep_dive.py policy`、`deep_dive.py index`
+  - `pipeline.py plan/run/resume/status`（21 模块小样本跑通、失败交接卡与续跑）、`ops_audit.py audit --strict`
   - `style_forge.py init`、`gate_audit.py`、`originality.py`
 - [ ] 修改 `project_space.py` / `entity_index.py` 时，检查按书名建目录、根入口跳转、未生成模块不可点、导航保护/恢复与 `project check --strict`。
 - [ ] 修改 `style_spec.py` / `coach.py` / `report_policy.py` / `style_thresholds.py` 时，检查七参数口径、300 字验货、专名避让、报告政策幂等标记、题材 override 与 `--strict` 行为。

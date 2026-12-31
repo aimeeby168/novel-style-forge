@@ -2,18 +2,20 @@
 
 > 📌 **目前对仙侠类小说友好，其它类型后续增加。**
 
-> **novel-style-forge · v3.22.2**  
+> **novel-style-forge · v3.23.0**  
 > 一套面向中文网络小说的本地化 AI Agent Skill：把“拆文风、学写法、建档案、受控仿写”变成可复核、可回溯、可复用的工程化流水线。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-3.22.2-orange.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.23.0-orange.svg)](VERSION)
 [![No Dependencies](https://img.shields.io/badge/dependencies-stdlib--only-brightgreen.svg)](#环境要求)
 
 ---
 
 **版本亮点（按 SemVer 严格降序，最新版本置顶；发版时新条目插入顶部，禁止追加到底部）**
 
+> **v3.23.0 拆解流水线运行治理（三省六部）**：新增 `pipeline.py`（DAG 计划 `plan / run / resume / status`，默认 21 个自动扫描模块，并发 1–4 默认 2，超时/重试，失败阻塞传播，统一收尾 index + audit）、`run_ledger.py`（运行账本 `_ops/execution-ledger.jsonl`、每模块日志、项目锁、交接卡、状态文件，北京时间）、`ops_audit.py`（统一运行审计 `audit/run-audit.{json,html}`：模块最后状态/期望产物契约/源指纹/交接卡/健康摘要）与 `assets/pipeline-defaults.json`；`deep_dive.py run/audit` 可直接转发；直接运行模块也写账本/日志并持锁；支持断点续跑、失败交接卡自动清理、流水线自锁不误报、审计页不计孤儿页；详见 `references/34-pipeline-and-audit.md`。
+>
 > **v3.22.2 README 版本亮点降序规范 + 读者体验进总览**：新增 `preflight_check.py` 自动校验 README 顶部版本亮点区：按 SemVer 严格降序、最新版本与 `VERSION` 一致、同一版本不得重复；同步更新 `docs/GITHUB_STANDARD.md` 与 `docs/RELEASE_CHECKLIST.md` 的发版规则。同版本内增补：`retention.py` 升 v1.1 新增 `report` 子命令（`python scripts/retention.py report <项目> [--out <dir>]`），把逐章体检汇总成 `retention-map.html` 总览页（六格统计 + 全章追读指数走势条 + 逐章表），并在模块注册表新增 `retention`「读者体验·追读体检」卡片，至此读者体验不再是「只出 md、总览里看不见」的隐形模块。
 >
 > **v3.22.1 短冲突与专业语境**：`combat-taxonomy` 升至 v1.1，加入 `combat_context_cues` / `non_action_cues` 与 `subdue` 短冲突/一击制敌类型，新增银针/金针/手术刀等通用兵器、脸/手臂等身体落点、室内空间与结果词；医疗/针灸语境须无冲突线索才排除，解决医题材“针灸治疗误报、银针制敌/巴掌漏报”的问题。
@@ -248,6 +250,7 @@ python -X utf8 scripts/coverage_audit.py manual \
 | **七参数规格卡** | `deep_dive.py spec build / verify` | 把“像不像”落成 7 参数目标区间 + ≤30 字原文短证；300 字逐行验货给技术动作、提醒、改法与拟合分 | `spec/style-spec.*`、`style-spec-brief.md`、`spec/verify/verify-300.*` |
 | **仿写陪练三阶段** | `deep_dive.py coach init / brief / review / status` | 写前约束包（角色/演技/剧情/身份/武学/百艺/系统/门禁）+ 同题仿写 → 异题移植 → 参数自查；写后跨模块提示，`warn` 计入需修改，`--strict` 非通过返回 2；页面显示进度与分数趋势 | `coach/coach-map.*`、`coach/write-brief.*`、`coach/reviews/stage-N-round-R.*` |
 | **项目健康总览** | `deep_dive.py health` | 模块状态/缺 JSON/HTML/源或上游过期提醒、依赖关系、建议重跑顺序、孤儿页与失效链接 | `health/health-report.{json,md,html}` |
+| **拆解流水线与运行审计（v3.23.0）** | `deep_dive.py run` / `pipeline.py run/resume/status`；`deep_dive.py audit` / `ops_audit.py audit` | DAG 拓扑并行（默认并发 2、上限 4）、超时重试、项目锁、运行账本与逐模块日志、失败交接卡、断点续跑；统一审计模块最后状态/产物契约/源指纹/健康摘要 | `deep-dive/_ops/execution-ledger.jsonl`、`_ops/runs/<run_id>/*.log`、`_ops/handoff/*`、`audit/run-audit.{json,html}` |
 | **报告政策统一注入** | `deep_dive.py` 自动 / `deep_dive.py policy` | 所有深拆 HTML/MD 追加“✅ 可以学 / ⚠️ 不要学 / 🚫 版权红线”，幂等；craft 自带政策段自动跳过 | 政策段标记 `POLICY_SECTION_START/END` |
 | **题材阈值配置** | `style_thresholds.py` / `deep_dive.py spec thresholds` | 12 个题材的七参数基线、容差、工艺阈值、陪练阈值，可编辑 | `assets/style-thresholds.json` |
 | **世界地图与势力** | `deep_dive.py world scan` | 地域/势力/边界/驻地/架构/核心人物/敌友/地形气候/地标/秘境/密室/宝藏/禁地/剧情关联 + 东/南/西/北交互图 | `world/world-map.*`、`world/world-compass.html` |
@@ -314,6 +317,9 @@ novel-style-forge/
 │   ├── report_policy.py          # v3.5 全报告政策统一注入
 │   ├── coach.py                  # v3.11 仿写陪练三阶段 + 跨模块写前包/写后检查
 │   ├── health_report.py          # v3.11 项目健康总览：模块状态/过期/孤儿页/依赖与重跑顺序
+│   ├── pipeline.py               # v3.23.0 拆解流水线：DAG 调度 / 并发 / 重试 / 续跑 / 交接卡
+│   ├── run_ledger.py             # v3.23.0 运行账本 / 项目锁 / 模块日志 / 交接卡
+│   ├── ops_audit.py              # v3.23.0 统一运行审计（audit/run-audit.*）
 │   ├── project_space.py          # v3.6 按小说名建统一项目文件夹 + 导航保护/检查
 │   ├── meridian_atlas.py         # v3.7 人体经脉医武双轨 3D 交互图谱（零依赖 Canvas 3D）
 │   ├── manual_forge.py           # v3.10 武功秘籍内容框架：校验与档案卡（境界—杀伤力—代价/招式破解）
@@ -461,6 +467,14 @@ $D = "<拆解输出根>\<小说名>"   # project init 输出里的 project_dir
 # 0.5 拆书第一步：按小说名建统一项目文件夹（book-map/deep-dive 都放这里）
 python -X utf8 "$S\deep_dive.py" project init $T --root "<拆解输出根>"
 
+# 0.6 v3.23.0 一键流水线（可选，自动按 DAG 跑默认 21 个扫描模块，失败可 resume）
+python -X utf8 "$S\pipeline.py" plan $T --project $D --write
+python -X utf8 "$S\pipeline.py" run $T --project $D --concurrency 2
+python -X utf8 "$S\pipeline.py" resume $D
+python -X utf8 "$S\pipeline.py" status $D
+python -X utf8 "$S\ops_audit.py" audit $D --strict
+# 也可以等价用统一入口：deep_dive.py run ... / deep_dive.py audit ...
+
 # 1. 初始化写作项目（如果要受控仿写）
 python -X utf8 "$S\style_forge.py" init $P --title "我的新书" --genre "都市异能" --purity "神似"
 
@@ -504,7 +518,7 @@ python -X utf8 "$S\writing_dna.py" distill $T --project $P --label "对标作品
 python -X utf8 "$S\style_forge.py" check-state $P
 ```
 
-> 各模块的完整参数、人工卡模板与 `--strict` 用法见 [SKILL.md](SKILL.md) 及 `references/01–21`；`deep_dive.py <模块> --help` 可随时查看。
+> 各模块的完整参数、人工卡模板与 `--strict` 用法见 [SKILL.md](SKILL.md) 及 `references/01–34`；`deep_dive.py <模块> --help` 可随时查看。流水线运行治理（DAG/并发/账本/项目锁/交接卡/统一审计）见 `references/34-pipeline-and-audit.md`。
 
 ### 人工卡与严格校验
 

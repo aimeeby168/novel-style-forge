@@ -34,9 +34,11 @@ import argparse
 import html
 import json
 import math
+import os
 import random
 import re
 import sys
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -78,6 +80,7 @@ import manual_forge as manf
 import arts_atlas as arts
 import identity_atlas as ida
 import config_loader as cfg
+import run_ledger as rl
 import text_structure as ts
 import book_profile as bprof
 import evolve as evm
@@ -1063,6 +1066,49 @@ def build_parser() -> argparse.ArgumentParser:
     phl.add_argument("--json", action="store_true")
     phl.add_argument("--no-write", action="store_true", help="只检查不写文件")
     phl.set_defaults(func=hr.cmd_health)
+
+    paud = sub.add_parser("audit", help="统一运行审计：账本 / 产物契约 / 交接卡 / 健康摘要 → audit/run-audit.{json,html}")
+    paud.add_argument("target", help="项目目录或 deep-dive 目录")
+    paud.add_argument("--strict", action="store_true", help="存在 error 时退出码 1")
+    paud.add_argument("--require-all", action="store_true", help="未运行模块也按错误处理")
+    paud.add_argument("--json", action="store_true")
+    paud.add_argument("--no-write", action="store_true")
+    paud.set_defaults(func=cmd_audit)
+
+    prun = sub.add_parser("run", help="流水线入口（转发 pipeline.py：plan/run/resume/status）")
+    prun.add_argument("pipeline_args", nargs=argparse.REMAINDER)
+    prun.set_defaults(func=cmd_pipeline)
+    return p
+
+
+def cmd_audit(args: Any) -> int:
+    import ops_audit as oa
+    argv = ["audit", args.target]
+    if getattr(args, "strict", False):
+        argv.append("--strict")
+    if getattr(args, "require_all", False):
+        argv.append("--require-all")
+    if getattr(args, "json", False):
+        argv.append("--json")
+    if getattr(args, "no_write", False):
+        argv.append("--no-write")
+    return oa.main(argv)
+
+
+def cmd_pipeline(args: Any) -> int:
+    import pipeline as pl
+    return pl.main(list(getattr(args, "pipeline_args", []) or []))
+
+
+def _lock_root_for_out(out_arg: Any) -> Optional[Path]:
+    """从 --out 路径推断 deep-dive 根目录，用于项目锁。"""
+    try:
+        p = Path(str(out_arg)).expanduser().resolve()
+    except Exception:
+        return None
+    for anc in [p] + list(p.parents):
+        if anc.name == "deep-dive":
+            return anc
     return p
 
 
@@ -1095,11 +1141,56 @@ def cmd_index(args: Any) -> int:
     return 0
 
 
+def _direct_run_module(args: Any) -> str:
+    """直接调用时映射到 module-registry 的模块 id；管理与流水线命令不记模块运行。"""
+    cmd = str(getattr(args, "command", "") or "").strip()
+    if not cmd or cmd in {
+        "index", "audit", "run", "health", "policy", "project", "learn", "profile",
+        "coach", "prepare", "themes", "aggregate",
+    }:
+        return ""
+    if cmd == "human-texture":
+        return "human_texture"
+    if cmd == "manual":
+        sub = str(getattr(args, "manual_command", "") or "")
+        return "martial_manual" if sub == "build" else "capability_units"
+    return cmd
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = build_parser().parse_args(argv)
+    lock = None
+    rc = 1
+    err_text = ""
+    track_mod = ""
+    track_deep: Optional[Path] = None
+    track_run_id = ""
+    track_started = ""
+    track_t0 = 0.0
     try:
+        # 直接调用模块命令时自动加项目锁；流水线子进程通过 NSF_LOCK_HELD=1 跳过嵌套加锁。
+        out_arg = getattr(args, "out", None)
+        if out_arg and os.environ.get("NSF_LOCK_HELD") != "1":
+            lock_root = _lock_root_for_out(out_arg)
+            if lock_root is not None:
+                lock = rl.ProjectLock(
+                    lock_root,
+                    module=str(getattr(args, "command", "") or "deep_dive"),
+                    run_id=f"direct-{os.getpid()}",
+                )
+                try:
+                    lock.acquire()
+                except rl.ProjectLocked as e:
+                    safe_console(f"错误：{e}")
+                    return 2
+                track_mod = _direct_run_module(args)
+                if track_mod and lock_root.name == "deep-dive":
+                    track_deep = lock_root
+                    track_run_id = "direct-" + rl.now_bj().strftime("%Y%m%d-%H%M%S") + "-" + str(os.getpid())
+                    track_started = rl.now_iso()
+                    track_t0 = time.time()
         rc = int(args.func(args) or 0)
-        if rc == 0:
+        if rc == 0 and os.environ.get("NSF_NO_POST") != "1":
             root = None
             if getattr(args, "out", None):
                 root = Path(args.out).expanduser()
@@ -1131,14 +1222,60 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     pass
         return rc
     except FileNotFoundError as e:
+        err_text = f"FileNotFoundError: {e}"
         safe_console(f"错误：{e}")
         return 1
     except json.JSONDecodeError as e:
+        err_text = f"JSONDecodeError: {e}"
         safe_console(f"错误：JSON 解析失败：{e}")
         return 1
     except Exception as e:  # noqa: BLE001
-        safe_console(f"错误：{type(e).__name__}: {e}")
+        err_text = f"{type(e).__name__}: {e}"
+        safe_console(f"错误：{err_text}")
         return 1
+    finally:
+        if track_run_id and track_deep is not None:
+            try:
+                status = "ok" if rc == 0 else "failed"
+                argv_used = list(argv) if argv is not None else list(sys.argv[1:])
+                cmd_text = shlex_cmd = "python -X utf8 deep_dive.py " + " ".join(str(x) for x in argv_used)
+                log_path = rl.append_log(
+                    track_deep, track_run_id, track_mod,
+                    f"$ {cmd_text}\nstatus={status} exit_code={rc}\n{err_text}".strip(),
+                )
+                outputs = []
+                try:
+                    outputs = rl.expected_outputs(track_deep, track_mod)
+                except Exception:
+                    pass
+                src = str(getattr(args, "source", "") or "")
+                try:
+                    log_rel = str(log_path.relative_to(track_deep))
+                except Exception:
+                    log_rel = str(log_path)
+                rl.append_record(track_deep, {
+                    "run_id": track_run_id,
+                    "module": track_mod,
+                    "module_name": (rl.registry_modules().get(track_mod) or {}).get("name") or track_mod,
+                    "attempt": 1,
+                    "command": ["python", "-X", "utf8", "deep_dive.py"] + [str(x) for x in argv_used],
+                    "command_text": shlex_cmd,
+                    "started_at": track_started,
+                    "finished_at": rl.now_iso(),
+                    "duration_ms": int((time.time() - track_t0) * 1000) if track_t0 else 0,
+                    "exit_code": rc,
+                    "status": status,
+                    "error": err_text[-800:],
+                    "warnings": [],
+                    "input": rl.file_fingerprint(src) if src else {},
+                    "outputs": outputs,
+                    "log": log_rel,
+                    "mode": "direct",
+                })
+            except Exception:
+                pass
+        if lock is not None:
+            lock.release()
 
 
 if __name__ == "__main__":

@@ -2,11 +2,20 @@
 
 > 仓库：`novel-style-forge`  
 > 中文名：《短中长篇小说文风深度拆解》  
-> 版本：v3.22.2（Skill 内显示 v3.22.2）
+> 版本：v3.23.0（Skill 内显示 v3.23.0）
 
 本文档说明仓库中每个目录、每个文件的职责与读取顺序，便于维护、贡献和二次开发。
 
 ---
+
+## v3.23 新增文件（拆解流水线运行治理）
+
+- `scripts/pipeline.py`：拆解流水线 DAG 调度 CLI（`plan / run / resume / status`；并发默认 2、上限 4；超时/重试；失败交接卡；统一收尾 index + audit）
+- `scripts/run_ledger.py`：运行账本 `_ops/execution-ledger.jsonl`、模块日志 `_ops/runs/<run_id>/*.log`、项目锁 `_ops/locks/project.lock`、交接卡 `_ops/handoff/<module>.{json,md}`、状态 `_ops/pipeline-state.json`、期望产物解析（北京时间）
+- `scripts/ops_audit.py`：统一运行审计 CLI（`audit`），合并运行账本、期望产物契约、源文件指纹、交接卡与 health 摘要，输出 `audit/run-audit.json` / `run-audit.html`；支持 `--strict` / `--require-all` / `--json` / `--no-write`
+- `assets/pipeline-defaults.json`：21 个自动扫描模块的流水线配置（命令模板、依赖、并发/超时/重试、`output_override`）
+- `references/34-pipeline-and-audit.md`：流水线/账本/项目锁/交接卡/审计/断点续跑手册
+- 相关改动：`deep_dive.py` 新增 `run` / `audit` 转发与直接运行记账；`human_texture_full.py` 接入锁/账本/`NSF_NO_POST`；`project_space.py` 孤儿页检查跳过 `audit/`；项目运行产物均在 `<deep-dive>/_ops/` 与 `<deep-dive>/audit/`
 
 ## v3.22 新增文件（打斗场景描写拆解 combat）
 
@@ -105,6 +114,9 @@ novel-style-forge/
 │   ├── report_policy.py               # v3.5 全报告统一注入“学与不学 + 版权红线”
 │   ├── coach.py                       # v3.11 仿写陪练三阶段 + 跨模块写前包/写后检查/评分趋势
 │   ├── health_report.py               # v3.11 项目健康总览（模块状态/过期/孤儿页/依赖/重跑顺序）
+│   ├── pipeline.py                    # v3.23.0 拆解流水线：DAG 调度/并发/重试/续跑/交接卡
+│   ├── run_ledger.py                  # v3.23.0 运行账本/项目锁/模块日志/交接卡
+│   ├── ops_audit.py                   # v3.23.0 统一运行审计（audit/run-audit.*）
 │   ├── project_space.py               # v3.6 按书名建统一拆解项目文件夹 + 根入口 + 导航保护/检查
 │   ├── meridian_atlas.py              # v3.10 人体经脉医武双轨 3D 交互图谱（20 经 / 125 要穴 / 场景回放 / 口径切换 / 导出）
 │   ├── manual_forge.py                # v3.10 武功秘籍内容框架：18 项字段校验与档案卡（境界—杀伤力—代价 / 招式破解）

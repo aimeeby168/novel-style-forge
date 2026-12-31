@@ -1,7 +1,29 @@
 # Changelog
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格与语义化版本（SemVer）。
-Skill 内显示版本为 `v3.22.2`，仓库发布版本号为 `3.22.2`。
+Skill 内显示版本为 `v3.23.0`，仓库发布版本号为 `3.23.0`。
+
+## [3.23.0] - 2026-12-31
+
+### Added
+- 新增拆解流水线运行治理骨架（“三省六部”职责分离）：
+  - `scripts/pipeline.py`：DAG 计划/调度 CLI（`plan / run / resume / status`），默认 21 个自动扫描模块，默认并发 2（1–4 可配），超时/重试、失败阻塞传播、统一收尾 `index` + `ops_audit`。
+  - `scripts/run_ledger.py`：运行账本 `_ops/execution-ledger.jsonl`、每模块日志 `_ops/runs/<run_id>/*.log`、项目锁 `_ops/locks/project.lock`、交接卡 `_ops/handoff/<module>.{json,md}`、流水线状态 `_ops/pipeline-state.json`（北京时间）。
+  - `scripts/ops_audit.py`：统一运行审计（模块最后状态、期望产物存在/非空/JSON 可解析、源文件指纹、交接卡、健康摘要），输出 `audit/run-audit.{json,html}`。
+  - `assets/pipeline-defaults.json`：21 模块流水线默认配置（命令模板、依赖、并发/超时/重试、`output_override`）。
+  - `references/34-pipeline-and-audit.md`：流水线、账本、审计与断点续跑手册。
+- `deep_dive.py` 新增 `run` / `audit` 转发子命令；直接运行单个模块时也会使用项目锁、写运行账本与日志；支持 `NSF_NO_POST=1` 跳过全局收尾。
+- `human_texture_full.py` 接入项目锁、运行账本/日志与 `NSF_NO_POST=1`，与流水线并发运行兼容。
+- `preflight_check.py` 将流水线与审计脚本、配置和手册纳入必需文件与核心 CLI 自检。
+
+### Changed
+- `project_space.scan_links` 跳过 `audit/` 目录，运行审计页不再被误计为模块孤儿页。
+- `ops_audit` 识别流水线自身在收尾阶段持有的项目锁，不再产生 `PROJECT_LOCKED` 误报警告。
+
+### Fixed
+- 修复拆解模块只能手动逐个执行、缺少并发调度/运行级审计/断点续跑/失败交接的问题。
+- 修复流水线收尾审计自锁误报与审计页孤儿页误报。
+- 验证：21 模块小样本全跑成功（21/21 ok，index/audit exit=0，abort/续跑/交接卡清理通过，审计 0 error / 0 warning）。
 
 ## [3.22.2] - 2026-12-30
 

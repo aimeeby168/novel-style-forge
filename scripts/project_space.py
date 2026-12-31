@@ -280,8 +280,12 @@ def scan_links(root_arg: str) -> Dict[str, Any]:
     deep_res = deep.resolve()
     if deep.is_dir():
         for p in sorted(deep.rglob("*.html")):
-            html_count += 1
             rel_p = p.relative_to(deep).as_posix()
+            # 运行审计页是运维产物（audit/run-audit.html），不属于模块知识页；
+            # 它由 pipeline/audit 命令直接产出，不计入孤儿页与模块导航检查。
+            if rel_p.startswith("audit/"):
+                continue
+            html_count += 1
             pages.append(rel_p)
             try:
                 text = p.read_text(encoding="utf-8", errors="ignore")
